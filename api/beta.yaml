@@ -106823,7 +106823,7 @@ categories:
     properties:
     - name: CSGODirectory
       uid: SwiftlyS2.Shared.ISwiftlyCore.CSGODirectory
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L203
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L208
       summary: Gets the absolute file path to the `game/csgo` directory.
       declaration: >-
         [Obsolete("Please use GameFilesDirectory.")]
@@ -106942,7 +106942,7 @@ categories:
         uid: SwiftlyS2.Shared.Services.IGameDataService
     - name: GameDirectory
       uid: SwiftlyS2.Shared.ISwiftlyCore.GameDirectory
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L214
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L219
       summary: Gets the absolute file path to the game's root directory.
       declaration: string GameDirectory { get; }
       valueType:
@@ -106968,7 +106968,7 @@ categories:
         uid: SwiftlyS2.Shared.FileSystem.IGameFileSystem
     - name: GameFilesDirectory
       uid: SwiftlyS2.Shared.ISwiftlyCore.GameFilesDirectory
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L209
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L214
       summary: Gets the absolute file path to the game's files directory.
       declaration: string GameFilesDirectory { get; }
       valueType:
@@ -106994,7 +106994,7 @@ categories:
         uid: SwiftlyS2.Shared.Helpers.IHelpers
     - name: IsGameThread
       uid: SwiftlyS2.Shared.ISwiftlyCore.IsGameThread
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L225
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L230
       summary: Checks whether or not this code section runs on the game thread.
       declaration: bool IsGameThread { get; }
       valueType:
@@ -107084,7 +107084,7 @@ categories:
         uid: SwiftlyS2.Shared.Players.IPlayerManagerService
     - name: PluginDataDirectory
       uid: SwiftlyS2.Shared.ISwiftlyCore.PluginDataDirectory
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L220
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L225
       summary: Gets the file path to the plugin data directory. This directory is ensured to exist by the framework.
       declaration: string PluginDataDirectory { get; }
       valueType:
@@ -107099,6 +107099,15 @@ categories:
       - text: IPluginManager
         url: SwiftlyS2.Shared.Plugins.IPluginManager.html
         uid: SwiftlyS2.Shared.Plugins.IPluginManager
+    - name: PluginMetadata
+      uid: SwiftlyS2.Shared.ISwiftlyCore.PluginMetadata
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L203
+      summary: Gets the metadata of this plugin.
+      declaration: PluginMetadata PluginMetadata { get; }
+      valueType:
+      - text: PluginMetadata
+        url: SwiftlyS2.Shared.PluginMetadata.html
+        uid: SwiftlyS2.Shared.PluginMetadata
     - name: PluginPath
       uid: SwiftlyS2.Shared.ISwiftlyCore.PluginPath
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/ISwiftlyCore.cs#L198
