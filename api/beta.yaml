@@ -53715,7 +53715,7 @@ categories:
     type: Struct
     uid: SwiftlyS2.Shared.Natives.CHandle`1
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L13
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L15
     declaration: 'public struct CHandle<T> : ICHandle where T : class, ISchemaClass<T>'
     typeParameters:
     - name: T
@@ -53726,7 +53726,7 @@ categories:
     constructors:
     - name: CHandle(uint)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.#ctor(System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L13
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L15
       declaration: public CHandle(uint raw)
       parameters:
       - name: raw
@@ -53736,14 +53736,14 @@ categories:
     properties:
     - name: EntityIndex
       uid: SwiftlyS2.Shared.Natives.CHandle`1.EntityIndex
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L17
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L19
       declaration: public readonly uint EntityIndex { get; }
       valueType:
       - text: uint
         url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: Invalid
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Invalid
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L46
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L53
       declaration: public static CHandle<T> Invalid { get; }
       valueType:
       - text: CHandle
@@ -53754,28 +53754,28 @@ categories:
       - '>'
     - name: IsValid
       uid: SwiftlyS2.Shared.Natives.CHandle`1.IsValid
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L19
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L22
       declaration: public readonly bool IsValid { get; }
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: Raw
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Raw
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L16
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L18
       declaration: public uint Raw { readonly get; set; }
       valueType:
       - text: uint
         url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: SerialNumber
       uid: SwiftlyS2.Shared.Natives.CHandle`1.SerialNumber
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L18
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L20
       declaration: public readonly uint SerialNumber { get; }
       valueType:
       - text: uint
         url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: Value
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Value
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L28
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L33
       declaration: public T? Value { readonly get; set; }
       valueType:
       - T
@@ -53783,7 +53783,7 @@ categories:
     methods:
     - name: Equals(CHandle<T>?)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Equals(System.Nullable{SwiftlyS2.Shared.Natives.CHandle{`0}})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L73
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L87
       declaration: public readonly bool Equals(CHandle<T>? other)
       parameters:
       - name: other
@@ -53801,7 +53801,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Equals(System.Object)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L74
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L88
       summary: Indicates whether this instance and a specified object are equal.
       declaration: public override readonly bool Equals(object? obj)
       parameters:
@@ -53818,7 +53818,7 @@ categories:
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">obj</code> and this instance are the same type and represent the same value; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
     - name: FromPackedInt(int)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.FromPackedInt(System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L48
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L55
       declaration: public static CHandle<T> FromPackedInt(int packed_handle)
       parameters:
       - name: packed_handle
@@ -53835,7 +53835,7 @@ categories:
         - '>'
     - name: GetHashCode()
       uid: SwiftlyS2.Shared.Natives.CHandle`1.GetHashCode
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L75
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L89
       summary: Returns the hash code for this instance.
       declaration: public override readonly int GetHashCode()
       returns:
@@ -53845,7 +53845,7 @@ categories:
         description: A 32-bit signed integer that is the hash code for this instance.
     - name: ToPackedInt()
       uid: SwiftlyS2.Shared.Natives.CHandle`1.ToPackedInt
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L64
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L77
       declaration: public readonly int ToPackedInt()
       returns:
         type:
@@ -53853,7 +53853,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: ToString()
       uid: SwiftlyS2.Shared.Natives.CHandle`1.ToString
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L76
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L90
       summary: Returns the fully qualified type name of this instance.
       declaration: public override readonly string ToString()
       returns:
@@ -53864,7 +53864,7 @@ categories:
     operators:
     - name: operator ==(CHandle<T>, CHandle<T>)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.op_Equality(SwiftlyS2.Shared.Natives.CHandle{`0},SwiftlyS2.Shared.Natives.CHandle{`0})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L69
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L83
       declaration: public static bool operator ==(CHandle<T> left, CHandle<T> right)
       parameters:
       - name: left
@@ -53889,7 +53889,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: implicit operator T(CHandle<T>)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.op_Implicit(SwiftlyS2.Shared.Natives.CHandle{`0})~`0
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L71
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L85
       declaration: public static implicit operator T(CHandle<T> handle)
       parameters:
       - name: handle
@@ -53905,7 +53905,7 @@ categories:
         - T
     - name: operator !=(CHandle<T>, CHandle<T>)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.op_Inequality(SwiftlyS2.Shared.Natives.CHandle{`0},SwiftlyS2.Shared.Natives.CHandle{`0})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L70
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L84
       declaration: public static bool operator !=(CHandle<T> left, CHandle<T> right)
       parameters:
       - name: left
@@ -60713,12 +60713,12 @@ categories:
     type: Interface
     uid: SwiftlyS2.Shared.Natives.ICHandle
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L8
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L10
     declaration: public interface ICHandle
     properties:
     - name: Raw
       uid: SwiftlyS2.Shared.Natives.ICHandle.Raw
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L10
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L12
       declaration: uint Raw { get; }
       valueType:
       - text: uint
@@ -68282,7 +68282,8 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.string
         description: >-
           The message describing the reason for the disconnection. This message may be displayed to the user. Cannot be
-              null or empty.
+
+          null or empty.
       - name: gameReason
         type:
         - text: ENetworkDisconnectionReason
@@ -68301,7 +68302,8 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.string
         description: >-
           The message describing the reason for the disconnection. This message may be displayed to the user. Cannot be
-              null or empty.
+
+          null or empty.
       - name: gameReason
         type:
         - text: ENetworkDisconnectionReason
@@ -68660,7 +68662,8 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
         description: >-
           A value indicating whether transmission for the entity should be blocked. Specify <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> to
-              block transmission; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+
+          block transmission; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
     - name: SwitchTeam(Team)
       uid: SwiftlyS2.Shared.Players.IPlayer.SwitchTeam(SwiftlyS2.Shared.Players.Team)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Players/IPlayer.cs#L448
@@ -68708,7 +68711,8 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CTakeDamageInfo
         description: >-
           An object containing details about the damage to be applied, including the amount, type, and source. Cannot be
-              null.
+
+          null.
     - name: TakeDamage(float, DamageTypes_t, CBaseEntity?, CBaseEntity?, CBaseEntity?)
       uid: SwiftlyS2.Shared.Players.IPlayer.TakeDamage(System.Single,SwiftlyS2.Shared.SchemaDefinitions.DamageTypes_t,SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity,SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity,SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Players/IPlayer.cs#L390
@@ -68766,7 +68770,8 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CTakeDamageInfo
         description: >-
           An object containing details about the damage to be applied, including the amount, type, and source. Cannot be
-              null.
+
+          null.
       returns:
         type:
         - text: Task
@@ -69145,7 +69150,8 @@ categories:
         - '?'
         description: >-
           An <xref href="SwiftlyS2.Shared.Players.IPlayer" data-throw-if-not-resolved="false"></xref> instance representing the player with the specified ID, or <code>null</code> if no such
-              player exists.
+
+          player exists.
     - name: GetPlayerFromController(CBasePlayerController)
       uid: SwiftlyS2.Shared.Players.IPlayerManagerService.GetPlayerFromController(SwiftlyS2.Shared.SchemaDefinitions.CBasePlayerController)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Players/IPlayerManager.cs#L237
@@ -69166,7 +69172,8 @@ categories:
         - '?'
         description: >-
           An <xref href="SwiftlyS2.Shared.Players.IPlayer" data-throw-if-not-resolved="false"></xref> instance representing the player with the specified controller, or <code>null</code> if no such
-              player exists.
+
+          player exists.
     - name: GetPlayerFromPawn(CBasePlayerPawn)
       uid: SwiftlyS2.Shared.Players.IPlayerManagerService.GetPlayerFromPawn(SwiftlyS2.Shared.SchemaDefinitions.CBasePlayerPawn)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Players/IPlayerManager.cs#L245
@@ -69187,7 +69194,8 @@ categories:
         - '?'
         description: >-
           An <xref href="SwiftlyS2.Shared.Players.IPlayer" data-throw-if-not-resolved="false"></xref> instance representing the player with the specified pawn, or <code>null</code> if no such
-              player exists.
+
+          player exists.
     - name: GetPlayerFromSessionId(ulong)
       uid: SwiftlyS2.Shared.Players.IPlayerManagerService.GetPlayerFromSessionId(System.UInt64)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Players/IPlayerManager.cs#L333
@@ -69207,7 +69215,8 @@ categories:
         - '?'
         description: >-
           An <xref href="SwiftlyS2.Shared.Players.IPlayer" data-throw-if-not-resolved="false"></xref> instance representing the player with the specified session ID, or <code>null</code> if sessionid is disposed or invalid.
-              player exists.
+
+          player exists.
     - name: GetPlayerFromSteamId(ulong, bool)
       uid: SwiftlyS2.Shared.Players.IPlayerManagerService.GetPlayerFromSteamId(System.UInt64,System.Boolean)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Players/IPlayerManager.cs#L342
@@ -69233,7 +69242,8 @@ categories:
         - '?'
         description: >-
           An <xref href="SwiftlyS2.Shared.Players.IPlayer" data-throw-if-not-resolved="false"></xref> instance representing the player with the specified Steam ID, or <code>null</code> if no such
-              player exists.
+
+          player exists.
     - name: GetSpectators()
       uid: SwiftlyS2.Shared.Players.IPlayerManagerService.GetSpectators
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Players/IPlayerManager.cs#L287
@@ -72953,7 +72963,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.AccountID_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamTypes/AccountID_t.cs#L22
@@ -73212,7 +73223,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.AppId_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamTypes/AppId_t.cs#L23
@@ -73624,7 +73636,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.CGameID.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamClientPublic/CGameID.cs#L125
@@ -74067,7 +74080,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: CreateBlankAnonLogon(EUniverse)
       uid: SwiftlyS2.Shared.SteamAPI.CSteamID.CreateBlankAnonLogon(SwiftlyS2.Shared.SteamAPI.EUniverse)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamClientPublic/CSteamID.cs#L220
@@ -75949,7 +75963,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.DepotId_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamTypes/DepotId_t.cs#L23
@@ -81138,7 +81153,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.FriendsGroupID_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamFriends/FriendsGroupID_t.cs#L23
@@ -82530,7 +82546,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.HAuthTicket.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamClientPublic/HAuthTicket.cs#L23
@@ -82711,7 +82728,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.HHTMLBrowser.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamHTMLSurface/HHTMLBrowser.cs#L23
@@ -82892,7 +82910,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.HSteamListenSocket.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamNetworkingTypes/HSteamListenSocket.cs#L23
@@ -83073,7 +83092,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.HSteamNetConnection.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamNetworkingTypes/HSteamNetConnection.cs#L23
@@ -83254,7 +83274,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.HSteamNetPollGroup.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamNetworkingTypes/HSteamNetPollGroup.cs#L23
@@ -83427,7 +83448,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.HSteamPipe.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/Steam_api_common/HSteamPipe.cs#L22
@@ -83600,7 +83622,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.HSteamUser.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/Steam_api_common/HSteamUser.cs#L22
@@ -84773,7 +84796,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.HTTPCookieContainerHandle.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamHTTP/HTTPCookieContainerHandle.cs#L23
@@ -85058,7 +85082,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.HTTPRequestHandle.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamHTTP/HTTPRequestHandle.cs#L23
@@ -85397,7 +85422,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.InputActionSetHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamInput/InputActionSetHandle_t.cs#L22
@@ -85610,7 +85636,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.InputAnalogActionHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamInput/InputAnalogActionHandle_t.cs#L22
@@ -85806,7 +85833,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.InputDigitalActionHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamInput/InputDigitalActionHandle_t.cs#L22
@@ -85979,7 +86007,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.InputHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamInput/InputHandle_t.cs#L22
@@ -87134,7 +87163,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.PartyBeaconID_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamTypes/PartyBeaconID_t.cs#L23
@@ -87362,7 +87392,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.PublishedFileId_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamRemoteStorage/PublishedFileId_t.cs#L23
@@ -87543,7 +87574,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.PublishedFileUpdateHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamRemoteStorage/PublishedFileUpdateHandle_t.cs#L23
@@ -87716,7 +87748,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.RTime32.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamTypes/RTime32.cs#L22
@@ -87889,7 +87922,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.RemotePlayCursorID_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamRemotePlay/RemotePlayCursorID_t.cs#L22
@@ -88225,7 +88259,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.RemotePlaySessionID_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamRemotePlay/RemotePlaySessionID_t.cs#L22
@@ -89697,7 +89732,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SNetListenSocket_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamNetworking/SNetListenSocket_t.cs#L22
@@ -89870,7 +89906,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SNetSocket_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamNetworking/SNetSocket_t.cs#L22
@@ -90051,7 +90088,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.ScreenshotHandle.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamScreenshots/ScreenshotHandle.cs#L23
@@ -90426,7 +90464,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SteamAPICall_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamTypes/SteamAPICall_t.cs#L23
@@ -98861,7 +98900,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SteamInventoryResult_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamInventory/SteamInventoryResult_t.cs#L23
@@ -99079,7 +99119,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SteamInventoryUpdateHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamInventory/SteamInventoryUpdateHandle_t.cs#L23
@@ -99252,7 +99293,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SteamItemDef_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamInventory/SteamItemDef_t.cs#L22
@@ -99471,7 +99513,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SteamItemInstanceID_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamInventory/SteamItemInstanceID_t.cs#L23
@@ -99644,7 +99687,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SteamLeaderboardEntries_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamUserStats/SteamLeaderboardEntries_t.cs#L22
@@ -99817,7 +99861,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SteamLeaderboard_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamUserStats/SteamLeaderboard_t.cs#L22
@@ -101242,7 +101287,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SteamNetworkingMicroseconds.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamNetworkingTypes/SteamNetworkingMicroseconds.cs#L22
@@ -101415,7 +101461,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.SteamNetworkingPOPID.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamNetworkingTypes/SteamNetworkingPOPID.cs#L22
@@ -102417,7 +102464,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.TimelineEventHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamTimeline/TimelineEventHandle_t.cs#L22
@@ -102598,7 +102646,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.UGCFileWriteStreamHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamRemoteStorage/UGCFileWriteStreamHandle_t.cs#L23
@@ -102779,7 +102828,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.UGCHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamRemoteStorage/UGCHandle_t.cs#L23
@@ -102960,7 +103010,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.UGCQueryHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamUGC/UGCQueryHandle_t.cs#L23
@@ -103141,7 +103192,8 @@ categories:
         description: >-
           A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-           <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
+
+          <table><thead><tr><th class="term"> Value</th><th class="description"> Meaning</th></tr></thead><tbody><tr><td class="term"> Less than zero</td><td class="description"> This instance precedes <code class="paramref">other</code> in the sort order.</td></tr><tr><td class="term"> Zero</td><td class="description"> This instance occurs in the same position in the sort order as <code class="paramref">other</code>.</td></tr><tr><td class="term"> Greater than zero</td><td class="description"> This instance follows <code class="paramref">other</code> in the sort order.</td></tr></tbody></table>
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.SteamAPI.UGCUpdateHandle_t.Equals(System.Object)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Generated/Steamworks/Types/SteamUGC/UGCUpdateHandle_t.cs#L23
