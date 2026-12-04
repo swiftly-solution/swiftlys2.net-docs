@@ -40930,7 +40930,7 @@ categories:
     constructors:
     - name: InputComponent(string, string, Func<string, bool>?, Action<MenuValueChangedContext<string>>?, string?)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.#ctor(System.String,System.String,System.Func{System.String,System.Boolean},System.Action{SwiftlyS2.Shared.Menu.Components.MenuValueChangedContext{System.String}},System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L22
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L23
       summary: Creates an input.
       declaration: public InputComponent(string text = "", string defaultValue = "", Func<string, bool>? validator = null, Action<MenuValueChangedContext<string>>? onChanged = null, string? id = null)
       parameters:
@@ -40987,7 +40987,7 @@ categories:
     properties:
     - name: AcceptedColor
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.AcceptedColor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L84
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L85
       summary: The colour of <xref href="SwiftlyS2.Shared.Menu.Components.InputComponent.AcceptedText" data-throw-if-not-resolved="false"></xref>.
       declaration: public string? AcceptedColor { get; set; }
       valueType:
@@ -40996,7 +40996,7 @@ categories:
       - '?'
     - name: AcceptedText
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.AcceptedText
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L69
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L70
       summary: The text shown briefly after a value is accepted, or null for the translated default.
       declaration: public string? AcceptedText { get; set; }
       valueType:
@@ -41005,7 +41005,7 @@ categories:
       - '?'
     - name: EmptyText
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.EmptyText
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L59
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L60
       summary: The text shown while no value has been entered, or null for the translated default.
       declaration: public string? EmptyText { get; set; }
       valueType:
@@ -41014,7 +41014,7 @@ categories:
       - '?'
     - name: HintMessage
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.HintMessage
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L54
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L55
       summary: The message sent to the player when the capture starts. Null sends the translated default, and an empty string sends nothing.
       declaration: public string? HintMessage { get; set; }
       valueType:
@@ -41023,7 +41023,7 @@ categories:
       - '?'
     - name: InvalidColor
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.InvalidColor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L89
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L90
       summary: The colour of <xref href="SwiftlyS2.Shared.Menu.Components.InputComponent.InvalidText" data-throw-if-not-resolved="false"></xref>.
       declaration: public string? InvalidColor { get; set; }
       valueType:
@@ -41032,7 +41032,7 @@ categories:
       - '?'
     - name: InvalidText
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.InvalidText
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L74
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L75
       summary: The text shown briefly after a value is rejected, or null for the translated default.
       declaration: public string? InvalidText { get; set; }
       valueType:
@@ -41041,7 +41041,7 @@ categories:
       - '?'
     - name: MaxLength
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.MaxLength
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L41
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L42
       summary: The longest value accepted. Longer input is cut. Never below one.
       declaration: public int MaxLength { get; set; }
       valueType:
@@ -41049,7 +41049,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: StatusDurationMs
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.StatusDurationMs
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L94
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L95
       summary: How long an accepted or invalid status stays on screen, in milliseconds.
       declaration: public int StatusDurationMs { get; set; }
       valueType:
@@ -41057,7 +41057,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: Validator
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.Validator
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L49
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L50
       summary: Decides whether a typed value is acceptable, or null to accept anything non-empty.
       declaration: public Func<string, bool>? Validator { get; set; }
       valueType:
@@ -41074,7 +41074,7 @@ categories:
       - '?'
     - name: WaitingForInputColor
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.WaitingForInputColor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L79
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L80
       summary: The colour of <xref href="SwiftlyS2.Shared.Menu.Components.InputComponent.WaitingForInputText" data-throw-if-not-resolved="false"></xref>.
       declaration: public string? WaitingForInputColor { get; set; }
       valueType:
@@ -41083,7 +41083,7 @@ categories:
       - '?'
     - name: WaitingForInputText
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.WaitingForInputText
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L64
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L65
       summary: The text shown while waiting for the player to type, or null for the translated default.
       declaration: public string? WaitingForInputText { get; set; }
       valueType:
@@ -41093,7 +41093,7 @@ categories:
     methods:
     - name: Coerce(IMenuSession, string)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.Coerce(SwiftlyS2.Shared.Menu.IMenuSession,System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L177
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L187
       summary: Adjusts a value before it is stored.
       declaration: protected override string Coerce(IMenuSession session, string value)
       parameters:
@@ -41116,7 +41116,7 @@ categories:
       remarks: Used for clamping into a range or into the bounds of a list.
     - name: GetHint(IMenuSession, Func<string, string>)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.GetHint(SwiftlyS2.Shared.Menu.IMenuSession,System.Func{System.String,System.String})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L35
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L36
       summary: Produces the hint shown while this component holds the selection.
       declaration: public override string? GetHint(IMenuSession session, Func<string, string> translate)
       parameters:
@@ -41148,7 +41148,7 @@ categories:
       remarks: Use this for a per-entry explanation, or to advertise keys the component takes over through <xref href="SwiftlyS2.Shared.Menu.IMenuComponent.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)" data-throw-if-not-resolved="false"></xref>.
     - name: HandleActionAsync(MenuActionContext)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L143
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L153
       summary: Offers an action to this component before the menu handles it.
       declaration: public override ValueTask<bool> HandleActionAsync(MenuActionContext context)
       parameters:
@@ -41170,7 +41170,7 @@ categories:
       remarks: Only the focused component is offered actions. Returning <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> is how a component takes over a key that would otherwise navigate or close the menu.
     - name: NeedsRedraw(IMenuSession, DateTime)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.NeedsRedraw(SwiftlyS2.Shared.Menu.IMenuSession,System.DateTime)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L97
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L98
       summary: Whether this component needs a new frame even though nothing invalidated the session.
       declaration: public override bool NeedsRedraw(IMenuSession session, DateTime now)
       parameters:
@@ -41193,7 +41193,7 @@ categories:
       remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
     - name: Render(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L105
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L115
       summary: Produces this component's renderer-agnostic output.
       declaration: public override MenuNode Render(IMenuComponentRenderContext context)
       parameters:
@@ -44475,7 +44475,7 @@ categories:
       remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
     - name: RawText(IMenuSession)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.RawText(SwiftlyS2.Shared.Menu.IMenuSession)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L143
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L148
       summary: Resolves the text to display for a session without fitting it.
       declaration: protected string RawText(IMenuSession session)
       parameters:
@@ -44492,7 +44492,7 @@ categories:
         description: The unfitted text.
     - name: Render(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L97
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L102
       summary: Produces this component's renderer-agnostic output.
       declaration: public override MenuNode Render(IMenuComponentRenderContext context)
       parameters:
@@ -44510,7 +44510,7 @@ categories:
         description: The nodes describing this component.
     - name: RenderWaiting(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.RenderWaiting(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L111
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L116
       summary: Produces the placeholder shown while an activation is still running.
       declaration: protected MenuNode? RenderWaiting(IMenuComponentRenderContext context)
       parameters:
@@ -44530,7 +44530,7 @@ categories:
       remarks: Components that build their own node tree should return this first when it is not null, so a slow callback is visible to the player rather than looking like a dead key.
     - name: ResolveStyle(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.ResolveStyle(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L150
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L155
       summary: Resolves the style to draw with, accounting for the disabled state.
       declaration: protected virtual MenuTextStyle ResolveStyle(IMenuComponentRenderContext context)
       parameters:
@@ -44548,7 +44548,7 @@ categories:
         description: The style to use.
     - name: ResolveText(IMenuSession)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.ResolveText(SwiftlyS2.Shared.Menu.IMenuSession)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L126
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L131
       summary: Resolves the text to display for a session, fitted to <xref href="SwiftlyS2.Shared.Menu.Components.TextComponent.MaxWidth" data-throw-if-not-resolved="false"></xref>.
       declaration: protected string ResolveText(IMenuSession session)
       parameters:
@@ -54763,16 +54763,16 @@ categories:
     type: Struct
     uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L14
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L15
     declaration: public struct CRecipientFilter
     constructors:
     - name: CRecipientFilter()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.#ctor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L25
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L26
       declaration: public CRecipientFilter()
     - name: CRecipientFilter(NetChannelBufType_t, bool)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.#ctor(SwiftlyS2.Shared.Natives.NetChannelBufType_t,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L30
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L31
       declaration: public CRecipientFilter(NetChannelBufType_t BufType = NetChannelBufType_t.BUF_RELIABLE, bool bInitMessage = false)
       parameters:
       - name: BufType
@@ -54789,7 +54789,7 @@ categories:
     fields:
     - name: BufferType
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.BufferType
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L20
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L21
       declaration: public NetChannelBufType_t BufferType
       valueType:
       - text: NetChannelBufType_t
@@ -54797,28 +54797,28 @@ categories:
         uid: SwiftlyS2.Shared.Natives.NetChannelBufType_t
     - name: DisabledPrediction
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.DisabledPrediction
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L22
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L23
       declaration: public bool DisabledPrediction
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: InitMessage
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.InitMessage
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L21
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L22
       declaration: public bool InitMessage
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: PredictedSlot
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.PredictedSlot
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L19
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L20
       declaration: public int PredictedSlot
       valueType:
       - text: int
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: RecipientsMask
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.RecipientsMask
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L18
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L19
       declaration: public ulong RecipientsMask
       valueType:
       - text: ulong
@@ -54826,11 +54826,11 @@ categories:
     methods:
     - name: AddAllPlayers()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.AddAllPlayers
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L94
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L95
       declaration: public void AddAllPlayers()
     - name: AddRecipient(int)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.AddRecipient(System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L104
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L105
       declaration: public void AddRecipient(int playerid)
       parameters:
       - name: playerid
@@ -54839,7 +54839,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: FromMask(ulong)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromMask(System.UInt64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L38
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L39
       declaration: public static CRecipientFilter FromMask(ulong playerMask)
       parameters:
       - name: playerMask
@@ -54853,7 +54853,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: FromPlayers(params int[])
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromPlayers(System.Int32[])
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L46
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L47
       declaration: public static CRecipientFilter FromPlayers(params int[] players)
       parameters:
       - name: players
@@ -54869,7 +54869,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: FromPlayers(params IPlayer[])
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromPlayers(SwiftlyS2.Shared.Players.IPlayer[])
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L56
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L57
       declaration: public static CRecipientFilter FromPlayers(params IPlayer[] players)
       parameters:
       - name: players
@@ -54886,7 +54886,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: FromPlayers(IEnumerable<IPlayer>)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromPlayers(System.Collections.Generic.IEnumerable{SwiftlyS2.Shared.Players.IPlayer})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L69
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L70
       declaration: public static CRecipientFilter FromPlayers(IEnumerable<IPlayer> players)
       parameters:
       - name: players
@@ -54905,7 +54905,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: FromSingle(int)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromSingle(System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L82
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L83
       declaration: public static CRecipientFilter FromSingle(int player)
       parameters:
       - name: player
@@ -54919,7 +54919,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: GetRecipientCount()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.GetRecipientCount
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L118
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L119
       declaration: public int GetRecipientCount()
       returns:
         type:
@@ -54927,7 +54927,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: GetRecipients()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.GetRecipients
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L131
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L124
       declaration: public IEnumerable<int> GetRecipients()
       returns:
         type:
@@ -54939,11 +54939,11 @@ categories:
         - '>'
     - name: RemoveAllPlayers()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.RemoveAllPlayers
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L99
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L100
       declaration: public void RemoveAllPlayers()
     - name: RemoveRecipient(int)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.RemoveRecipient(System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L111
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L112
       declaration: public void RemoveRecipient(int playerid)
       parameters:
       - name: playerid
@@ -54952,7 +54952,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: ToMask()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.ToMask
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L89
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L90
       declaration: public ulong ToMask()
       returns:
         type:
@@ -61844,7 +61844,7 @@ categories:
     type: Enum
     uid: SwiftlyS2.Shared.Natives.NetChannelBufType_t
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L6
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L7
     declaration: 'public enum NetChannelBufType_t : sbyte'
     fields:
     - name: BUF_DEFAULT
