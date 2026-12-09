@@ -47897,7 +47897,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Menu.MenuTextLayout
     parent: SwiftlyS2.Shared.Menu
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L65
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L63
     summary: Fits text into a width budget, scrolling it when asked.
     declaration: public static class MenuTextLayout
     inherits:
@@ -47907,7 +47907,7 @@ categories:
     fields:
     - name: MinimumIntervalMs
       uid: SwiftlyS2.Shared.Menu.MenuTextLayout.MinimumIntervalMs
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L70
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L68
       summary: The shortest interval an animation may advance at.
       declaration: public const int MinimumIntervalMs = 15
       valueType:
@@ -47916,7 +47916,7 @@ categories:
     methods:
     - name: Apply(string, MenuTextOverflow, float, MenuTextScrollState, DateTime, int, int)
       uid: SwiftlyS2.Shared.Menu.MenuTextLayout.Apply(System.String,SwiftlyS2.Shared.Menu.MenuTextOverflow,System.Single,SwiftlyS2.Shared.Menu.MenuTextScrollState,System.DateTime,System.Int32,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L85
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L84
       summary: Fits text into a width budget, advancing the animation when one is running.
       declaration: public static string Apply(string text, MenuTextOverflow overflow, float maxWidth, MenuTextScrollState state, DateTime now, int updateIntervalMs = 120, int pauseIntervalMs = 1000)
       parameters:
@@ -47966,7 +47966,7 @@ categories:
         description: The text to display.
     - name: IsScrolling(MenuTextOverflow)
       uid: SwiftlyS2.Shared.Menu.MenuTextLayout.IsScrolling(SwiftlyS2.Shared.Menu.MenuTextOverflow)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L153
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L157
       summary: Whether an overflow mode animates over time.
       declaration: public static bool IsScrolling(MenuTextOverflow overflow)
       parameters:
@@ -47983,7 +47983,7 @@ categories:
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> for the scrolling modes.
     - name: NeedsRedraw(string, MenuTextOverflow, float, MenuTextScrollState, DateTime, int)
       uid: SwiftlyS2.Shared.Menu.MenuTextLayout.NeedsRedraw(System.String,SwiftlyS2.Shared.Menu.MenuTextOverflow,System.Single,SwiftlyS2.Shared.Menu.MenuTextScrollState,System.DateTime,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L122
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L131
       summary: Whether the animation would advance if a frame were drawn now.
       declaration: public static bool NeedsRedraw(string text, MenuTextOverflow overflow, float maxWidth, MenuTextScrollState state, DateTime now, int updateIntervalMs = 120)
       parameters:
@@ -48094,7 +48094,7 @@ categories:
     type: Enum
     uid: SwiftlyS2.Shared.Menu.MenuTextOverflow
     parent: SwiftlyS2.Shared.Menu
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L8
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L6
     summary: What a component does with text wider than the space it is given.
     declaration: public enum MenuTextOverflow
     fields:
@@ -48123,7 +48123,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Menu.MenuTextScrollState
     parent: SwiftlyS2.Shared.Menu
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L39
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L37
     summary: One player's scroll position for one piece of animated text.
     declaration: public sealed class MenuTextScrollState
     inherits:
@@ -48133,7 +48133,7 @@ categories:
     properties:
     - name: LastUpdate
       uid: SwiftlyS2.Shared.Menu.MenuTextScrollState.LastUpdate
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L49
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L47
       summary: When the offset last advanced.
       declaration: public DateTime LastUpdate { get; set; }
       valueType:
@@ -48141,7 +48141,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.datetime
     - name: Offset
       uid: SwiftlyS2.Shared.Menu.MenuTextScrollState.Offset
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L44
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L42
       summary: How many characters the window has moved.
       declaration: public int Offset { get; set; }
       valueType:
@@ -48149,7 +48149,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: PauseUntil
       uid: SwiftlyS2.Shared.Menu.MenuTextScrollState.PauseUntil
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L54
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L52
       summary: When the pause at the end of a cycle expires.
       declaration: public DateTime PauseUntil { get; set; }
       valueType:
@@ -106302,7 +106302,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Helper.ChatColors
     parent: SwiftlyS2.Shared
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L35
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L41
     declaration: public static class Helper.ChatColors
     inherits:
     - text: object
@@ -106310,147 +106310,147 @@ categories:
     fields:
     - name: Blue
       uid: SwiftlyS2.Shared.Helper.ChatColors.Blue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L52
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L58
       declaration: public static string Blue
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: BlueGrey
       uid: SwiftlyS2.Shared.Helper.ChatColors.BlueGrey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L54
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L60
       declaration: public static string BlueGrey
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: DarkBlue
       uid: SwiftlyS2.Shared.Helper.ChatColors.DarkBlue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L53
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L59
       declaration: public static string DarkBlue
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: DarkRed
       uid: SwiftlyS2.Shared.Helper.ChatColors.DarkRed
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L39
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L45
       declaration: public static string DarkRed
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Default
       uid: SwiftlyS2.Shared.Helper.ChatColors.Default
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L37
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L43
       declaration: public static string Default
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Gold
       uid: SwiftlyS2.Shared.Helper.ChatColors.Gold
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L50
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L56
       declaration: public static string Gold
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Green
       uid: SwiftlyS2.Shared.Helper.ChatColors.Green
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L40
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L46
       declaration: public static string Green
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Grey
       uid: SwiftlyS2.Shared.Helper.ChatColors.Grey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L48
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L54
       declaration: public static string Grey
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: LightBlue
       uid: SwiftlyS2.Shared.Helper.ChatColors.LightBlue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L42
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L48
       declaration: public static string LightBlue
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: LightPurple
       uid: SwiftlyS2.Shared.Helper.ChatColors.LightPurple
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L46
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L52
       declaration: public static string LightPurple
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: LightRed
       uid: SwiftlyS2.Shared.Helper.ChatColors.LightRed
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L56
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L62
       declaration: public static string LightRed
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: LightYellow
       uid: SwiftlyS2.Shared.Helper.ChatColors.LightYellow
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L41
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L47
       declaration: public static string LightYellow
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Lime
       uid: SwiftlyS2.Shared.Helper.ChatColors.Lime
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L44
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L50
       declaration: public static string Lime
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Magenta
       uid: SwiftlyS2.Shared.Helper.ChatColors.Magenta
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L55
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L61
       declaration: public static string Magenta
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Olive
       uid: SwiftlyS2.Shared.Helper.ChatColors.Olive
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L43
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L49
       declaration: public static string Olive
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Orange
       uid: SwiftlyS2.Shared.Helper.ChatColors.Orange
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L57
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L63
       declaration: public static string Orange
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Purple
       uid: SwiftlyS2.Shared.Helper.ChatColors.Purple
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L47
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L53
       declaration: public static string Purple
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Red
       uid: SwiftlyS2.Shared.Helper.ChatColors.Red
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L45
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L51
       declaration: public static string Red
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Silver
       uid: SwiftlyS2.Shared.Helper.ChatColors.Silver
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L51
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L57
       declaration: public static string Silver
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: White
       uid: SwiftlyS2.Shared.Helper.ChatColors.White
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L38
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L44
       declaration: public static string White
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Yellow
       uid: SwiftlyS2.Shared.Helper.ChatColors.Yellow
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L49
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L55
       declaration: public static string Yellow
       valueType:
       - text: string
@@ -106459,7 +106459,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Helper
     parent: SwiftlyS2.Shared
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L7
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L9
     declaration: public static class Helper
     inherits:
     - text: object
@@ -106467,7 +106467,7 @@ categories:
     methods:
     - name: AsProtobuf<T>(nint, bool)
       uid: SwiftlyS2.Shared.Helper.AsProtobuf``1(System.IntPtr,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L98
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L261
       summary: Convert the pointer to the protobuf class.
       declaration: 'public static T AsProtobuf<T>(nint ptr, bool manuallyAllocated) where T : ITypedProtobuf<T>'
       parameters:
@@ -106490,7 +106490,7 @@ categories:
         description: The protobuf class to convert to.
     - name: AsSchema<T>(nint)
       uid: SwiftlyS2.Shared.Helper.AsSchema``1(System.IntPtr)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L86
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L249
       summary: Convert the pointer to the schema class.
       declaration: 'public static T AsSchema<T>(nint ptr) where T : ISchemaClass<T>'
       parameters:
@@ -106508,7 +106508,7 @@ categories:
         description: The schema class to convert to.
     - name: Colored(string)
       uid: SwiftlyS2.Shared.Helper.Colored(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L65
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L71
       summary: Replace the color codes in the text with the corresponding color codes.
       declaration: public static string Colored(this string text)
       parameters:
@@ -106524,7 +106524,7 @@ categories:
         description: The text with the color codes replaced.
     - name: EstimateTextWidth(string)
       uid: SwiftlyS2.Shared.Helper.EstimateTextWidth(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L145
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L308
       summary: Estimates the display width of a text string based on character types.
       declaration: public static float EstimateTextWidth(string text)
       parameters:
@@ -106540,7 +106540,7 @@ categories:
         description: The estimated display width in relative units.
     - name: GetCharWidth(char)
       uid: SwiftlyS2.Shared.Helper.GetCharWidth(System.Char)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L119
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L282
       summary: 'Estimates the display width of a character based on its type. Inspired by: https://github.com/spectreconsole/wcwidth'
       declaration: public static float GetCharWidth(char c)
       parameters:
@@ -106556,7 +106556,7 @@ categories:
         description: The estimated display width in relative units.
     - name: GetSchemaSize<T>()
       uid: SwiftlyS2.Shared.Helper.GetSchemaSize``1
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L108
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L271
       summary: Get the size of a schema class.
       declaration: 'public static int GetSchemaSize<T>() where T : ISchemaClass<T>'
       returns:
@@ -106569,7 +106569,7 @@ categories:
         description: The schema class to get the size of.
     - name: ParseHexColor(string, bool)
       uid: SwiftlyS2.Shared.Helper.ParseHexColor(System.String,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L153
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Helper.cs#L327
       summary: Parses a hex color string and returns the RGBA color components.
       declaration: public static (int? r, int? g, int? b, int? a) ParseHexColor(string hexColor, bool alphaFirst = false)
       parameters:
