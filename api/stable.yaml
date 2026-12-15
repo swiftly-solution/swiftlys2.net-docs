@@ -39635,15 +39635,15 @@ categories:
     - name: CallOriginal
       uid: SwiftlyS2.Shared.Memory.IUnmanagedFunction`1.CallOriginal
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Memory/IUnmanagedFunction.cs#L16
-      summary: The unhooked original function delegate. Call this if you don't want your invocation to be hooked.
+      summary: The unhooked original function delegate. This delegate can be cached across hook changes.
       declaration: TDelegate CallOriginal { get; }
       valueType:
       - TDelegate
     methods:
     - name: AddHook(Func<Func<TDelegate>, TDelegate>)
       uid: SwiftlyS2.Shared.Memory.IUnmanagedFunction`1.AddHook(System.Func{System.Func{`0},`0})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Memory/IUnmanagedFunction.cs#L32
-      summary: Hook a native function at the specified address with a managed callback. The <code class="paramref">callbackBuilder</code> receives the pointer to the "next" function in the chain (previous callback if any, or the original function pointer if this is the first callback), and must return a delegate matching the native function signature with proper calling convention.
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Memory/IUnmanagedFunction.cs#L31
+      summary: Hook a native function at the specified address with a managed callback. The builder can resolve next() immediately or inside the callback. Invoke the resulting delegate only during that callback. For independent calls use <xref href="SwiftlyS2.Shared.Memory.IUnmanagedFunction%601.CallOriginal" data-throw-if-not-resolved="false"></xref>.
       declaration: Guid AddHook(Func<Func<TDelegate>, TDelegate> callbackBuilder)
       parameters:
       - name: callbackBuilder
@@ -39668,7 +39668,7 @@ categories:
         description: a guid for the hook.
     - name: RemoveHook(Guid)
       uid: SwiftlyS2.Shared.Memory.IUnmanagedFunction`1.RemoveHook(System.Guid)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Memory/IUnmanagedFunction.cs#L38
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Memory/IUnmanagedFunction.cs#L37
       summary: Unhook a hook by its id.
       declaration: void RemoveHook(Guid id)
       parameters:
@@ -40930,7 +40930,7 @@ categories:
     constructors:
     - name: InputComponent(string, string, Func<string, bool>?, Action<MenuValueChangedContext<string>>?, string?)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.#ctor(System.String,System.String,System.Func{System.String,System.Boolean},System.Action{SwiftlyS2.Shared.Menu.Components.MenuValueChangedContext{System.String}},System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L22
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L23
       summary: Creates an input.
       declaration: public InputComponent(string text = "", string defaultValue = "", Func<string, bool>? validator = null, Action<MenuValueChangedContext<string>>? onChanged = null, string? id = null)
       parameters:
@@ -40987,7 +40987,7 @@ categories:
     properties:
     - name: AcceptedColor
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.AcceptedColor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L84
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L85
       summary: The colour of <xref href="SwiftlyS2.Shared.Menu.Components.InputComponent.AcceptedText" data-throw-if-not-resolved="false"></xref>.
       declaration: public string? AcceptedColor { get; set; }
       valueType:
@@ -40996,7 +40996,7 @@ categories:
       - '?'
     - name: AcceptedText
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.AcceptedText
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L69
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L70
       summary: The text shown briefly after a value is accepted, or null for the translated default.
       declaration: public string? AcceptedText { get; set; }
       valueType:
@@ -41005,7 +41005,7 @@ categories:
       - '?'
     - name: EmptyText
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.EmptyText
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L59
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L60
       summary: The text shown while no value has been entered, or null for the translated default.
       declaration: public string? EmptyText { get; set; }
       valueType:
@@ -41014,7 +41014,7 @@ categories:
       - '?'
     - name: HintMessage
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.HintMessage
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L54
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L55
       summary: The message sent to the player when the capture starts. Null sends the translated default, and an empty string sends nothing.
       declaration: public string? HintMessage { get; set; }
       valueType:
@@ -41023,7 +41023,7 @@ categories:
       - '?'
     - name: InvalidColor
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.InvalidColor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L89
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L90
       summary: The colour of <xref href="SwiftlyS2.Shared.Menu.Components.InputComponent.InvalidText" data-throw-if-not-resolved="false"></xref>.
       declaration: public string? InvalidColor { get; set; }
       valueType:
@@ -41032,7 +41032,7 @@ categories:
       - '?'
     - name: InvalidText
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.InvalidText
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L74
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L75
       summary: The text shown briefly after a value is rejected, or null for the translated default.
       declaration: public string? InvalidText { get; set; }
       valueType:
@@ -41041,7 +41041,7 @@ categories:
       - '?'
     - name: MaxLength
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.MaxLength
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L41
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L42
       summary: The longest value accepted. Longer input is cut. Never below one.
       declaration: public int MaxLength { get; set; }
       valueType:
@@ -41049,7 +41049,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: StatusDurationMs
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.StatusDurationMs
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L94
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L95
       summary: How long an accepted or invalid status stays on screen, in milliseconds.
       declaration: public int StatusDurationMs { get; set; }
       valueType:
@@ -41057,7 +41057,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: Validator
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.Validator
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L49
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L50
       summary: Decides whether a typed value is acceptable, or null to accept anything non-empty.
       declaration: public Func<string, bool>? Validator { get; set; }
       valueType:
@@ -41074,7 +41074,7 @@ categories:
       - '?'
     - name: WaitingForInputColor
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.WaitingForInputColor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L79
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L80
       summary: The colour of <xref href="SwiftlyS2.Shared.Menu.Components.InputComponent.WaitingForInputText" data-throw-if-not-resolved="false"></xref>.
       declaration: public string? WaitingForInputColor { get; set; }
       valueType:
@@ -41083,7 +41083,7 @@ categories:
       - '?'
     - name: WaitingForInputText
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.WaitingForInputText
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L64
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L65
       summary: The text shown while waiting for the player to type, or null for the translated default.
       declaration: public string? WaitingForInputText { get; set; }
       valueType:
@@ -41093,7 +41093,7 @@ categories:
     methods:
     - name: Coerce(IMenuSession, string)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.Coerce(SwiftlyS2.Shared.Menu.IMenuSession,System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L177
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L187
       summary: Adjusts a value before it is stored.
       declaration: protected override string Coerce(IMenuSession session, string value)
       parameters:
@@ -41116,7 +41116,7 @@ categories:
       remarks: Used for clamping into a range or into the bounds of a list.
     - name: GetHint(IMenuSession, Func<string, string>)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.GetHint(SwiftlyS2.Shared.Menu.IMenuSession,System.Func{System.String,System.String})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L35
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L36
       summary: Produces the hint shown while this component holds the selection.
       declaration: public override string? GetHint(IMenuSession session, Func<string, string> translate)
       parameters:
@@ -41148,7 +41148,7 @@ categories:
       remarks: Use this for a per-entry explanation, or to advertise keys the component takes over through <xref href="SwiftlyS2.Shared.Menu.IMenuComponent.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)" data-throw-if-not-resolved="false"></xref>.
     - name: HandleActionAsync(MenuActionContext)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L143
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L153
       summary: Offers an action to this component before the menu handles it.
       declaration: public override ValueTask<bool> HandleActionAsync(MenuActionContext context)
       parameters:
@@ -41170,7 +41170,7 @@ categories:
       remarks: Only the focused component is offered actions. Returning <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> is how a component takes over a key that would otherwise navigate or close the menu.
     - name: NeedsRedraw(IMenuSession, DateTime)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.NeedsRedraw(SwiftlyS2.Shared.Menu.IMenuSession,System.DateTime)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L97
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L98
       summary: Whether this component needs a new frame even though nothing invalidated the session.
       declaration: public override bool NeedsRedraw(IMenuSession session, DateTime now)
       parameters:
@@ -41193,7 +41193,7 @@ categories:
       remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
     - name: Render(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L105
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L115
       summary: Produces this component's renderer-agnostic output.
       declaration: public override MenuNode Render(IMenuComponentRenderContext context)
       parameters:
@@ -44475,7 +44475,7 @@ categories:
       remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
     - name: RawText(IMenuSession)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.RawText(SwiftlyS2.Shared.Menu.IMenuSession)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L143
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L148
       summary: Resolves the text to display for a session without fitting it.
       declaration: protected string RawText(IMenuSession session)
       parameters:
@@ -44492,7 +44492,7 @@ categories:
         description: The unfitted text.
     - name: Render(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L97
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L102
       summary: Produces this component's renderer-agnostic output.
       declaration: public override MenuNode Render(IMenuComponentRenderContext context)
       parameters:
@@ -44510,7 +44510,7 @@ categories:
         description: The nodes describing this component.
     - name: RenderWaiting(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.RenderWaiting(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L111
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L116
       summary: Produces the placeholder shown while an activation is still running.
       declaration: protected MenuNode? RenderWaiting(IMenuComponentRenderContext context)
       parameters:
@@ -44530,7 +44530,7 @@ categories:
       remarks: Components that build their own node tree should return this first when it is not null, so a slow callback is visible to the player rather than looking like a dead key.
     - name: ResolveStyle(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.ResolveStyle(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L150
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L155
       summary: Resolves the style to draw with, accounting for the disabled state.
       declaration: protected virtual MenuTextStyle ResolveStyle(IMenuComponentRenderContext context)
       parameters:
@@ -44548,7 +44548,7 @@ categories:
         description: The style to use.
     - name: ResolveText(IMenuSession)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.ResolveText(SwiftlyS2.Shared.Menu.IMenuSession)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L126
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L131
       summary: Resolves the text to display for a session, fitted to <xref href="SwiftlyS2.Shared.Menu.Components.TextComponent.MaxWidth" data-throw-if-not-resolved="false"></xref>.
       declaration: protected string ResolveText(IMenuSession session)
       parameters:
@@ -47897,7 +47897,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Menu.MenuTextLayout
     parent: SwiftlyS2.Shared.Menu
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L65
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L63
     summary: Fits text into a width budget, scrolling it when asked.
     declaration: public static class MenuTextLayout
     inherits:
@@ -47907,7 +47907,7 @@ categories:
     fields:
     - name: MinimumIntervalMs
       uid: SwiftlyS2.Shared.Menu.MenuTextLayout.MinimumIntervalMs
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L70
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L68
       summary: The shortest interval an animation may advance at.
       declaration: public const int MinimumIntervalMs = 15
       valueType:
@@ -47916,7 +47916,7 @@ categories:
     methods:
     - name: Apply(string, MenuTextOverflow, float, MenuTextScrollState, DateTime, int, int)
       uid: SwiftlyS2.Shared.Menu.MenuTextLayout.Apply(System.String,SwiftlyS2.Shared.Menu.MenuTextOverflow,System.Single,SwiftlyS2.Shared.Menu.MenuTextScrollState,System.DateTime,System.Int32,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L85
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L84
       summary: Fits text into a width budget, advancing the animation when one is running.
       declaration: public static string Apply(string text, MenuTextOverflow overflow, float maxWidth, MenuTextScrollState state, DateTime now, int updateIntervalMs = 120, int pauseIntervalMs = 1000)
       parameters:
@@ -47966,7 +47966,7 @@ categories:
         description: The text to display.
     - name: IsScrolling(MenuTextOverflow)
       uid: SwiftlyS2.Shared.Menu.MenuTextLayout.IsScrolling(SwiftlyS2.Shared.Menu.MenuTextOverflow)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L153
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L157
       summary: Whether an overflow mode animates over time.
       declaration: public static bool IsScrolling(MenuTextOverflow overflow)
       parameters:
@@ -47983,7 +47983,7 @@ categories:
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> for the scrolling modes.
     - name: NeedsRedraw(string, MenuTextOverflow, float, MenuTextScrollState, DateTime, int)
       uid: SwiftlyS2.Shared.Menu.MenuTextLayout.NeedsRedraw(System.String,SwiftlyS2.Shared.Menu.MenuTextOverflow,System.Single,SwiftlyS2.Shared.Menu.MenuTextScrollState,System.DateTime,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L122
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L131
       summary: Whether the animation would advance if a frame were drawn now.
       declaration: public static bool NeedsRedraw(string text, MenuTextOverflow overflow, float maxWidth, MenuTextScrollState state, DateTime now, int updateIntervalMs = 120)
       parameters:
@@ -48094,7 +48094,7 @@ categories:
     type: Enum
     uid: SwiftlyS2.Shared.Menu.MenuTextOverflow
     parent: SwiftlyS2.Shared.Menu
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L8
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L6
     summary: What a component does with text wider than the space it is given.
     declaration: public enum MenuTextOverflow
     fields:
@@ -48123,7 +48123,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Menu.MenuTextScrollState
     parent: SwiftlyS2.Shared.Menu
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L39
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L37
     summary: One player's scroll position for one piece of animated text.
     declaration: public sealed class MenuTextScrollState
     inherits:
@@ -48133,7 +48133,7 @@ categories:
     properties:
     - name: LastUpdate
       uid: SwiftlyS2.Shared.Menu.MenuTextScrollState.LastUpdate
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L49
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L47
       summary: When the offset last advanced.
       declaration: public DateTime LastUpdate { get; set; }
       valueType:
@@ -48141,7 +48141,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.datetime
     - name: Offset
       uid: SwiftlyS2.Shared.Menu.MenuTextScrollState.Offset
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L44
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L42
       summary: How many characters the window has moved.
       declaration: public int Offset { get; set; }
       valueType:
@@ -48149,7 +48149,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: PauseUntil
       uid: SwiftlyS2.Shared.Menu.MenuTextScrollState.PauseUntil
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L54
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Modules/Menu/Rendering/MenuTextLayout.cs#L52
       summary: When the pause at the end of a cycle expires.
       declaration: public DateTime PauseUntil { get; set; }
       valueType:
@@ -53715,7 +53715,7 @@ categories:
     type: Struct
     uid: SwiftlyS2.Shared.Natives.CHandle`1
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L13
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L15
     declaration: 'public struct CHandle<T> : ICHandle where T : class, ISchemaClass<T>'
     typeParameters:
     - name: T
@@ -53726,7 +53726,7 @@ categories:
     constructors:
     - name: CHandle(uint)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.#ctor(System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L13
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L15
       declaration: public CHandle(uint raw)
       parameters:
       - name: raw
@@ -53736,14 +53736,14 @@ categories:
     properties:
     - name: EntityIndex
       uid: SwiftlyS2.Shared.Natives.CHandle`1.EntityIndex
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L17
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L19
       declaration: public readonly uint EntityIndex { get; }
       valueType:
       - text: uint
         url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: Invalid
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Invalid
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L46
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L53
       declaration: public static CHandle<T> Invalid { get; }
       valueType:
       - text: CHandle
@@ -53754,28 +53754,28 @@ categories:
       - '>'
     - name: IsValid
       uid: SwiftlyS2.Shared.Natives.CHandle`1.IsValid
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L19
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L22
       declaration: public readonly bool IsValid { get; }
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: Raw
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Raw
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L16
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L18
       declaration: public uint Raw { readonly get; set; }
       valueType:
       - text: uint
         url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: SerialNumber
       uid: SwiftlyS2.Shared.Natives.CHandle`1.SerialNumber
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L18
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L20
       declaration: public readonly uint SerialNumber { get; }
       valueType:
       - text: uint
         url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: Value
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Value
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L28
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L33
       declaration: public T? Value { readonly get; set; }
       valueType:
       - T
@@ -53783,7 +53783,7 @@ categories:
     methods:
     - name: Equals(CHandle<T>?)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Equals(System.Nullable{SwiftlyS2.Shared.Natives.CHandle{`0}})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L73
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L87
       declaration: public readonly bool Equals(CHandle<T>? other)
       parameters:
       - name: other
@@ -53801,7 +53801,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: Equals(object?)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.Equals(System.Object)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L74
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L88
       summary: Indicates whether this instance and a specified object are equal.
       declaration: public override readonly bool Equals(object? obj)
       parameters:
@@ -53818,7 +53818,7 @@ categories:
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">obj</code> and this instance are the same type and represent the same value; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
     - name: FromPackedInt(int)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.FromPackedInt(System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L48
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L55
       declaration: public static CHandle<T> FromPackedInt(int packed_handle)
       parameters:
       - name: packed_handle
@@ -53835,7 +53835,7 @@ categories:
         - '>'
     - name: GetHashCode()
       uid: SwiftlyS2.Shared.Natives.CHandle`1.GetHashCode
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L75
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L89
       summary: Returns the hash code for this instance.
       declaration: public override readonly int GetHashCode()
       returns:
@@ -53845,7 +53845,7 @@ categories:
         description: A 32-bit signed integer that is the hash code for this instance.
     - name: ToPackedInt()
       uid: SwiftlyS2.Shared.Natives.CHandle`1.ToPackedInt
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L64
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L77
       declaration: public readonly int ToPackedInt()
       returns:
         type:
@@ -53853,7 +53853,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: ToString()
       uid: SwiftlyS2.Shared.Natives.CHandle`1.ToString
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L76
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L90
       summary: Returns the fully qualified type name of this instance.
       declaration: public override readonly string ToString()
       returns:
@@ -53864,7 +53864,7 @@ categories:
     operators:
     - name: operator ==(CHandle<T>, CHandle<T>)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.op_Equality(SwiftlyS2.Shared.Natives.CHandle{`0},SwiftlyS2.Shared.Natives.CHandle{`0})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L69
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L83
       declaration: public static bool operator ==(CHandle<T> left, CHandle<T> right)
       parameters:
       - name: left
@@ -53889,7 +53889,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: implicit operator T(CHandle<T>)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.op_Implicit(SwiftlyS2.Shared.Natives.CHandle{`0})~`0
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L71
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L85
       declaration: public static implicit operator T(CHandle<T> handle)
       parameters:
       - name: handle
@@ -53905,7 +53905,7 @@ categories:
         - T
     - name: operator !=(CHandle<T>, CHandle<T>)
       uid: SwiftlyS2.Shared.Natives.CHandle`1.op_Inequality(SwiftlyS2.Shared.Natives.CHandle{`0},SwiftlyS2.Shared.Natives.CHandle{`0})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L70
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L84
       declaration: public static bool operator !=(CHandle<T> left, CHandle<T> right)
       parameters:
       - name: left
@@ -54763,16 +54763,16 @@ categories:
     type: Struct
     uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L14
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L15
     declaration: public struct CRecipientFilter
     constructors:
     - name: CRecipientFilter()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.#ctor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L25
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L26
       declaration: public CRecipientFilter()
     - name: CRecipientFilter(NetChannelBufType_t, bool)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.#ctor(SwiftlyS2.Shared.Natives.NetChannelBufType_t,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L30
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L31
       declaration: public CRecipientFilter(NetChannelBufType_t BufType = NetChannelBufType_t.BUF_RELIABLE, bool bInitMessage = false)
       parameters:
       - name: BufType
@@ -54789,7 +54789,7 @@ categories:
     fields:
     - name: BufferType
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.BufferType
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L20
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L21
       declaration: public NetChannelBufType_t BufferType
       valueType:
       - text: NetChannelBufType_t
@@ -54797,28 +54797,28 @@ categories:
         uid: SwiftlyS2.Shared.Natives.NetChannelBufType_t
     - name: DisabledPrediction
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.DisabledPrediction
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L22
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L23
       declaration: public bool DisabledPrediction
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: InitMessage
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.InitMessage
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L21
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L22
       declaration: public bool InitMessage
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: PredictedSlot
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.PredictedSlot
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L19
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L20
       declaration: public int PredictedSlot
       valueType:
       - text: int
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: RecipientsMask
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.RecipientsMask
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L18
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L19
       declaration: public ulong RecipientsMask
       valueType:
       - text: ulong
@@ -54826,11 +54826,11 @@ categories:
     methods:
     - name: AddAllPlayers()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.AddAllPlayers
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L94
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L95
       declaration: public void AddAllPlayers()
     - name: AddRecipient(int)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.AddRecipient(System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L104
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L105
       declaration: public void AddRecipient(int playerid)
       parameters:
       - name: playerid
@@ -54839,7 +54839,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: FromMask(ulong)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromMask(System.UInt64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L38
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L39
       declaration: public static CRecipientFilter FromMask(ulong playerMask)
       parameters:
       - name: playerMask
@@ -54853,7 +54853,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: FromPlayers(params int[])
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromPlayers(System.Int32[])
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L46
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L47
       declaration: public static CRecipientFilter FromPlayers(params int[] players)
       parameters:
       - name: players
@@ -54869,7 +54869,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: FromPlayers(params IPlayer[])
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromPlayers(SwiftlyS2.Shared.Players.IPlayer[])
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L56
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L57
       declaration: public static CRecipientFilter FromPlayers(params IPlayer[] players)
       parameters:
       - name: players
@@ -54886,7 +54886,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: FromPlayers(IEnumerable<IPlayer>)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromPlayers(System.Collections.Generic.IEnumerable{SwiftlyS2.Shared.Players.IPlayer})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L69
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L70
       declaration: public static CRecipientFilter FromPlayers(IEnumerable<IPlayer> players)
       parameters:
       - name: players
@@ -54905,7 +54905,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: FromSingle(int)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.FromSingle(System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L82
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L83
       declaration: public static CRecipientFilter FromSingle(int player)
       parameters:
       - name: player
@@ -54919,7 +54919,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: GetRecipientCount()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.GetRecipientCount
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L118
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L119
       declaration: public int GetRecipientCount()
       returns:
         type:
@@ -54927,7 +54927,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: GetRecipients()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.GetRecipients
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L131
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L124
       declaration: public IEnumerable<int> GetRecipients()
       returns:
         type:
@@ -54939,11 +54939,11 @@ categories:
         - '>'
     - name: RemoveAllPlayers()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.RemoveAllPlayers
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L99
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L100
       declaration: public void RemoveAllPlayers()
     - name: RemoveRecipient(int)
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.RemoveRecipient(System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L111
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L112
       declaration: public void RemoveRecipient(int playerid)
       parameters:
       - name: playerid
@@ -54952,7 +54952,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: ToMask()
       uid: SwiftlyS2.Shared.Natives.CRecipientFilter.ToMask
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L89
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L90
       declaration: public ulong ToMask()
       returns:
         type:
@@ -58033,7 +58033,7 @@ categories:
     type: Struct
     uid: SwiftlyS2.Shared.Natives.CVariant`1
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L138
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L156
     declaration: 'public struct CVariant<TAllocator> : IDisposable where TAllocator : IVariantAllocator'
     typeParameters:
     - name: TAllocator
@@ -58043,11 +58043,11 @@ categories:
     constructors:
     - name: CVariant()
       uid: SwiftlyS2.Shared.Natives.CVariant`1.#ctor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L149
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L167
       declaration: public CVariant()
     - name: CVariant(object?)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.#ctor(System.Object)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L155
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L173
       declaration: public CVariant(object? value)
       parameters:
       - name: value
@@ -58058,7 +58058,7 @@ categories:
     fields:
     - name: DataType
       uid: SwiftlyS2.Shared.Natives.CVariant`1.DataType
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L143
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L161
       declaration: public VariantFieldType DataType
       valueType:
       - text: VariantFieldType
@@ -58066,7 +58066,7 @@ categories:
         uid: SwiftlyS2.Shared.Natives.VariantFieldType
     - name: Flags
       uid: SwiftlyS2.Shared.Natives.CVariant`1.Flags
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L145
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L163
       declaration: public CVFlags Flags
       valueType:
       - text: CVFlags
@@ -58075,16 +58075,16 @@ categories:
     methods:
     - name: Dispose()
       uid: SwiftlyS2.Shared.Natives.CVariant`1.Dispose
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L670
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L694
       summary: Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
       declaration: public void Dispose()
     - name: Free()
       uid: SwiftlyS2.Shared.Natives.CVariant`1.Free
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L594
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L618
       declaration: public void Free()
     - name: IsVoid()
       uid: SwiftlyS2.Shared.Natives.CVariant`1.IsVoid
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L160
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L178
       declaration: public readonly bool IsVoid()
       returns:
         type:
@@ -58092,7 +58092,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: Set<T>(T)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.Set``1(``0)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L297
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L315
       declaration: public void Set<T>(T value)
       parameters:
       - name: value
@@ -58102,7 +58102,7 @@ categories:
       - name: T
     - name: SetBool(bool)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetBool(System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L165
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L183
       declaration: public void SetBool(bool value)
       parameters:
       - name: value
@@ -58111,7 +58111,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: SetChar(char)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetChar(System.Char)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L171
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L189
       declaration: public void SetChar(char value)
       parameters:
       - name: value
@@ -58120,7 +58120,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.char
     - name: SetColor(Color)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetColor(SwiftlyS2.Shared.Natives.Color)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L290
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L308
       declaration: public void SetColor(Color value)
       parameters:
       - name: value
@@ -58130,7 +58130,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.Color
     - name: SetDouble(double)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetDouble(System.Double)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L219
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L237
       declaration: public void SetDouble(double value)
       parameters:
       - name: value
@@ -58139,7 +58139,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.double
     - name: SetFloat(float)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetFloat(System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L213
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L231
       declaration: public void SetFloat(float value)
       parameters:
       - name: value
@@ -58148,7 +58148,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.single
     - name: SetHScript(HSCRIPT)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetHScript(SwiftlyS2.Shared.Natives.HSCRIPT)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L237
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L255
       declaration: public void SetHScript(HSCRIPT value)
       parameters:
       - name: value
@@ -58158,7 +58158,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.HSCRIPT
     - name: SetHandle(ICHandle)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetHandle(SwiftlyS2.Shared.Natives.ICHandle)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L243
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L261
       declaration: public void SetHandle(ICHandle value)
       parameters:
       - name: value
@@ -58168,7 +58168,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.ICHandle
     - name: SetInt(int)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetInt(System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L189
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L207
       declaration: public void SetInt(int value)
       parameters:
       - name: value
@@ -58177,7 +58177,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: SetLong(long)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetLong(System.Int64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L201
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L219
       declaration: public void SetLong(long value)
       parameters:
       - name: value
@@ -58186,7 +58186,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int64
     - name: SetQAngle(QAngle)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetQAngle(SwiftlyS2.Shared.Natives.QAngle)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L278
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L296
       declaration: public void SetQAngle(QAngle value)
       parameters:
       - name: value
@@ -58196,7 +58196,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.QAngle
     - name: SetQuaternion(Quaternion)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetQuaternion(SwiftlyS2.Shared.Natives.Quaternion)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L284
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L302
       declaration: public void SetQuaternion(Quaternion value)
       parameters:
       - name: value
@@ -58206,7 +58206,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.Quaternion
     - name: SetResourceHandle(ResourceHandle)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetResourceHandle(SwiftlyS2.Shared.Natives.ResourceHandle)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L225
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L243
       declaration: public void SetResourceHandle(ResourceHandle value)
       parameters:
       - name: value
@@ -58216,7 +58216,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.ResourceHandle
     - name: SetShort(short)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetShort(System.Int16)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L177
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L195
       declaration: public void SetShort(short value)
       parameters:
       - name: value
@@ -58225,7 +58225,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int16
     - name: SetString(string)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetString(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L249
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L267
       declaration: public void SetString(string value)
       parameters:
       - name: value
@@ -58234,7 +58234,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.string
     - name: SetUInt(uint)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetUInt(System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L195
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L213
       declaration: public void SetUInt(uint value)
       parameters:
       - name: value
@@ -58243,7 +58243,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: SetULong(ulong)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetULong(System.UInt64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L207
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L225
       declaration: public void SetULong(ulong value)
       parameters:
       - name: value
@@ -58252,7 +58252,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.uint64
     - name: SetUShort(ushort)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetUShort(System.UInt16)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L183
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L201
       declaration: public void SetUShort(ushort value)
       parameters:
       - name: value
@@ -58261,7 +58261,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.uint16
     - name: SetUtlStringToken(CUtlStringToken)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetUtlStringToken(SwiftlyS2.Shared.Natives.CUtlStringToken)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L231
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L249
       declaration: public void SetUtlStringToken(CUtlStringToken value)
       parameters:
       - name: value
@@ -58271,7 +58271,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.CUtlStringToken
     - name: SetVector(Vector)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetVector(SwiftlyS2.Shared.Natives.Vector)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L266
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L284
       declaration: public void SetVector(Vector value)
       parameters:
       - name: value
@@ -58281,7 +58281,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.Vector
     - name: SetVector2D(Vector2D)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetVector2D(SwiftlyS2.Shared.Natives.Vector2D)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L260
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L278
       declaration: public void SetVector2D(Vector2D value)
       parameters:
       - name: value
@@ -58291,7 +58291,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.Vector2D
     - name: SetVector4D(Vector4D)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.SetVector4D(SwiftlyS2.Shared.Natives.Vector4D)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L272
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L290
       declaration: public void SetVector4D(Vector4D value)
       parameters:
       - name: value
@@ -58301,7 +58301,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.Vector4D
     - name: ToString()
       uid: SwiftlyS2.Shared.Natives.CVariant`1.ToString
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L505
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L529
       summary: Returns the fully qualified type name of this instance.
       declaration: public override string? ToString()
       returns:
@@ -58312,7 +58312,7 @@ categories:
         description: The fully qualified type name.
     - name: TryGetBool(out bool)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetBool(System.Boolean@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L396
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L414
       declaration: public bool TryGetBool(out bool value)
       parameters:
       - name: value
@@ -58325,7 +58325,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetCHandle<T>(out CHandle<T>)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetCHandle``1(SwiftlyS2.Shared.Natives.CHandle{``0}@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L448
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L472
       declaration: 'public bool TryGetCHandle<T>(out CHandle<T> value) where T : class, ISchemaClass<T>'
       parameters:
       - name: value
@@ -58344,7 +58344,7 @@ categories:
       - name: T
     - name: TryGetChar(out char)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetChar(System.Char@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L400
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L418
       declaration: public bool TryGetChar(out char value)
       parameters:
       - name: value
@@ -58357,7 +58357,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetColor(out Color)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetColor(SwiftlyS2.Shared.Natives.Color@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L487
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L511
       declaration: public bool TryGetColor(out Color value)
       parameters:
       - name: value
@@ -58371,7 +58371,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetDouble(out double)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetDouble(System.Double@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L432
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L456
       declaration: public bool TryGetDouble(out double value)
       parameters:
       - name: value
@@ -58384,7 +58384,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetFloat(out float)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetFloat(System.Single@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L428
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L452
       declaration: public bool TryGetFloat(out float value)
       parameters:
       - name: value
@@ -58397,7 +58397,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetHScript(out HSCRIPT)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetHScript(SwiftlyS2.Shared.Natives.HSCRIPT@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L444
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L468
       declaration: public bool TryGetHScript(out HSCRIPT value)
       parameters:
       - name: value
@@ -58411,7 +58411,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetInt16(out short)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetInt16(System.Int16@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L404
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L428
       declaration: public bool TryGetInt16(out short value)
       parameters:
       - name: value
@@ -58424,7 +58424,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetInt32(out int)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetInt32(System.Int32@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L412
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L436
       declaration: public bool TryGetInt32(out int value)
       parameters:
       - name: value
@@ -58437,7 +58437,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetInt64(out long)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetInt64(System.Int64@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L420
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L444
       declaration: public bool TryGetInt64(out long value)
       parameters:
       - name: value
@@ -58450,7 +58450,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetQAngle(out QAngle)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetQAngle(SwiftlyS2.Shared.Natives.QAngle@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L479
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L503
       declaration: public bool TryGetQAngle(out QAngle value)
       parameters:
       - name: value
@@ -58464,7 +58464,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetQuaternion(out Quaternion)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetQuaternion(SwiftlyS2.Shared.Natives.Quaternion@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L483
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L507
       declaration: public bool TryGetQuaternion(out Quaternion value)
       parameters:
       - name: value
@@ -58478,7 +58478,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetResourceHandle(out ResourceHandle)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetResourceHandle(SwiftlyS2.Shared.Natives.ResourceHandle@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L436
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L460
       declaration: public bool TryGetResourceHandle(out ResourceHandle value)
       parameters:
       - name: value
@@ -58492,7 +58492,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetString(out string)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetString(System.String@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L491
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L515
       declaration: public bool TryGetString(out string value)
       parameters:
       - name: value
@@ -58505,7 +58505,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetUInt16(out ushort)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetUInt16(System.UInt16@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L408
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L432
       declaration: public bool TryGetUInt16(out ushort value)
       parameters:
       - name: value
@@ -58518,7 +58518,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetUInt32(out uint)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetUInt32(System.UInt32@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L416
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L440
       declaration: public bool TryGetUInt32(out uint value)
       parameters:
       - name: value
@@ -58531,7 +58531,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetUInt64(out ulong)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetUInt64(System.UInt64@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L424
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L448
       declaration: public bool TryGetUInt64(out ulong value)
       parameters:
       - name: value
@@ -58544,7 +58544,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetUtlStringToken(out CUtlStringToken)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetUtlStringToken(SwiftlyS2.Shared.Natives.CUtlStringToken@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L440
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L464
       declaration: public bool TryGetUtlStringToken(out CUtlStringToken value)
       parameters:
       - name: value
@@ -58558,7 +58558,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetVector(out Vector)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetVector(SwiftlyS2.Shared.Natives.Vector@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L471
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L495
       declaration: public bool TryGetVector(out Vector value)
       parameters:
       - name: value
@@ -58572,7 +58572,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetVector2D(out Vector2D)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetVector2D(SwiftlyS2.Shared.Natives.Vector2D@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L467
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L491
       declaration: public bool TryGetVector2D(out Vector2D value)
       parameters:
       - name: value
@@ -58586,7 +58586,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: TryGetVector4D(out Vector4D)
       uid: SwiftlyS2.Shared.Natives.CVariant`1.TryGetVector4D(SwiftlyS2.Shared.Natives.Vector4D@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L475
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs#L499
       declaration: public bool TryGetVector4D(out Vector4D value)
       parameters:
       - name: value
@@ -60713,12 +60713,12 @@ categories:
     type: Interface
     uid: SwiftlyS2.Shared.Natives.ICHandle
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L8
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L10
     declaration: public interface ICHandle
     properties:
     - name: Raw
       uid: SwiftlyS2.Shared.Natives.ICHandle.Raw
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L10
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs#L12
       declaration: uint Raw { get; }
       valueType:
       - text: uint
@@ -60902,19 +60902,19 @@ categories:
     type: Struct
     uid: SwiftlyS2.Shared.Natives.KeyValues
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L23
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L24
     declaration: public struct KeyValues
     fields:
     - name: BitFieldVariables
       uid: SwiftlyS2.Shared.Natives.KeyValues.BitFieldVariables
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L34
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L35
       declaration: public int BitFieldVariables
       valueType:
       - text: int
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: ColorValue
       uid: SwiftlyS2.Shared.Natives.KeyValues.ColorValue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L29
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L30
       declaration: public Color ColorValue
       valueType:
       - text: Color
@@ -60922,28 +60922,28 @@ categories:
         uid: SwiftlyS2.Shared.Natives.Color
     - name: FloatValue
       uid: SwiftlyS2.Shared.Natives.KeyValues.FloatValue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L27
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L28
       declaration: public float FloatValue
       valueType:
       - text: float
         url: https://learn.microsoft.com/dotnet/api/system.single
     - name: IntegerValue
       uid: SwiftlyS2.Shared.Natives.KeyValues.IntegerValue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L26
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L27
       declaration: public int IntegerValue
       valueType:
       - text: int
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: KVSystem
       uid: SwiftlyS2.Shared.Natives.KeyValues.KVSystem
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L33
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L34
       declaration: public nint KVSystem
       valueType:
       - text: nint
         url: https://learn.microsoft.com/dotnet/api/system.intptr
     - name: PeerKeyValue
       uid: SwiftlyS2.Shared.Natives.KeyValues.PeerKeyValue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L66
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L67
       declaration: public KeyValues* PeerKeyValue
       valueType:
       - text: KeyValues
@@ -60952,21 +60952,21 @@ categories:
       - '*'
     - name: PointerValue
       uid: SwiftlyS2.Shared.Natives.KeyValues.PointerValue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L28
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L29
       declaration: public nint PointerValue
       valueType:
       - text: nint
         url: https://learn.microsoft.com/dotnet/api/system.intptr
     - name: StringValue
       uid: SwiftlyS2.Shared.Natives.KeyValues.StringValue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L31
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L32
       declaration: public nint StringValue
       valueType:
       - text: nint
         url: https://learn.microsoft.com/dotnet/api/system.intptr
     - name: SubKeyValue
       uid: SwiftlyS2.Shared.Natives.KeyValues.SubKeyValue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L32
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L33
       declaration: public KeyValues* SubKeyValue
       valueType:
       - text: KeyValues
@@ -60975,7 +60975,7 @@ categories:
       - '*'
     - name: UInt64Value
       uid: SwiftlyS2.Shared.Natives.KeyValues.UInt64Value
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L30
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L31
       declaration: public ulong UInt64Value
       valueType:
       - text: ulong
@@ -60983,14 +60983,14 @@ categories:
     properties:
     - name: AllocatedExternalMemory
       uid: SwiftlyS2.Shared.Natives.KeyValues.AllocatedExternalMemory
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L51
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L52
       declaration: public bool AllocatedExternalMemory { get; set; }
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: DataType
       uid: SwiftlyS2.Shared.Natives.KeyValues.DataType
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L41
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L42
       declaration: public KeyValuesDataType DataType { get; set; }
       valueType:
       - text: KeyValuesDataType
@@ -60998,28 +60998,28 @@ categories:
         uid: SwiftlyS2.Shared.Natives.KeyValuesDataType
     - name: HasEscapeSequences
       uid: SwiftlyS2.Shared.Natives.KeyValues.HasEscapeSequences
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L46
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L47
       declaration: public bool HasEscapeSequences { get; set; }
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: KeyNameCaseSensitive
       uid: SwiftlyS2.Shared.Natives.KeyValues.KeyNameCaseSensitive
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L36
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L37
       declaration: public int KeyNameCaseSensitive { get; set; }
       valueType:
       - text: int
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: KeySymbolCaseSensitiveMatchesCaseInsensitive
       uid: SwiftlyS2.Shared.Natives.KeyValues.KeySymbolCaseSensitiveMatchesCaseInsensitive
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L56
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L57
       declaration: public bool KeySymbolCaseSensitiveMatchesCaseInsensitive { get; set; }
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: StoredSubKey
       uid: SwiftlyS2.Shared.Natives.KeyValues.StoredSubKey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L61
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L62
       declaration: public bool StoredSubKey { get; set; }
       valueType:
       - text: bool
@@ -61027,7 +61027,7 @@ categories:
     methods:
     - name: FindKey(HKeySymbol, bool)
       uid: SwiftlyS2.Shared.Natives.KeyValues.FindKey(SwiftlyS2.Shared.Natives.HKeySymbol,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L68
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L69
       declaration: public KeyValues* FindKey(HKeySymbol keyName, bool create = false)
       parameters:
       - name: keyName
@@ -61048,7 +61048,7 @@ categories:
         - '*'
     - name: FindKey(string, bool)
       uid: SwiftlyS2.Shared.Natives.KeyValues.FindKey(System.String,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L105
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L113
       declaration: public KeyValues* FindKey(string keyName, bool create = false)
       parameters:
       - name: keyName
@@ -61068,7 +61068,7 @@ categories:
         - '*'
     - name: FindLastSubKey()
       uid: SwiftlyS2.Shared.Natives.KeyValues.FindLastSubKey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L256
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L290
       declaration: public KeyValues* FindLastSubKey()
       returns:
         type:
@@ -61078,7 +61078,7 @@ categories:
         - '*'
     - name: GetBool(string, bool)
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetBool(System.String,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L154
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L169
       declaration: public bool GetBool(string keyName, bool defaultValue = false)
       parameters:
       - name: keyName
@@ -61096,7 +61096,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: GetColor(string, Color)
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetColor(System.String,SwiftlyS2.Shared.Natives.Color)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L148
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L163
       declaration: public Color GetColor(string keyName, Color defaultValue)
       parameters:
       - name: keyName
@@ -61115,7 +61115,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.Color
     - name: GetDataType()
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetDataType
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L309
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L317
       declaration: public KeyValuesDataType GetDataType()
       returns:
         type:
@@ -61124,7 +61124,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.KeyValuesDataType
     - name: GetDataType(string)
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetDataType(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L317
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L325
       declaration: public KeyValuesDataType GetDataType(string keyName)
       parameters:
       - name: keyName
@@ -61138,7 +61138,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.KeyValuesDataType
     - name: GetFirstSubKey()
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetFirstSubKey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L240
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L273
       declaration: public KeyValues* GetFirstSubKey()
       returns:
         type:
@@ -61148,7 +61148,7 @@ categories:
         - '*'
     - name: GetFirstTrueSubKey()
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetFirstTrueSubKey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L269
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L309
       declaration: public KeyValues* GetFirstTrueSubKey()
       returns:
         type:
@@ -61158,7 +61158,7 @@ categories:
         - '*'
     - name: GetFirstValue()
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetFirstValue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L299
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L313
       declaration: public KeyValues* GetFirstValue()
       returns:
         type:
@@ -61168,7 +61168,7 @@ categories:
         - '*'
     - name: GetFloat(string, float)
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetFloat(System.String,System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L126
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L131
       declaration: public float GetFloat(string keyName, float defaultValue = 0)
       parameters:
       - name: keyName
@@ -61186,7 +61186,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.single
     - name: GetInt(string, int)
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetInt(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L114
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L119
       declaration: public int GetInt(string keyName, int defaultValue = 0)
       parameters:
       - name: keyName
@@ -61204,7 +61204,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: GetName()
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetName
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L168
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L177
       declaration: public string GetName()
       returns:
         type:
@@ -61212,7 +61212,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.string
     - name: GetNextKey()
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetNextKey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L248
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L282
       declaration: public KeyValues* GetNextKey()
       returns:
         type:
@@ -61222,7 +61222,7 @@ categories:
         - '*'
     - name: GetNextTrueSubKey()
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetNextTrueSubKey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L284
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L311
       declaration: public KeyValues* GetNextTrueSubKey()
       returns:
         type:
@@ -61232,7 +61232,7 @@ categories:
         - '*'
     - name: GetNextValue()
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetNextValue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L304
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L315
       declaration: public KeyValues* GetNextValue()
       returns:
         type:
@@ -61242,7 +61242,7 @@ categories:
         - '*'
     - name: GetPtr(string, nint)
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetPtr(System.String,System.IntPtr)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L142
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L157
       declaration: public nint GetPtr(string keyName, nint defaultValue = 0)
       parameters:
       - name: keyName
@@ -61260,7 +61260,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.intptr
     - name: GetString(string, string)
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetString(System.String,System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L132
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L137
       declaration: public string GetString(string keyName, string defaultValue = "")
       parameters:
       - name: keyName
@@ -61278,7 +61278,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.string
     - name: GetUint64(string, ulong)
       uid: SwiftlyS2.Shared.Natives.KeyValues.GetUint64(System.String,System.UInt64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L120
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L125
       declaration: public ulong GetUint64(string keyName, ulong defaultValue = 0)
       parameters:
       - name: keyName
@@ -61296,7 +61296,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.uint64
     - name: IsEmpty()
       uid: SwiftlyS2.Shared.Natives.KeyValues.IsEmpty
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L160
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L175
       declaration: public bool IsEmpty()
       returns:
         type:
@@ -61304,7 +61304,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: SetBool(string, bool)
       uid: SwiftlyS2.Shared.Natives.KeyValues.SetBool(System.String,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L217
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L248
       declaration: public void SetBool(string keyName, bool value)
       parameters:
       - name: keyName
@@ -61317,7 +61317,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: SetColor(string, Color)
       uid: SwiftlyS2.Shared.Natives.KeyValues.SetColor(System.String,SwiftlyS2.Shared.Natives.Color)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L231
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L263
       declaration: public void SetColor(string keyName, Color value)
       parameters:
       - name: keyName
@@ -61331,7 +61331,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.Color
     - name: SetFloat(string, float)
       uid: SwiftlyS2.Shared.Natives.KeyValues.SetFloat(System.String,System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L208
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L238
       declaration: public void SetFloat(string keyName, float value)
       parameters:
       - name: keyName
@@ -61344,7 +61344,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.single
     - name: SetInt(string, int)
       uid: SwiftlyS2.Shared.Natives.KeyValues.SetInt(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L199
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L228
       declaration: public void SetInt(string keyName, int value)
       parameters:
       - name: keyName
@@ -61357,7 +61357,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: SetName(string)
       uid: SwiftlyS2.Shared.Natives.KeyValues.SetName(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L178
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L188
       declaration: public void SetName(string name)
       parameters:
       - name: name
@@ -61366,7 +61366,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.string
     - name: SetPtr(string, nint)
       uid: SwiftlyS2.Shared.Natives.KeyValues.SetPtr(System.String,System.IntPtr)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L222
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L253
       declaration: public void SetPtr(string keyName, nint value)
       parameters:
       - name: keyName
@@ -61379,7 +61379,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.intptr
     - name: SetString(string, string)
       uid: SwiftlyS2.Shared.Natives.KeyValues.SetString(System.String,System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L189
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L206
       declaration: public void SetString(string keyName, string value)
       parameters:
       - name: keyName
@@ -61394,7 +61394,7 @@ categories:
     type: Enum
     uid: SwiftlyS2.Shared.Natives.KeyValuesDataType
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L7
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/KeyValues.cs#L8
     declaration: public enum KeyValuesDataType
     fields:
     - name: TYPE_COLOR
@@ -61844,7 +61844,7 @@ categories:
     type: Enum
     uid: SwiftlyS2.Shared.Natives.NetChannelBufType_t
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L6
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Natives/Structs/CRecipientFilter.cs#L7
     declaration: 'public enum NetChannelBufType_t : sbyte'
     fields:
     - name: BUF_DEFAULT
@@ -106302,7 +106302,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Helper.ChatColors
     parent: SwiftlyS2.Shared
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L35
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L41
     declaration: public static class Helper.ChatColors
     inherits:
     - text: object
@@ -106310,147 +106310,147 @@ categories:
     fields:
     - name: Blue
       uid: SwiftlyS2.Shared.Helper.ChatColors.Blue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L52
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L58
       declaration: public static string Blue
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: BlueGrey
       uid: SwiftlyS2.Shared.Helper.ChatColors.BlueGrey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L54
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L60
       declaration: public static string BlueGrey
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: DarkBlue
       uid: SwiftlyS2.Shared.Helper.ChatColors.DarkBlue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L53
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L59
       declaration: public static string DarkBlue
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: DarkRed
       uid: SwiftlyS2.Shared.Helper.ChatColors.DarkRed
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L39
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L45
       declaration: public static string DarkRed
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Default
       uid: SwiftlyS2.Shared.Helper.ChatColors.Default
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L37
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L43
       declaration: public static string Default
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Gold
       uid: SwiftlyS2.Shared.Helper.ChatColors.Gold
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L50
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L56
       declaration: public static string Gold
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Green
       uid: SwiftlyS2.Shared.Helper.ChatColors.Green
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L40
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L46
       declaration: public static string Green
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Grey
       uid: SwiftlyS2.Shared.Helper.ChatColors.Grey
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L48
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L54
       declaration: public static string Grey
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: LightBlue
       uid: SwiftlyS2.Shared.Helper.ChatColors.LightBlue
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L42
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L48
       declaration: public static string LightBlue
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: LightPurple
       uid: SwiftlyS2.Shared.Helper.ChatColors.LightPurple
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L46
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L52
       declaration: public static string LightPurple
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: LightRed
       uid: SwiftlyS2.Shared.Helper.ChatColors.LightRed
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L56
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L62
       declaration: public static string LightRed
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: LightYellow
       uid: SwiftlyS2.Shared.Helper.ChatColors.LightYellow
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L41
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L47
       declaration: public static string LightYellow
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Lime
       uid: SwiftlyS2.Shared.Helper.ChatColors.Lime
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L44
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L50
       declaration: public static string Lime
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Magenta
       uid: SwiftlyS2.Shared.Helper.ChatColors.Magenta
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L55
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L61
       declaration: public static string Magenta
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Olive
       uid: SwiftlyS2.Shared.Helper.ChatColors.Olive
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L43
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L49
       declaration: public static string Olive
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Orange
       uid: SwiftlyS2.Shared.Helper.ChatColors.Orange
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L57
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L63
       declaration: public static string Orange
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Purple
       uid: SwiftlyS2.Shared.Helper.ChatColors.Purple
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L47
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L53
       declaration: public static string Purple
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Red
       uid: SwiftlyS2.Shared.Helper.ChatColors.Red
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L45
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L51
       declaration: public static string Red
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Silver
       uid: SwiftlyS2.Shared.Helper.ChatColors.Silver
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L51
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L57
       declaration: public static string Silver
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: White
       uid: SwiftlyS2.Shared.Helper.ChatColors.White
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L38
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L44
       declaration: public static string White
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Yellow
       uid: SwiftlyS2.Shared.Helper.ChatColors.Yellow
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L49
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L55
       declaration: public static string Yellow
       valueType:
       - text: string
@@ -106459,7 +106459,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Helper
     parent: SwiftlyS2.Shared
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L7
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L9
     declaration: public static class Helper
     inherits:
     - text: object
@@ -106467,7 +106467,7 @@ categories:
     methods:
     - name: AsProtobuf<T>(nint, bool)
       uid: SwiftlyS2.Shared.Helper.AsProtobuf``1(System.IntPtr,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L98
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L261
       summary: Convert the pointer to the protobuf class.
       declaration: 'public static T AsProtobuf<T>(nint ptr, bool manuallyAllocated) where T : ITypedProtobuf<T>'
       parameters:
@@ -106490,7 +106490,7 @@ categories:
         description: The protobuf class to convert to.
     - name: AsSchema<T>(nint)
       uid: SwiftlyS2.Shared.Helper.AsSchema``1(System.IntPtr)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L86
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L249
       summary: Convert the pointer to the schema class.
       declaration: 'public static T AsSchema<T>(nint ptr) where T : ISchemaClass<T>'
       parameters:
@@ -106508,7 +106508,7 @@ categories:
         description: The schema class to convert to.
     - name: Colored(string)
       uid: SwiftlyS2.Shared.Helper.Colored(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L65
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L71
       summary: Replace the color codes in the text with the corresponding color codes.
       declaration: public static string Colored(this string text)
       parameters:
@@ -106524,7 +106524,7 @@ categories:
         description: The text with the color codes replaced.
     - name: EstimateTextWidth(string)
       uid: SwiftlyS2.Shared.Helper.EstimateTextWidth(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L145
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L308
       summary: Estimates the display width of a text string based on character types.
       declaration: public static float EstimateTextWidth(string text)
       parameters:
@@ -106540,7 +106540,7 @@ categories:
         description: The estimated display width in relative units.
     - name: GetCharWidth(char)
       uid: SwiftlyS2.Shared.Helper.GetCharWidth(System.Char)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L119
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L282
       summary: 'Estimates the display width of a character based on its type. Inspired by: https://github.com/spectreconsole/wcwidth'
       declaration: public static float GetCharWidth(char c)
       parameters:
@@ -106556,7 +106556,7 @@ categories:
         description: The estimated display width in relative units.
     - name: GetSchemaSize<T>()
       uid: SwiftlyS2.Shared.Helper.GetSchemaSize``1
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L108
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L271
       summary: Get the size of a schema class.
       declaration: 'public static int GetSchemaSize<T>() where T : ISchemaClass<T>'
       returns:
@@ -106569,7 +106569,7 @@ categories:
         description: The schema class to get the size of.
     - name: ParseHexColor(string, bool)
       uid: SwiftlyS2.Shared.Helper.ParseHexColor(System.String,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L153
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/master/managed/src/SwiftlyS2.Shared/Helper.cs#L327
       summary: Parses a hex color string and returns the RGBA color components.
       declaration: public static (int? r, int? g, int? b, int? a) ParseHexColor(string hexColor, bool alphaFirst = false)
       parameters:
