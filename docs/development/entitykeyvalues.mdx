@@ -2,7 +2,7 @@
 title: Entity Key Values
 ---
 
-SwiftlyS2 provides <ApiRef name="CEntityKeyValues" /> (`SwiftlyS2.Shared.EntitySystem`) as a typed key-value container for entity spawn/configuration values.
+SwiftlyS2 provides <ApiRef name="CEntityKeyValues" /> (`SwiftlyS2.Shared.EntitySystem`) as a typed key-value container for entity spawn/configuration values. It implements `IDisposable` and owns a native allocation behind a safe handle.
 
 ## Creating and Disposing
 
@@ -12,10 +12,11 @@ The default constructor allocates the container, and <ApiRef name="CEntityKeyVal
 using var keyValues = new CEntityKeyValues();
 ```
 
-<ApiRef name="CEntityKeyValues" /> owns a safe handle that holds the native allocation (`CEntityKeyValuesSafeHandle` is internal, so you never create or dispose it yourself). Three consequences are worth knowing:
+<ApiRef name="CEntityKeyValues" /> owns a safe handle that holds the native allocation (`CEntityKeyValuesSafeHandle` is internal, so you never create or dispose it yourself). Four consequences are worth knowing:
 
 - `Dispose` is idempotent: calling it twice, or both explicitly and through `using`, is safe.
 - If you never call `Dispose`, the safe handle's finalizer releases the allocation at some later GC point - still dispose deterministically with `using` so the memory doesn't linger.
+- The handle is never exposed - <ApiRef name="CEntityKeyValues" /> has no member that returns, replaces or invalidates it, so `Dispose` is the only way to free the allocation early.
 - After disposal the container is unusable: every member that touches the allocation - <ApiRef name="CEntityKeyValues" member="Address" />, `Set*`, `Get*` and <ApiRef name="CEntityKeyValues" member="Has" /> - throws `ObjectDisposedException`. Create a new `CEntityKeyValues` instead of reusing a disposed one.
 
 ## Address Property
@@ -26,7 +27,7 @@ Exposes the native address of the container through <ApiRef name="CEntityKeyValu
 nint address = keyValues.Address;
 ```
 
-It's meant for interop that expects the raw pointer - don't cache it, since it stops being valid once the container is disposed.
+It's meant for interop that expects the raw pointer - don't cache it, since it stops being valid once the container is disposed. Reading `Address` after `Dispose` throws `ObjectDisposedException`, the same as any other member.
 
 ## Setting and Getting Values
 
@@ -114,7 +115,7 @@ Using an unsupported type with `Set<T>` or `Get<T>` throws `InvalidOperationExce
 | `Set<T>`                                            | `void Set<T>(string key, T value)` | Stores `value` under `key`; throws `InvalidOperationException` for unsupported types |
 | `Get<T>`                                            | `T Get<T>(string key)`             | Reads the value stored under `key`; throws `InvalidOperationException` for unsupported types |
 
-The fifteen typed `Set*`/`Get*` pairs listed above complete the surface. Once the container is disposed, every member except `Dispose` throws `ObjectDisposedException`.
+The fifteen typed `Set*`/`Get*` pairs listed above complete the surface. Once the container is disposed, every member except `Dispose` throws `ObjectDisposedException`. The one exception is a `Set<T>`/`Get<T>` call with an unsupported type, which throws `InvalidOperationException`: the type is checked before the allocation is touched.
 
 ## Using with Entity DispatchSpawn
 

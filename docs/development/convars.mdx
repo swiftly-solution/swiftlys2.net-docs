@@ -60,7 +60,7 @@ if (hostname != null)
 
 ## Working with <ApiRef name="IConVar`1" />
 
-Setting `Value` queues the change and auto-replicates if the convar is replicated; use <ApiRef name="IConVar`1" member="SetInternal" /> instead for an immediate, non-replicated change (e.g. inside a hook for that same convar, where the queued set won't apply in time). <ApiRef name="IConVar`1" member="ReplicateToClient" />/<ApiRef name="IConVar`1" member="QueryClient" /> push/pull a single client's value, and `TryGetMinValue`/`TryGetMaxValue`/`TryGetDefaultValue` read the bounds safely.
+Setting `Value` queues the change and auto-replicates if the convar is replicated; use <ApiRef name="IConVar`1" member="SetInternal" /> instead for an immediate, non-replicated change (e.g. inside a hook for that same convar, where the queued set won't apply in time). <ApiRef name="IConVar`1" member="ReplicateToClient" />/<ApiRef name="IConVar`1" member="QueryClient" /> push/pull a single client's value, and `TryGetMinValue`/`TryGetMaxValue`/`TryGetDefaultValue` read the bounds safely. `QueryClient` hands the answer back as a `string` on both `IConVar` and `IConVar<T>` - only `ReplicateToClient` is typed.
 
 Every convar also exposes `Name` and `HelpText`, a settable `Flags`, the typed `MinValue`, `MaxValue` and `DefaultValue`, and the `HasMinValue`/`HasMaxValue`/`HasDefaultValue` guards for them - reading or writing `MinValue`/`MaxValue` on a convar that has no such bound throws `InvalidOperationException`, which is what the `TryGet*` methods avoid.
 
@@ -176,3 +176,17 @@ The remaining engine flags (`LINKED_COMMAND`, `DEVELOPMENT_ONLY`, `GAMEDLL`,
 `SERVER_CANNOT_QUERY`, `VCONSOLE_SET_FOCUS`, `CLIENTCMD_CAN_EXECUTE`,
 `EXECUTE_PER_TICK`, `DEFENSIVE`) are available on the enum as well - see
 <ApiRef name="ConvarFlags" /> for the full list.
+
+Every member of <ApiRef name="IConVarService" />:
+
+| Member                                                          | Signature                                                                                                                                                                  | Returns                                    |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| <ApiRef name="IConVarService" member="Find" />                   | `IConVar<T>? Find<T>(string name)`                                                                                                                                         | the convar, or `null` when it doesn't exist |
+| <ApiRef name="IConVarService" member="FindAsString" />           | `IConVar? FindAsString(string name)`                                                                                                                                       | the convar, or `null` when it doesn't exist |
+| <ApiRef name="IConVarService" member="Create" />                 | `IConVar<T> Create<T>(string name, string helpMessage, T defaultValue, ConvarFlags flags = ConvarFlags.NONE)`                                                              | the created convar                         |
+| <ApiRef name="IConVarService" member="Create" />                 | `IConVar<T> Create<T>(string name, string helpMessage, T defaultValue, T? minValue, T? maxValue, ConvarFlags flags = ConvarFlags.NONE) where T : unmanaged`                | the created convar                         |
+| <ApiRef name="IConVarService" member="CreateOrFind" />           | `IConVar<T> CreateOrFind<T>(string name, string helpMessage, T defaultValue, ConvarFlags flags = ConvarFlags.NONE)`                                                        | the created or already registered convar   |
+| <ApiRef name="IConVarService" member="CreateOrFind" />           | `IConVar<T> CreateOrFind<T>(string name, string helpMessage, T defaultValue, T? minValue, T? maxValue, ConvarFlags flags = ConvarFlags.NONE) where T : unmanaged`          | the created or already registered convar   |
+| <ApiRef name="IConVarService" member="ReplicateToClient" />      | `void ReplicateToClient(int clientId, string name, string value)`                                                                                                          | -                                          |
+| <ApiRef name="IConVarService" member="ReplicateToAll" />         | `void ReplicateToAll(string name, string value)`                                                                                                                           | -                                          |
+| <ApiRef name="IConVarService" member="QueryClient" />            | `void QueryClient(int clientId, string name, Action<string> callback)`                                                                                                     | -                                          |

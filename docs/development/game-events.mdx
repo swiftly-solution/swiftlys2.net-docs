@@ -180,23 +180,23 @@ As a native wrapper, the accessor is also an <ApiRef name="INativeHandle" /> - `
 
 ## Reference
 
-Every event type on <ApiRef name="IGameEventService" /> is constrained to `where T : IGameEvent<T>`:
+Every member of <ApiRef name="IGameEventService" /> constrains its event type with `where T : IGameEvent<T>`:
 
 | Member               | Signature                                                                                                       | Returns                                 |
 | -------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `HookPre`            | `Guid HookPre<T>(GameEventHandler<T> callback)`                                                                  | the guid to pass to `Unhook`            |
-| `HookPost`           | `Guid HookPost<T>(GameEventHandler<T> callback)`                                                                 | the guid to pass to `Unhook`            |
-| `Unhook`             | `void Unhook(Guid guid)`                                                                                         | -                                       |
-| `UnhookPre`          | `void UnhookPre<T>()`                                                                                            | -                                       |
-| `UnhookPost`         | `void UnhookPost<T>()`                                                                                           | -                                       |
-| `Fire`               | `void Fire<T>()` / `void Fire<T>(Action<T> configureEvent)`, `[ThreadUnsafe]`                                    | -                                       |
-| `FireAsync`          | `Task FireAsync<T>()` / `Task FireAsync<T>(Action<T> configureEvent)`                                            | awaitable                               |
-| `FireToPlayer`       | `void FireToPlayer<T>(int slot)` / `void FireToPlayer<T>(int slot, Action<T> configureEvent)`, `[ThreadUnsafe]`   | -                                       |
-| `FireToPlayerAsync`  | `Task FireToPlayerAsync<T>(int slot)` / `Task FireToPlayerAsync<T>(int slot, Action<T> configureEvent)`           | awaitable                               |
-| `FireToServer`       | `void FireToServer<T>()` / `void FireToServer<T>(Action<T> configureEvent)`, `[ThreadUnsafe]`                     | -                                       |
-| `FireToServerAsync`  | `Task FireToServerAsync<T>()` / `Task FireToServerAsync<T>(Action<T> configureEvent)`                             | awaitable                               |
-| `IsListeningToEvent` | `bool IsListeningToEvent(int slot, string eventName)` / `bool IsListeningToEvent<T>(int slot)`                    | whether that slot listens for the event |
+| <ApiRef name="IGameEventService" member="HookPre" />            | `Guid HookPre<T>(GameEventHandler<T> callback)`                                                                  | the guid to pass to `Unhook`            |
+| <ApiRef name="IGameEventService" member="HookPost" />           | `Guid HookPost<T>(GameEventHandler<T> callback)`                                                                 | the guid to pass to `Unhook`            |
+| <ApiRef name="IGameEventService" member="Unhook" />             | `void Unhook(Guid guid)`                                                                                         | -                                       |
+| <ApiRef name="IGameEventService" member="UnhookPre" />          | `void UnhookPre<T>()`                                                                                            | -                                       |
+| <ApiRef name="IGameEventService" member="UnhookPost" />         | `void UnhookPost<T>()`                                                                                           | -                                       |
+| <ApiRef name="IGameEventService" member="Fire" />               | `void Fire<T>()` / `void Fire<T>(Action<T> configureEvent)`, `[ThreadUnsafe]`                                    | -                                       |
+| <ApiRef name="IGameEventService" member="FireAsync" />          | `Task FireAsync<T>()` / `Task FireAsync<T>(Action<T> configureEvent)`                                            | awaitable                               |
+| <ApiRef name="IGameEventService" member="FireToPlayer" />       | `void FireToPlayer<T>(int slot)` / `void FireToPlayer<T>(int slot, Action<T> configureEvent)`, `[ThreadUnsafe]`   | -                                       |
+| <ApiRef name="IGameEventService" member="FireToPlayerAsync" />  | `Task FireToPlayerAsync<T>(int slot)` / `Task FireToPlayerAsync<T>(int slot, Action<T> configureEvent)`           | awaitable                               |
+| <ApiRef name="IGameEventService" member="FireToServer" />       | `void FireToServer<T>()` / `void FireToServer<T>(Action<T> configureEvent)`, `[ThreadUnsafe]`                     | -                                       |
+| <ApiRef name="IGameEventService" member="FireToServerAsync" />  | `Task FireToServerAsync<T>()` / `Task FireToServerAsync<T>(Action<T> configureEvent)`                             | awaitable                               |
+| <ApiRef name="IGameEventService" member="IsListeningToEvent" /> | `bool IsListeningToEvent(int slot, string eventName)` / `bool IsListeningToEvent<T>(int slot)`                    | whether that slot listens for the event |
 
-The handler delegate is nested in the service: `GameEventHandler<T>` is `HookResult (T eventObj)`.
+The handler delegate is nested in the service: <ApiRef name="IGameEventService" member="GameEventHandler" /> is `HookResult (T eventObj)`.
 
-`IGameEvent<T>` itself only exposes `Accessor` (`IGameEventAccessor`, get-only) and the settable `DontBroadcast` (`bool`); its remaining members are internal to the framework.
+`IGameEvent<T>` itself only exposes `Accessor` (<ApiRef name="IGameEventAccessor" />, get-only) and the settable `DontBroadcast` (`bool`); its remaining members are internal to the framework.

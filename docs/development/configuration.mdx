@@ -12,12 +12,12 @@ SwiftlyS2's configuration system lets your plugin create config files, bind type
 |---|---|---|
 | <ApiRef name="IPluginConfigurationService" member="BasePath" /> | `string` | Base path of the plugin's configuration files |
 | <ApiRef name="IPluginConfigurationService" member="BasePathExists" /> | `bool` | Whether `BasePath` exists in the file system |
-| <ApiRef name="IPluginConfigurationService" member="GetConfigPath" /> | `string` | Path of a file inside `BasePath`, for `(string name)` with the extension included in `name` |
-| <ApiRef name="IPluginConfigurationService" member="Manager" /> | `IConfigurationManager` | The configuration manager the service is backed by |
+| <ApiRef name="IPluginConfigurationService" member="GetConfigPath" /> | `string` | Path to a configuration file, for `(string name)` with the extension included in `name` |
+| <ApiRef name="IPluginConfigurationService" member="Manager" /> | `IConfigurationManager` | The configuration manager (configuration root) the service is backed by |
 | <ApiRef name="IPluginConfigurationService" member="InitializeWithTemplate" /> | <ApiRef name="IPluginConfigurationService" /> | Initializes a file from a packaged template, for `(string name, string templateName)` |
 | <ApiRef name="IPluginConfigurationService" member="InitializeJsonWithModel" /> | <ApiRef name="IPluginConfigurationService" /> | Initializes a JSON file from a model, for `(string name, string sectionName)` and `(string name, string sectionName, bool addMissingKeys)` |
 | <ApiRef name="IPluginConfigurationService" member="InitializeTomlWithModel" /> | <ApiRef name="IPluginConfigurationService" /> | Initializes a TOML file from a model, for `(string name, string sectionName)` and `(string name, string sectionName, bool addMissingKeys)` |
-| <ApiRef name="IPluginConfigurationService" member="Configure" /> | <ApiRef name="IPluginConfigurationService" /> | Configures the internal manager, for `(Action<IConfigurationBuilder> configure)` |
+| <ApiRef name="IPluginConfigurationService" member="Configure" /> | <ApiRef name="IPluginConfigurationService" /> | Configures the internal configuration manager, for `(Action<IConfigurationBuilder> configure)` |
 
 <ApiRef name="IPluginConfigurationService" member="InitializeWithTemplate" />, <ApiRef name="IPluginConfigurationService" member="InitializeJsonWithModel" />, <ApiRef name="IPluginConfigurationService" member="InitializeTomlWithModel" /> and <ApiRef name="IPluginConfigurationService" member="Configure" /> all return <ApiRef name="IPluginConfigurationService" />, so calls chain. <ApiRef name="IPluginConfigurationService" member="GetConfigPath" /> returns the path as a `string`.
 
@@ -94,9 +94,9 @@ Core.Configuration
 ```
 
 <Callout type="info">
-    `AddJsonFile`/`AddTomlFile` resolve relative to the process's working
-    directory, not your plugin folder - pass the full path from `GetConfigPath`,
-    not a bare file name.
+    `Configure` hands the `IConfigurationBuilder` to the providers you register -
+    paths are resolved by the provider, not by SwiftlyS2, so pass the full path
+    from `GetConfigPath` instead of a bare file name.
 </Callout>
 
 Use <ApiRef name="IPluginConfigurationService" member="Manager" /> to reach the raw `IConfigurationManager` directly.
@@ -139,7 +139,7 @@ public override void Load(bool hotReload)
 
 `services.AddSwiftly(Core, addLogger = true, addConfiguration = true)` registers <ApiRef name="IPluginConfigurationService" />, its `IConfigurationManager` (<ApiRef name="IPluginConfigurationService" member="Manager" />) and an `IConfiguration` resolving to that same manager as singletons - but only when <ApiRef name="IPluginConfigurationService" member="BasePathExists" /> is `true`, so pass `addConfiguration: false` to leave them out. See [Dependency Injection](/docs/guides/dependency-injection) for more on `services.AddSwiftly(Core)`.
 
-`AddSwiftly` also replaces the default options factory with <ApiRef name="SwiftlyOptionsFactory`1" />, so values read from the file replace the model's code defaults instead of merging with them - a list or dictionary in the file replaces the default collection instead of being appended to it. A default collection is only cleared for a key the configuration actually contains, and members are matched by `[ConfigurationKeyName]`, then `[JsonPropertyName]`, then the member name. `IPostConfigureOptions<T>` still runs after binding, and the factory also runs every `IValidateOptions<T>` registered in the container, throwing `OptionsValidationException` when one of them fails. When no configuration section is bound to `T`, the factory falls back to running the registered `IConfigureOptions<T>` actions, like Microsoft's default factory.
+`AddSwiftly` also replaces the default `IOptionsFactory<T>` with <ApiRef name="SwiftlyOptionsFactory`1" /> (`where T : class, new()`), so values read from the file replace the model's code defaults instead of merging with them - a list or dictionary in the file replaces the default collection instead of being appended to it. A default list or dictionary is only cleared for a key the configuration actually contains, cleared through a readable and writable property - fields are left alone, and nested objects are checked by the same rules. Properties are matched by `[ConfigurationKeyName]`, then `[JsonPropertyName]`, then the property name. `IPostConfigureOptions<T>` still runs after binding, and the factory also runs every `IValidateOptions<T>` registered in the container, throwing `OptionsValidationException` when one of them fails. When no configuration section is bound to `T`, the factory falls back to running the registered `IConfigureOptions<T>` actions, like Microsoft's default factory.
 
 Consume with `IOptionsMonitor<T>` to react to reloads:
 

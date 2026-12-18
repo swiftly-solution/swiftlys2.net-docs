@@ -54,7 +54,9 @@ Don't pass an async callback (`Func<Task>`/`Func<Task<T>>`) to `NextTick`, `Next
 
 ## Timer APIs
 
-Every timer method returns a `CancellationTokenSource` you can cancel, and takes the callback as an `Action` that runs on the game thread.
+Every timer method returns a `CancellationTokenSource` you can cancel, and the
+callback it takes runs on the game thread - an `Action` for the simple timers
+below, or a `Func<ITimerContext, TimerStep>` for <ApiRef name="ISchedulerService" member="AddTimer" />.
 
 ### Tick-Based Timers
 
@@ -164,7 +166,7 @@ you always get one of the steps below from its static helpers:
 
 On top of those, the dispatch methods declare `[Obsolete]` overloads taking
 `Func<Task?>`/`Func<Task<T?>>` (two each for `NextTick`, `NextTickAsync`,
-`NextWorldUpdate` and `NextWorldUpdateAsync`, plus `QueueOrNow` with its
+`NextWorldUpdate` and `NextWorldUpdateAsync`, plus two for `QueueOrNow` with its
 `onWorldUpdate` parameter); they throw `InvalidOperationException` and are
 documented in the callout above only so you don't use them.
 

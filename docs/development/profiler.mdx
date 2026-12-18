@@ -2,7 +2,7 @@
 title: Profiler
 ---
 
-SwiftlyS2's profiler service measures execution time in plugin code and records custom duration metrics.
+SwiftlyS2's profiler service measures execution time in plugin code with named start/stop recordings.
 
 Access it through `Core.Profiler` (<ApiRef name="ISwiftlyCore" member="Profiler" />, type <ApiRef name="IContextedProfilerService" />).
 
@@ -26,25 +26,7 @@ finally
 
 Neither method returns anything - `StartRecording` gives you no scope, handle or token, so the name is the only thing tying a start call to its stop call.
 
-## Recording Precomputed Durations
-
-Use <ApiRef name="IContextedProfilerService" member="RecordTime" /> for a duration you already measured - the second parameter is a `double`:
-
-```csharp
-var stopwatch = System.Diagnostics.Stopwatch.StartNew();
-
-BuildLargeMenu();
-
-stopwatch.Stop();
-double durationUs = stopwatch.ElapsedTicks * (1_000_000.0 / System.Diagnostics.Stopwatch.Frequency);
-Core.Profiler.RecordTime("Menu.Build", durationUs);
-```
-
-<Callout type="info">
-    The interface doesn't state a unit for `duration`, and the example above
-    records microseconds. Pick one unit and use it consistently so profiler
-    entries stay comparable across the codebase.
-</Callout>
+A duration you already measured is profiled the same way: wrap the measured work in the pair instead of passing a number, and use the outer measurement only for your own logging if you need it.
 
 ## Profiling Sub-Operations
 
@@ -77,7 +59,7 @@ Avoid generic names like `Operation` or `Process` - they make hot spots hard to 
 
 ## Reading Results
 
-The service only writes. <ApiRef name="IContextedProfilerService" /> has no member that returns a recording, a duration, a snapshot of the collected metrics or any current state - all three members return `void` - so a plugin can't read back what it recorded through this API. Recording names are therefore write-only keys: keep them in a consistent naming scheme and consume the results outside the plugin API.
+The service only writes. <ApiRef name="IContextedProfilerService" /> has no member that returns a recording, a duration, a snapshot of the collected metrics or any current state - both members return `void` - so a plugin can't read back what it recorded through this API. Recording names are therefore write-only keys: keep them in a consistent naming scheme and consume the results outside the plugin API.
 
 ## Members
 
@@ -87,7 +69,6 @@ The service only writes. <ApiRef name="IContextedProfilerService" /> has no memb
 | ------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------- |
 | <ApiRef name="IContextedProfilerService" member="StartRecording" /> | `void StartRecording(string name)`                | Starts a recording under `name`                         |
 | <ApiRef name="IContextedProfilerService" member="StopRecording" />  | `void StopRecording(string name)`                 | Stops the recording started under `name`                |
-| <ApiRef name="IContextedProfilerService" member="RecordTime" />     | `void RecordTime(string name, double duration)`   | Records `duration` for `name` without a start/stop pair |
 
 <Callout type="info">
     `services.AddSwiftly(Core)` registers `Core.Profiler` as a singleton, so
@@ -98,24 +79,3 @@ The service only writes. <ApiRef name="IContextedProfilerService" /> has no memb
 ## Reference
 
 See <ApiRef name="ISwiftlyCore" /> for the full service list, and [Swiftly Core](/docs/development/swiftly-core) for the other core services.
-
-## Beta Changes
-
-<Callout type="info">
-    Everything above documents the stable branch. The change below is available
-    on the beta branch only.
-</Callout>
-
-On beta, `RecordTime` is no longer part of <ApiRef name="IContextedProfilerService" /> - the interface declares only `StartRecording(string name)` and `StopRecording(string name)`, both returning `void`. A precomputed duration therefore has to be profiled by wrapping the work in a start/stop pair instead:
-
-```csharp
-Core.Profiler.StartRecording("Menu.Build");
-try
-{
-    BuildLargeMenu();
-}
-finally
-{
-    Core.Profiler.StopRecording("Menu.Build");
-}
-```

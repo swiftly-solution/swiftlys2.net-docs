@@ -117,7 +117,7 @@ public async Task GreetAsync(IPlayer player)
 }
 ```
 
-`GetPlayerLocalizer` only returns a localizer - sending the text is up to you. The player-facing send methods on <ApiRef name="IPlayer" /> (`SendChat`/`SendChatAsync`, `SendCenter`/`SendCenterAsync`, `SendChatEOT`/`SendChatEOTAsync`, `SendAlert`/`SendAlertAsync`, `SendNotify`/`SendNotifyAsync`, `SendConsole`/`SendConsoleAsync` and `SendCenterHTML`/`SendCenterHTMLAsync`) all take the finished `string`; the `CenterHTML` pair additionally takes the display `duration` in milliseconds.
+`GetPlayerLocalizer` only returns a localizer - sending the text is up to you. The player-facing send methods on <ApiRef name="IPlayer" /> (`SendChat`/`SendChatAsync`, `SendCenter`/`SendCenterAsync`, `SendChatEOT`/`SendChatEOTAsync`, `SendAlert`/`SendAlertAsync`, `SendNotify`/`SendNotifyAsync`, `SendConsole`/`SendConsoleAsync` and `SendCenterHTML`/`SendCenterHTMLAsync`) all take the finished `string`, and `SendMessage`/`SendMessageAsync` do the same with a <ApiRef name="MessageType" /> in front of it. The `SendCenterHTML` pair and the `SendMessage` overloads taking `htmlDuration` additionally take the display duration in milliseconds (default `5000`).
 
 ### Broadcasting in Each Player's Language
 

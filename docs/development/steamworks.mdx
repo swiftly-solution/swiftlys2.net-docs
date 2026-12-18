@@ -2,7 +2,7 @@
 title: Steamworks
 ---
 
-SwiftlyS2 ships generated server-side Steamworks bindings under `SwiftlyS2.Shared.SteamAPI` (`using SwiftlyS2.Shared.SteamAPI;`), covering identity, authorization, server metadata, license/Workshop checks, and Steam's async callback patterns, as static classes mirroring the native `ISteamGameServer*` interfaces - see <ApiRef name="SteamGameServer" />, <ApiRef name="SteamGameServerUtils" />, <ApiRef name="SteamGameServerUGC" /> and <ApiRef name="SteamGameServerStats" /> for the full member lists (or the Quick Reference table at the end for the class overview). The same namespace also exposes the game server handles and the callback registration types described below.
+SwiftlyS2 ships generated server-side Steamworks bindings under `SwiftlyS2.Shared.SteamAPI` (`using SwiftlyS2.Shared.SteamAPI;`), covering identity, authorization, server metadata, license/Workshop checks, and Steam's async callback patterns, as static classes wrapping the native Steam interfaces - see <ApiRef name="SteamGameServer" />, <ApiRef name="SteamGameServerUtils" />, <ApiRef name="SteamGameServerUGC" /> and <ApiRef name="SteamGameServerStats" /> for the full member lists (or the Quick Reference table at the end for the class overview). The same namespace also exposes the game server handles and the callback registration types described below.
 
 ## Waiting for the Steam API
 
@@ -39,6 +39,8 @@ if (!steamId.IsValid() || !steamId.BIndividualAccount())
 }
 ```
 
+Going the other way round, <ApiRef name="IPlayerManagerService" member="GetPlayerFromSteamId" /> (`IPlayer? GetPlayerFromSteamId(ulong steamId, bool allowUnauthorized = true)`) takes the same `ulong` and returns the matching player. When you already have the engine-side client object, <ApiRef name="IPlayer" member="ServerSideClient" /> (`IServerSideClient`) exposes `SteamID` as a `CSteamID` already, so no wrapping is needed there.
+
 ## Authorization Signals
 
 `Core.Event.OnClientSteamAuthorize`/`OnClientSteamAuthorizeFail` fire once Steam confirms or rejects a connecting client:
@@ -68,7 +70,7 @@ CSteamID serverSteamId = SteamGameServer.GetSteamID();
 
 ## Game Server Handles
 
-The classes above go through the `ISteamGameServer*` interfaces - <ApiRef name="GameServer" /> holds the process-level accessors that don't need an interface instance:
+The classes above go through the native Steam interfaces - <ApiRef name="GameServer" /> holds the process-level accessors that don't need an interface pointer:
 
 ```csharp
 CSteamID serverSteamId = GameServer.GetSteamID();
@@ -163,7 +165,7 @@ Steam surfaces two async patterns: <ApiRef name="Callback`1" /> fires whenever a
   </Tab>
 </Tabs>
 
-`Callback<T>` stays registered until you dispose it, so keep the instance in a field and dispose it in `Unload`. Several `Callback<T>` instances can be registered for the same callback struct at once - each of them receives every post, which is how independent parts of a plugin can listen to the same callback.
+`Callback<T>` stays registered until you dispose it, so keep the instance in a field and dispose it in `Unload`. An instance you drop without disposing is only unregistered once it is garbage collected, which happens at an unpredictable time - don't rely on it. Several `Callback<T>` instances can be registered for the same callback struct at once - each of them receives every post, which is how independent parts of a plugin can listen to the same callback.
 
 <Callout type="warning">
     A handler stays registered with Steam until it is disposed, so subscribing
@@ -173,7 +175,7 @@ Steam surfaces two async patterns: <ApiRef name="Callback`1" /> fires whenever a
 
 `CallResult<T>` disposes itself right after its result fires, so keeping the instance in a field is only useful to cancel the pending call early. A disposed instance ignores further `Set` calls, so each request needs its own `CallResult<T>` instead of a re-pointed one.
 
-Exceptions thrown inside a handler are caught and written to the console instead of propagating into the Steam API, and the other handlers for the same callback still run.
+Exceptions thrown inside a handler are caught and written to the console instead of propagating into the Steam API, and the other handlers for the same callback still run. A callback handler may also dispose itself or register another handler while it runs - the handlers of the current post are already collected, so the change takes effect from the next one.
 
 `T` has to be one of the generated Steam callback structs - it must carry a callback identity, otherwise `Callback<T>.Create` (through <ApiRef name="CallbackIdentities" member="GetCallbackIdentity" />) throws.
 
@@ -181,11 +183,11 @@ Exceptions thrown inside a handler are caught and written to the console instead
 
 | Member                                              | Signature                                                      | Notes                                                                                              |
 | --------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| <ApiRef name="Callback`1" member="Create" />         | `static Callback<T> Create(Action<T> callback)`                 | creates and registers the handler in one step                                                     |
-| <ApiRef name="Callback`1" member="Dispose" />        | `void Dispose()`                                                | unregisters the handler                                                                            |
+| <ApiRef name="Callback`1" member="Create" />         | `static Callback<T> Create(Action<T> callback)`                 | creates and registers the handler in one step; throws when `T` carries no callback identity         |
+| <ApiRef name="Callback`1" member="Dispose" />        | `void Dispose()`                                                | unregisters the handler, drops the callback and is safe to call more than once                      |
 | <ApiRef name="CallResult`1" member="Create" />       | `static CallResult<T> Create(ulong hAPICall, Action<T, bool> callback)` | `hAPICall` is the `SteamAPICall_t` handle, the callback receives the result struct and `ioFailure` |
 | <ApiRef name="CallResult`1" member="Set" />          | `void Set(ulong hAPICall)`                                      | re-points an existing instance at another call handle, unregistering the previous one; pass `0` to only unregister, and a no-op once the instance is disposed |
-| <ApiRef name="CallResult`1" member="Dispose" />      | `void Dispose()`                                                | cancels the pending call                                                                           |
+| <ApiRef name="CallResult`1" member="Dispose" />      | `void Dispose()`                                                | cancels the pending call, and is safe to call more than once                                        |
 
 `Set` is for re-pointing a result that hasn't fired yet - e.g. dropping a pending `RequestUserStats` call and waiting on a newer handle with the same callback.
 
