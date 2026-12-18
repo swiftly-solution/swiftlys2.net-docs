@@ -76,10 +76,10 @@ Core.MenusAPI.OpenMenuForPlayer(player, menu);
 ```
 
 <Callout type="info">
-    `MaxVisibleItems` only accepts `[1, 5]` or `-1` (falls back to
-    `ItemsPerPage` in `configs/core.jsonc`, see [Core
-    Configuration](/docs/resources/core-config)) - out-of-range values log an
-    error and reset to `-1`.
+    `SetMaxVisibleItems` takes a value in `[1, 5]` - anything else, including
+    `-1`, logs an error and resets to `-1`, which falls back to `ItemsPerPage` in
+    `configs/core.jsonc` (see [Core
+    Configuration](/docs/resources/core-config)).
 </Callout>
 
 Every <ApiRef name="IMenuBuilderAPI" /> method returns the builder for chaining, except <ApiRef name="IMenuBuilderAPI" member="Build" />:
@@ -112,7 +112,7 @@ The `Set*Button` overrides replace the corresponding default from `Menu.Buttons`
 | <ApiRef name="IMenuDesignAPI" member="SetCommentVisible" />(`bool visible = true`)                                                               | Shows or hides option comments.                                                                                                                                                                                       |
 | <ApiRef name="IMenuDesignAPI" member="SetDefaultComment" />(`string comment`)                                                                    | Comment used for options that do not set their own.                                                                                                                                                                   |
 | <ApiRef name="IMenuDesignAPI" member="SetMaxVisibleItems" />(`int count = 5`)                                                                    | Maximum number of options visible at once. Valid range is `[1, 5]`; menus with more options are paginated.                                                                                                            |
-| <ApiRef name="IMenuDesignAPI" member="EnableAutoAdjustVisibleItems" /> / <ApiRef name="IMenuDesignAPI" member="DisableAutoAdjustVisibleItems" /> | Turns automatic adjustment of the visible item count on or off. When enabled, hiding the title or footer increases the effective visible count during rendering, without changing the `SetMaxVisibleItems` value.     |
+| <ApiRef name="IMenuDesignAPI" member="EnableAutoAdjustVisibleItems" /> / <ApiRef name="IMenuDesignAPI" member="DisableAutoAdjustVisibleItems" /> | Turns automatic adjustment of the visible item count on or off. When enabled, hiding the title or footer increases the effective visible count during rendering, without changing the `SetMaxVisibleItems` value. It is on by default (`MenuConfiguration.AutoIncreaseVisibleItems` is `true`). |
 | <ApiRef name="IMenuDesignAPI" member="SetGlobalScrollStyle" />(`MenuOptionScrollStyle style`)                                                    | Default scroll style for all options; individual options can override it.                                                                                                                                             |
 | `SetNavigationMarkerColor` / `SetMenuFooterColor` / `SetVisualGuideLineColor` / `SetDisabledColor`                                               | Sets the color of navigation markers, the footer, the visual guide lines or disabled options. Each takes an overload for a hex string (`null` resets to the default), a `Natives.Color`, or a `System.Drawing.Color`. |
 
@@ -225,6 +225,7 @@ prefer the manager methods above for full state handling and events.
 | <ApiRef name="IMenuAPI" member="Tag" />                                                                          | Free-form object for your own bookkeeping.                                                                       |
 | <ApiRef name="IMenuAPI" member="Parent" />                                                                       | `(IMenuAPI? ParentMenu, IMenuOption? TriggerOption)` - the parent menu, and the option that opened this submenu. |
 | <ApiRef name="IMenuAPI" member="Options" />                                                                      | Read-only list of the options in this menu.                                                                      |
+| <ApiRef name="IMenuAPI" member="ShowForPlayer" /> / <ApiRef name="IMenuAPI" member="HideForPlayer" />            | Shows or hides the menu for one player; visual only, see the note above.                                         |
 | <ApiRef name="IMenuAPI" member="AddOption" /> / <ApiRef name="IMenuAPI" member="RemoveOption" />                 | Adds an option at runtime, or removes one - `RemoveOption` returns `false` if the option was not found.          |
 | <ApiRef name="IMenuAPI" member="MoveToOption" /> / <ApiRef name="IMenuAPI" member="MoveToOptionIndex" />         | Moves a player's selection to an option (or an index), returning `false` if it does not exist.                   |
 | <ApiRef name="IMenuAPI" member="GetCurrentOption" /> / <ApiRef name="IMenuAPI" member="GetCurrentOptionIndex" /> | Reads a player's highlighted option, or `null`/`-1` if nothing is selected.                                      |
@@ -295,7 +296,7 @@ menu.OptionSelected += (sender, args) => { /* fired when a selection is activate
 | <ApiRef name="IMenuOption" member="Validating" />                                                                                                                     | <ApiRef name="MenuOptionValidatingEventArgs" /> (`Player`, `Option`, settable `Cancel` and `CancelReason`). Runs before `Click`.           |
 | <ApiRef name="IMenuOption" member="Click" />                                                                                                                          | <ApiRef name="MenuOptionClickEventArgs" /> (`Player`, plus a read-only `CloseMenu` flag). Asynchronous - return `ValueTask.CompletedTask`. |
 | <ApiRef name="IMenuOption" member="BeforeFormat" /> / <ApiRef name="IMenuOption" member="AfterFormat" />                                                              | <ApiRef name="MenuOptionFormattingEventArgs" /> (`Player`, `Option`, settable `CustomText`).                                               |
-| <ApiRef name="IMenuOption" member="VisibilityChanged" /> / <ApiRef name="IMenuOption" member="EnabledChanged" /> / <ApiRef name="IMenuOption" member="TextChanged" /> | <ApiRef name="MenuOptionEventArgs" />; `Player` is `null` because these are global property changes.                                       |
+| <ApiRef name="IMenuOption" member="VisibilityChanged" /> / <ApiRef name="IMenuOption" member="EnabledChanged" /> / <ApiRef name="IMenuOption" member="TextChanged" /> | <ApiRef name="MenuOptionEventArgs" /> (`Option` is the option that changed); `Player` is `null` because these are global property changes. |
 | <ApiRef name="IMenuAPI" member="OptionHovering" />                                                                                                                    | <ApiRef name="MenuEventArgs" /> (`Player`, `Options`). Fired once per render frame while an option is hovered - keep the handler cheap.     |
 | <ApiRef name="IMenuAPI" member="OptionHovered" />                                                                                                                     | <ApiRef name="MenuEventArgs" /> (`Player`, `Options`). Fired only when the hovered option changes.                                          |
 | <ApiRef name="IMenuAPI" member="OptionSelected" />                                                                                                                    | <ApiRef name="MenuEventArgs" /> (`Player`, `Options`). Fired when a selection is activated.                                                 |
@@ -364,7 +365,7 @@ var menu = Core.MenusAPI.CreateMenu(
 );
 ```
 
-`parent` defaults to `null`, `optionScrollStyle` to
+`configuration` and `keybindOverrides` are both required; `parent` defaults to `null`, `optionScrollStyle` to
 
 <ApiRef name="MenuOptionScrollStyle" member="CenterFixed" /> and
 `optionTextStyle` to <ApiRef name="MenuOptionTextStyle" member="TruncateEnd" />.

@@ -11,15 +11,37 @@ SwiftlyS2's typed net-message API sends generated protobuf messages and intercep
 
 ## Generated Message Interfaces
 
-Every generated message (`CUserMessageShake`, `CCLCMsg_Move`, `CMsgSosStartSoundEvent`, ...) implements three interfaces:
+Every generated message (`CUserMessageShake`, `CCLCMsg_Move`, `CMsgSosStartSoundEvent`, ...) implements three interfaces - all of them in the `SwiftlyS2.Shared.NetMessages` namespace:
 
 - <ApiRef name="INetMessage`1" /> - sending: <ApiRef name="INetMessage`1" member="Send" />, `SendToAllPlayers()`, `SendToPlayer(int playerId)` and the <ApiRef name="INetMessage`1" member="Recipients" /> filter, plus the static abstract `MessageId` (`int`) and `MessageName` (`string`), which generic code can read through its type parameter (`T.MessageId`).
 - <ApiRef name="ITypedProtobuf`1" /> - field-based access through <ApiRef name="ITypedProtobuf`1" member="Accessor" /> (<ApiRef name="IProtobufAccessor" />). It is an <ApiRef name="INativeHandle" /> as well, so `IsValid`, `Address` and `DangerouslySetAddress(IntPtr)` are available on the message itself.
 - `IDisposable` - only messages built with <ApiRef name="INetMessageService" member="Create" /> own a native handle, so dispose those (or wrap them in `using`) once you're done.
 
-Fields declared in the message's protobuf definition get typed properties directly on the generated type (`msg.Duration`, `msg.SoundeventHash`, ...). Declared repeated fields are typed as <ApiRef name="IProtobufRepeatedFieldValueType`1" /> - an `IList<T>` of scalar values - or <ApiRef name="IProtobufRepeatedFieldSubMessageType`1" /> for nested messages, which exposes `Count`, `Get(index)`, `Add()` and `Clear()` on top of enumeration. Both derive from the <ApiRef name="IRepeatedField" /> marker interface.
+Fields declared in the message's protobuf definition get typed properties directly on the generated type (`msg.Duration`, `msg.SoundeventHash`, `msg.Seed`, ...), including the repeated ones covered below.
 
 Every generic API and every handler is constrained to `T : ITypedProtobuf<T>, INetMessage<T>, IDisposable` - every generated message satisfies that.
+
+### Repeated Fields
+
+Declared repeated fields are typed as one of two interfaces, both deriving from the <ApiRef name="IRepeatedField" /> marker interface:
+
+| Interface                                                 | Used for                                           | Members                                                                                                             |
+| --------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| <ApiRef name="IProtobufRepeatedFieldValueType`1" />       | repeated scalar values (`T` is the element type)   | an `IList<T>` - `Count`, the indexer `field[i]`, `Add(value)`, `Clear()`, `IndexOf`, enumeration                     |
+| <ApiRef name="IProtobufRepeatedFieldSubMessageType`1" />  | repeated nested messages (`T : ITypedProtobuf<T>`) | `Count`, `Get(index)`, `Add()` (appends an element and returns it), `Clear()`, plus enumeration as `IEnumerable<T>`  |
+
+```csharp
+// scalar repeated field - plain IList<T> operations
+values.Add(1.0f);
+values[0] = 2.0f;
+values.Clear();
+
+// nested message repeated field
+int count = messages.Count;
+var first = messages.Get(0);       // element by index
+var nested = messages.Add();       // appends an element and returns its wrapper
+messages.Clear();
+```
 
 ## Sending Net Messages
 
@@ -56,11 +78,11 @@ msg.Recipients.AddRecipient(1);
 msg.Send(); // or msg.SendToPlayer(0) / msg.SendToAllPlayers()
 ```
 
-`Create<T>` returns `T`, so a message you keep around can be reconfigured and sent again - change its fields or recipient filter and call `Send()` once more.
+`Create<T>` returns `T`, so a message you keep around can be reconfigured and sent again - change its fields or recipient filter and call `Send()` once more. Unlike `Send<T>`, a message from `Create<T>` owns a native handle, so dispose it (with `using`, as above) once you're done with it.
 
 ### Recipient Filters
 
-`Recipients` is a <ApiRef name="CRecipientFilter" /> - a 64-bit player mask that `Send` and `Create` configure in place:
+`Recipients` is a <ApiRef name="CRecipientFilter" /> - a 64-bit player mask you configure in place:
 
 ```csharp
 msg.Recipients.AddAllPlayers();       // target every player
@@ -75,7 +97,9 @@ foreach (int slot in msg.Recipients.GetRecipients())
 }
 ```
 
-`AddRecipient`/`RemoveRecipient` take player slots `0`-`63` and throw `IndexOutOfRangeException` outside that range. The filter also exposes `RecipientsMask` (`ulong`, the raw mask), `ToMask()`, the `BufferType` field (<ApiRef name="NetChannelBufType_t" />: `BUF_DEFAULT`, `BUF_UNRELIABLE`, `BUF_RELIABLE`, `BUF_VOICE`, defaulting to `BUF_RELIABLE` for a newly constructed filter) and the `InitMessage`, `DisabledPrediction` and `PredictedSlot` fields. Its constructor is `CRecipientFilter(NetChannelBufType_t bufType = BUF_RELIABLE, bool initMessage = false)`, so a standalone filter can be built directly for APIs that take one by value.
+`AddRecipient`/`RemoveRecipient` take player slots `0`-`63` and throw `IndexOutOfRangeException` outside that range. `GetRecipientCount()` returns an `int` and `GetRecipients()` an `IEnumerable<int>`.
+
+`CRecipientFilter` is a `struct` in `SwiftlyS2.Shared.Natives` that also exposes `RecipientsMask` (`ulong`, the raw mask), `ToMask()`, the `BufferType` field (<ApiRef name="NetChannelBufType_t" />: `BUF_DEFAULT = -1`, `BUF_UNRELIABLE = 0`, `BUF_RELIABLE = 1`, `BUF_VOICE = 2`) and the `InitMessage` (`bool`), `DisabledPrediction` (`bool`) and `PredictedSlot` (`int`) fields. Its constructors are `CRecipientFilter()` and `CRecipientFilter(NetChannelBufType_t bufType = BUF_RELIABLE, bool initMessage = false)`, so a standalone filter can be built directly for APIs that take one by value - a newly constructed filter is empty and uses `BUF_RELIABLE`, with `PredictedSlot` at `0` and `DisabledPrediction` at `false`.
 
 The static factories are `FromMask(ulong playerMask)`, `FromSingle(int player)`, `FromPlayers(params int[] players)` and two `IPlayer` overloads - `FromPlayers(params IPlayer[] players)` and `FromPlayers(IEnumerable<IPlayer> players)` - which skip invalid players and add the rest by `Slot`:
 
@@ -93,7 +117,7 @@ See [Sound Events](/docs/development/soundevents) for another user of the same s
 
 Three hook pipelines: client messages (<ApiRef name="INetMessageService" member="HookClientMessage" />, client-to-server), server messages (<ApiRef name="INetMessageService" member="HookServerMessage" />, server-to-client), and internal server messages (<ApiRef name="INetMessageService" member="HookServerMessageInternal" />, server-to-client with a target `playerId` - only a small subset of server-to-client messages use this pipeline). Each can be registered programmatically or via an attribute discovered on any registered class (your `BasePlugin` is registered by default - see [Using Attributes](/docs/development/using-attributes)).
 
-The handlers are the delegates declared on <ApiRef name="INetMessageService" />: <ApiRef name="INetMessageService" member="ClientNetMessageHandler" /> and <ApiRef name="INetMessageService" member="ServerNetMessageInternalHandler" /> take `(T msg, int playerId)`, <ApiRef name="INetMessageService" member="ServerNetMessageHandler" /> takes `(T msg)`, and all three return <ApiRef name="HookResult" />. `T` is constrained to <ApiRef name="ITypedProtobuf`1" />, <ApiRef name="INetMessage`1" /> and `IDisposable` - every generated message satisfies that. The matching attributes (<ApiRef name="ClientNetMessageHandler" />, <ApiRef name="ServerNetMessageHandler" />, <ApiRef name="ServerNetMessageInternalHandler" />) are parameterless, target methods and allow one per method (`AllowMultiple = false`), so the method parameter picks the message type.
+The handlers are the delegates declared on <ApiRef name="INetMessageService" />: <ApiRef name="INetMessageService" member="ClientNetMessageHandler" /> and <ApiRef name="INetMessageService" member="ServerNetMessageInternalHandler" /> take `(T msg, int playerId)`, <ApiRef name="INetMessageService" member="ServerNetMessageHandler" /> takes `(T msg)`, and all three return <ApiRef name="HookResult" />. `T` is constrained to <ApiRef name="ITypedProtobuf`1" />, <ApiRef name="INetMessage`1" /> and `IDisposable` - every generated message satisfies that. The matching attributes (<ApiRef name="ClientNetMessageHandler" />, <ApiRef name="ServerNetMessageHandler" />, <ApiRef name="ServerNetMessageInternalHandler" />) are parameterless, target methods and allow one per method (`AllowMultiple = false`), so the method parameter picks the message type. The attributes live in `SwiftlyS2.Shared.NetMessages` and share their names with the delegates nested in <ApiRef name="INetMessageService" /> - in attribute position, `[ClientNetMessageHandler]` resolves to the attribute.
 
 ### Client Hooks
 
@@ -217,18 +241,21 @@ Every field type follows the same naming pattern: `Set<Type>(fieldName, value)` 
 | `Color`    | `Color`         |
 | `QAngle`   | `QAngle`        |
 
-With `msg` being the message you are reading from or writing to, and the strings being protobuf field names:
+With `msg` being the message you are reading from or writing to, and the strings being protobuf field names (the names from the message's protobuf definition, in `snake_case`):
 
 ```csharp
 msg.Accessor.SetFloat("amplitude", 0.5f);
 msg.Accessor.SetString("soundevent_name", "Weapon_AK47.Single");
+msg.Accessor.SetBytes("packed_params", payload);
 
 float amplitude = msg.Accessor.GetFloat("amplitude");
 Vector position = msg.Accessor.GetVector("origin");
+bool hasAmplitude = msg.Accessor.HasField("amplitude");
 
 // repeated fields, addressed by name and index
 int size = msg.Accessor.GetRepeatedFieldSize("sounds");
 string first = msg.Accessor.GetRepeatedString("sounds", 0);
+msg.Accessor.SetRepeatedFloat("sounds", 0, 0.25f);
 msg.Accessor.ClearRepeatedField("sounds");
 ```
 
@@ -242,11 +269,23 @@ msg.Accessor.Clear(); // reset every field on the message
 
 The remaining members cover nested messages and untyped values:
 
-- `GetNestedMessage(fieldName)`, `GetRepeatedNestedMessage(fieldName, index)` and `AddNestedMessage(fieldName)` return a native pointer (`nint`) to a nested message - wrap it in a typed message again with <ApiRef name="Helper" member="AsProtobuf" />, `Helper.AsProtobuf<T>(nint ptr, bool manuallyAllocated)`, where `manuallyAllocated` tells the wrapper whether it owns the pointer (`true` for a message you allocated yourself, `false` for one borrowed from the game).
+- `GetNestedMessage(fieldName)`, `GetRepeatedNestedMessage(fieldName, index)` and `AddNestedMessage(fieldName)` return a native pointer (`nint`) to a nested message - wrap it in a typed message again with <ApiRef name="Helper" member="AsProtobuf" />, `Helper.AsProtobuf<T>(nint ptr, bool manuallyAllocated)` (`T : ITypedProtobuf<T>`), where `manuallyAllocated` tells the wrapper whether it owns the pointer (`true` for a message you allocated yourself, `false` for one borrowed from the game).
 - `HasField(fieldName)` checks for presence, `GetRepeatedFieldSize(fieldName)` counts the elements of a repeated field, `ClearRepeatedField(fieldName)` empties one repeated field and `Clear()` resets the whole message.
 - Generic `Set<T>(fieldName, value)`/`Get<T>(fieldName)`, `Add<T>(fieldName, value)` and `SetRepeated<T>(fieldName, index, value)`/`GetRepeated<T>(fieldName, index)` overloads are available alongside the typed helpers.
 
-As a native wrapper, the accessor is also an <ApiRef name="INativeHandle" /> - `IsValid`, `Address` and `DangerouslySetAddress(IntPtr)` are available on it.
+Every member of <ApiRef name="IProtobufAccessor" /> - the accessor is also an <ApiRef name="INativeHandle" />, so `IsValid`, `Address` and `DangerouslySetAddress(IntPtr)` are available on it:
+
+| Member                                                                         | Signature                                                                                     | Returns                              |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------ |
+| <ApiRef name="IProtobufAccessor" member="HasField" />                           | `bool HasField(string fieldName)`                                                             | whether the field is present         |
+| `Set<Type>`, `Get<Type>`, `Add<Type>`, `SetRepeated<Type>`, `GetRepeated<Type>` | per the suffix table above: `(fieldName, value)`, `(fieldName, index, value)` or `(fieldName)` | the field value (`Get*` only)        |
+| <ApiRef name="IProtobufAccessor" member="GetNestedMessage" />                   | `nint GetNestedMessage(string fieldName)`                                                     | pointer to the nested message        |
+| <ApiRef name="IProtobufAccessor" member="GetRepeatedNestedMessage" />           | `nint GetRepeatedNestedMessage(string fieldName, int index)`                                   | pointer to the nested message        |
+| <ApiRef name="IProtobufAccessor" member="AddNestedMessage" />                   | `nint AddNestedMessage(string fieldName)`                                                     | pointer to the appended message      |
+| <ApiRef name="IProtobufAccessor" member="GetRepeatedFieldSize" />               | `int GetRepeatedFieldSize(string fieldName)`                                                  | number of elements                   |
+| <ApiRef name="IProtobufAccessor" member="ClearRepeatedField" />                 | `void ClearRepeatedField(string fieldName)`                                                   | -                                    |
+| <ApiRef name="IProtobufAccessor" member="Clear" />                              | `void Clear()`                                                                                | -                                    |
+| `Set<T>`, `Get<T>`, `Add<T>`, `SetRepeated<T>`, `GetRepeated<T>`                | `Set<T>(string fieldName, T value)`, `Get<T>(string fieldName)` and the indexed/repeated forms | the field value (`Get*` only)        |
 
 ## Reference
 

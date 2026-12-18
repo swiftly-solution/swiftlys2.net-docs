@@ -53,7 +53,7 @@ and applies to one member at a time - see
 | `Core.Helpers`                        | <ApiRef name="IHelpers" /> - weapon/item lookups by definition index or classname                                         |
 | `Core.Command`                        | <ApiRef name="ICommandService" /> - command registration/aliasing, client command and chat hooks                          |
 | `Core.ConsoleOutput`                  | <ApiRef name="IConsoleOutputService" /> - writing to the server console and console output filtering                      |
-| `Core.EntitySystem`                   | <ApiRef name="IEntitySystemService" /> - entity creation and querying                                                     |
+| `Core.EntitySystem`                   | <ApiRef name="IEntitySystemService" /> - entity creation and querying, plus entity input/output hooks                    |
 | `Core.ConVar`                         | <ApiRef name="IConVarService" /> - ConVar creation, lookup, client replication and query                                  |
 | `Core.Configuration`                  | <ApiRef name="IPluginConfigurationService" /> - plugin configuration file initialization/binding                          |
 | `Core.GameData`                       | <ApiRef name="IGameDataService" /> - per-plugin signature, offset and patch lookup                                        |
@@ -70,16 +70,19 @@ and applies to one member at a time - see
 | `Core.CommandLine`                    | <ApiRef name="ICommandLine" /> - server command-line argument access                                                      |
 | `Core.GameFileSystem`                 | <ApiRef name="IGameFileSystem" /> - game virtual file system access                                                       |
 | `Core.PluginManager`                  | <ApiRef name="IPluginManager" /> - loading/unloading/reloading other plugins, status and metadata lookup                  |
+| `Core.PluginMetadata`                 | <ApiRef name="PluginMetadata" /> - this plugin's own metadata                                                             |
 | `Core.StringTable`                    | <ApiRef name="IStringTableService" /> - string table access                                                               |
-| `Core.Profiler`                       | <ApiRef name="IContextedProfilerService" /> - named recordings and custom duration metrics                                |
+| `Core.Profiler`                       | <ApiRef name="IContextedProfilerService" /> - named start/stop profiling recordings                                        |
 | `Core.Trace`                          | <ApiRef name="ITraceManager" /> - shape and line collision traces                                                         |
-| `Core.Logger`, `Core.LoggerFactory`   | Standard `Microsoft.Extensions.Logging` logger                                                                            |
+| `Core.Logger`, `Core.LoggerFactory`   | `ILogger` and `ILoggerFactory` from `Microsoft.Extensions.Logging`                                                        |
 
 Full member list for any of these: <ApiRef name="ISwiftlyCore" />.
 
 `Core.Menu` is the component-based menu framework described in [Menu System](/docs/development/menu-system). It replaces `Core.MenusAPI`, which is `[Obsolete]` and documented in [Menus](/docs/development/menus) for plugins that still use it.
 
 Runtime paths are exposed on `Core` as well: `Core.PluginPath` (current plugin's directory), `Core.PluginDataDirectory` (per-plugin data directory, created by the framework if needed), `Core.GameFilesDirectory` (`game/csgo`) and `Core.GameDirectory` (game root). `Core.CSGODirectory` points at `game/csgo` too, but it is `[Obsolete]` - use `Core.GameFilesDirectory` instead.
+
+`Core.PluginMetadata` returns this plugin's own <ApiRef name="PluginMetadata" /> attribute instance, so a plugin can read back its `Id`, `Name`, `Version`, `Author`, `Description`, `Website` and `MinimumAPIVersion`. Other plugins' metadata is looked up by plugin ID through `Core.PluginManager`; see [Getting Started](/docs/development/getting-started) for the attribute and its defaults.
 
 ## Core in Dependency Injection
 
@@ -91,7 +94,7 @@ services.AddSwiftly(Core);
 services.AddSingleton<MyService>();
 ```
 
-Everything in the table above is registered except `Game`, `GameHooks`, `Helpers`, `ConsoleOutput`, `Extension`, `Registrator`, `Menu` and `StringTable` - add those yourself with `services.AddSingleton(Core.Game)` and so on if a helper class needs them. `Configuration` is only registered when `addConfiguration` is `true` and `BasePathExists`, while `LoggerFactory` and `ILogger<T>` are only registered when `addLogger` is `true` - `Core.Logger` (`ILogger`) itself is not registered.
+Every service in the table above is registered except `Game`, `GameHooks`, `Helpers`, `ConsoleOutput`, `Extension`, `Registrator`, `Menu` and `StringTable` - add those yourself with `services.AddSingleton(Core.Game)` and so on if a helper class needs them. `Configuration` is only registered when `addConfiguration` is `true` and `BasePathExists`, while `LoggerFactory` and `ILogger<T>` are only registered when `addLogger` is `true` - `Core.Logger` (`ILogger`) itself is not registered.
 
 See [Dependency Injection](/docs/guides/dependency-injection) for the full pattern.
 

@@ -89,11 +89,11 @@ Both override lists store indices into the layout's id/name lists instead of the
 
 Each entry has its own `...Updated()` method as well - `PanelIdIndexUpdated`, `DialogVariableIndexUpdated`, `ValueUpdated` and `IsSetUpdated` for `HUDPanelDialogVariableString_t`; `PanelIdIndexUpdated`, `ClassNameIndexUpdated` and `ClassStatusUpdated` for `HUDPanelHasClass_t`.
 
-The methods in the sections below take the `panelId`, `variableName` and `className` strings directly, so you rarely need these indices yourself. In the per-player methods, `playerId` is the player's slot.
+The methods in the sections below take the `panelId`, `variableName` and `className` strings directly, so you rarely need these indices yourself. In the per-player methods, `playerId` is the player's slot - the index into `PlayerLayoutStates`.
 
 ## Dynamic Strings
 
-`text1` is the XML element's `id`, `dynamic` is the variable name in `{s:dynamic}`. Getters return `null` if unset; a per-player override never falls back to the global value, and removing it reverts the player to the global value.
+`text1` is the XML element's `id`, `dynamic` is the variable name in `{s:dynamic}`. Getters return `null` when nothing is set for that pair, or when the `panelId`/`variableName` isn't in `PanelIds`/`DialogVariableNames`. A per-player override never falls back to the global value, and removing it reverts the player to the global value.
 
 ```csharp
 hud.SetDialogVariableString("text1", "dynamic", "Global text");
@@ -105,7 +105,7 @@ string? playerValue = hud.GetDialogVariableStringForPlayer(playerId, "text1", "d
 hud.RemoveDialogVariableStringForPlayer(playerId, "text1", "dynamic");
 ```
 
-Only the per-player override can be removed - `SetDialogVariableString` always sets the global value.
+Only the per-player override can be removed - there is no `RemoveDialogVariableString`, and `SetDialogVariableString` always sets the global value.
 
 ## Dynamic CSS Classes
 
@@ -115,11 +115,11 @@ Control whether a HUD element has a CSS class. `panelId` is the element's `id`; 
 
 | State                                     | Meaning                                                                                                               |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `k_eHudPanelClassStatus_HasClass`         | The element has the class                                                                                             |
-| `k_eHudPanelClassStatus_DoesNotHaveClass` | The element does not have the class                                                                                   |
-| `k_eHudPanelClassStatus_Undefined`        | Doesn't override the existing status; also returned when reading a state that doesn't exist                           |
+| `k_eHudPanelClassStatus_HasClass`         | Explicitly specifies that the panel has the class                                                                     |
+| `k_eHudPanelClassStatus_DoesNotHaveClass` | Explicitly specifies that the panel does not have the class                                                           |
+| `k_eHudPanelClassStatus_Undefined`        | Does not override the existing status; also returned when reading a state that doesn't exist                          |
 
-Both getters return `k_eHudPanelClassStatus_Undefined` if the `panelId`/`className`/state doesn't exist, and `GetHasClassForPlayer` reads only the player's own state - it never falls back to the global class status. Set `k_eHudPanelClassStatus_Undefined` to clear an existing override.
+Both getters return `k_eHudPanelClassStatus_Undefined` if the `panelId`/`className`/state doesn't exist, and `GetHasClassForPlayer` reads only the player's own state - it never falls back to the global class status. Setting `k_eHudPanelClassStatus_Undefined` doesn't override the existing status.
 
 ```csharp
 hud.SetHasClass("main_panel", "highlight", EHudPanelClassStatus_t.k_eHudPanelClassStatus_HasClass);

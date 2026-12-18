@@ -151,7 +151,7 @@ private delegate nint DispatchSpawnDelegate(nint pEntity, nint pKeyValues);
 
 ## Wrapping and Calling It
 
-Wrap by address or by vtable + index; the resulting <ApiRef name="IUnmanagedFunction`1" /> exposes `Address` (`nint`) and two delegate-typed members: `Call` (goes through any installed hooks) and `CallOriginal` (skips the hook chain).
+Wrap by address or by vtable + index; `TDelegate` is constrained to `Delegate`, and the resulting <ApiRef name="IUnmanagedFunction`1" /> exposes `Address` (`nint`) and two delegate-typed members: `Call` (the address as it is right now, so hooks installed by other plugins or the core are included) and `CallOriginal` (skips the hook chain, and can be cached across hook changes).
 
 ```csharp
 IUnmanagedFunction<DispatchSpawnDelegate> func =
@@ -167,7 +167,7 @@ nint resultUnhooked = func.CallOriginal(pEntity, pKeyValues);
 
 ## Hooking It
 
-`AddHook` takes a builder that receives "the next function in the chain" and must return your replacement delegate. Skipping `next()` skips the original call entirely. It returns the hook's `Guid`, which `RemoveHook` takes.
+`AddHook` takes a builder that receives "the next function in the chain" (`Func<TDelegate>`) and must return your replacement delegate. Skipping `next()` skips the original call entirely. It returns the hook's `Guid`, which `RemoveHook` takes.
 
 ```csharp
 Guid hookId = func.AddHook(next =>
@@ -184,6 +184,12 @@ Guid hookId = func.AddHook(next =>
 // later
 func.RemoveHook(hookId);
 ```
+
+<Callout type="warning">
+    Resolve `next()` either immediately or inside the callback, and invoke the
+    delegate it returns only during that callback. For an independent call of
+    the original function use `CallOriginal` instead.
+</Callout>
 
 <Callout type="info">
     Hooks are cleaned up automatically on unload, but removing them yourself
@@ -252,6 +258,8 @@ Core.GameHooks.Entities.TakeDamage.Pre += OnTakeDamagePre;
 Core.GameHooks.Entities.TakeDamage.Pre -= OnTakeDamagePre;
 ```
 
+Every hook is an interface with a `Pre` and a `Post` event, typed by a delegate named after the hook (`OnTakeDamageEntityPreDelegate` for `Entities.TakeDamage`) that receives the matching context struct by `ref`.
+
 The same handler can be registered by attribute instead. <ApiRef name="GameHookHandler" /> takes the mode in its constructor, sits on a method whose signature matches the hook's delegate, and allows one attribute per method (`AllowMultiple = false`); the methods are discovered on registered instances - see [Using Attributes](/docs/development/using-attributes):
 
 ```csharp
@@ -264,21 +272,21 @@ private void OnTakeDamagePre(ref TakeDamageEntityPreContext ctx)
 
 ### Categories
 
-| Category   | Access path                 | Hooks                                                                                                                                                                                                                                                                                                                                                        |
-| ---------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Controller | `Core.GameHooks.Controller` | `ProcessUsercmds`, `SimulateUserCommands`                                                                                                                                                                                                                                                                                                                    |
-| Entities   | `Core.GameHooks.Entities`   | `TakeDamage`, `StartTouch`, `Touch`, `EndTouch`, `AcceptInput`, `FireOutput`                                                                                                                                                                                                                                                                                 |
-| Items      | `Core.GameHooks.Items`      | `CanAcquire`, `GetItemInLoadout`                                                                                                                                                                                                                                                                                                                             |
-| Movement   | `Core.GameHooks.Movement`   | `RunCommand`, `SetupMove`, `ProcessMovement`, `CheckFalling`, `CategorizePosition`, `TryPlayerMove`, `WalkMove`, `Friction`, `AirAccelerate`, `AirMove`, `OnJumpModern`, `OnJumpLegacy`, `CheckJumpButtonModern`, `CheckJumpButtonLegacy`, `LadderMove`, `CanUnduck`, `Duck`, `CheckVelocity`, `WaterMove`, `CheckWater`, `MoveInit`, `FullWalkMove`, `CheckParameters`, `PlayerMove`, `GroundAccelerate` |
-| Pawn       | `Core.GameHooks.Pawn`       | `PostThink`, `CanMove`                                                                                                                                                                                                                                                                                                                                       |
-| Weapons    | `Core.GameHooks.Weapons`    | `Drop`, `CanUse`                                                                                                                                                                                                                                                                                                                                             |
-| Datamaps   | `Core.GameHooks.Datamaps`   | Datamap (`think`/`touch`/`use`) function hooks, grouped by owning schema class                                                                                                                                                                                                                                                                                |
+| Category                                           | Access path                 | Hooks                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Controller (<ApiRef name="IGameHookController" />) | `Core.GameHooks.Controller` | `ProcessUsercmds`, `SimulateUserCommands`                                                                                                                                                                                                                                                                                                                    |
+| Entities (<ApiRef name="IGameHookEntities" />)     | `Core.GameHooks.Entities`   | `TakeDamage`, `StartTouch`, `Touch`, `EndTouch`, `AcceptInput`, `FireOutput`                                                                                                                                                                                                                                                                                 |
+| Items (<ApiRef name="IGameHookItem" />)            | `Core.GameHooks.Items`      | `CanAcquire`, `GetItemInLoadout`                                                                                                                                                                                                                                                                                                                             |
+| Movement (<ApiRef name="IGameHookMovement" />)     | `Core.GameHooks.Movement`   | `RunCommand`, `SetupMove`, `ProcessMovement`, `CheckFalling`, `CategorizePosition`, `TryPlayerMove`, `WalkMove`, `Friction`, `AirAccelerate`, `AirMove`, `OnJumpModern`, `OnJumpLegacy`, `CheckJumpButtonModern`, `CheckJumpButtonLegacy`, `LadderMove`, `CanUnduck`, `Duck`, `CheckVelocity`, `WaterMove`, `CheckWater`, `MoveInit`, `FullWalkMove`, `CheckParameters`, `PlayerMove`, `GroundAccelerate` |
+| Pawn (<ApiRef name="IGameHookPawn" />)             | `Core.GameHooks.Pawn`       | `PostThink`, `CanMove`                                                                                                                                                                                                                                                                                                                                       |
+| Weapons (<ApiRef name="IGameHookWeapon" />)        | `Core.GameHooks.Weapons`    | `Drop`, `CanUse`                                                                                                                                                                                                                                                                                                                                             |
+| Datamaps                                           | `Core.GameHooks.Datamaps`   | Datamap (`think`/`touch`/`use`) function hooks, grouped by owning schema class                                                                                                                                                                                                                                                                                |
 
 `Items.GetItemInLoadout` is the one exception that needs a server setting: subscribing its `Pre`/`Post` throws unless `FollowCS2ServerGuidelines` is disabled in `core.jsonc`.
 
 ### Hook Params
 
-Every hook has a `Pre` and a `Post` context, both carrying a `Params` field with the arguments of the call:
+Every hook has a `Pre` and a `Post` context, both carrying a `Params` field with the arguments of the call. The contexts are `ref struct`s, so they are only valid inside the handler - copy out anything you need to keep:
 
 | Hook                                        | `Params` members                                                                                                                                                                                                                                                         |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -299,7 +307,7 @@ Every hook has a `Pre` and a `Post` context, both carrying a `Params` field with
 
 Some hooks carry extra settable params: `Movement.AirAccelerate` adds `WishDirection` (`Vector`), `WishSpeed` (`float`) and `Acceleration` (`float`), `Movement.GroundAccelerate` adds `WishDirection`, `FrameTime` (`float`, read-only), `WishSpeed` and `Acceleration`, `Movement.TryPlayerMove` adds `FirstDest` (`Vector`), `FirstTrace` (<ApiRef name="TraceResult" />, read-only) and `IsSurfing` (`bool`), `Movement.CategorizePosition` a `StayOnGround` (`bool`), and `Movement.FullWalkMove` a `Ground` (`bool`).
 
-`IMoveData` and `IUserCmd` wrap native pointers - `IMoveData.From(address)` and `IUserCmd.From(address)` build one from an address, and both expose `Address`; `IMoveData` additionally exposes the typed pointer as `TypedAddress` (`CMoveData*`).
+`IMoveData` and `IUserCmd` wrap native pointers - `IMoveData.From(address)` and `IUserCmd.From(address)` build one from an address, and both expose `Address`. `IMoveData` additionally exposes the typed pointer as `TypedAddress` (`CMoveData*`), `IUserCmd` the command number as `CommandNumber` (`uint`) plus `CSGOUserCmd` and `ButtonState`.
 
 ### Return Values
 

@@ -2,7 +2,7 @@
 title: Thread Safety
 ---
 
-Some framework APIs are thread-unsafe. Calling them from a non-main-thread context (e.g. inside `Task.Run`, or after `await`-ing a database call) is not supported and can cause undefined behavior or crashes.
+Some framework APIs are thread-unsafe. Calling them from a non-main-thread context (e.g. inside `Task.Run`, or after `await`-ing a database call) is not supported.
 
 <Callout type="warning">
     If an API is marked thread-unsafe, don't call it directly from a background
@@ -24,6 +24,10 @@ else
     player.SendChat("Hello!");
 }
 ```
+
+## Off-Thread Callbacks
+
+Not every callback you register runs on the game thread, and the API says so where it doesn't. <ApiRef name="IEventSubscriber" member="OnConsoleOutput" /> (`Core.Event.OnConsoleOutput`) is the one to watch: its callbacks run on the dedicated console dispatch thread, so schedule anything it does to game state onto the game thread first - see [Core Events](/docs/development/core-events).
 
 ## Dispatching to the Main Thread
 
@@ -106,7 +110,7 @@ await Core.Scheduler.NextTickAsync(() => player.SendChat("Executed on the main t
 
 ## Checklist
 
-Find sync calls to thread-unsafe APIs running after an `await` (outside `Load`/event handlers), replace with the `Async` variant, or wrap with `Core.Scheduler.NextTick`/`NextWorldUpdate`/`QueueOrNow` (or their awaitable variants) if no `Async` variant exists. Don't fire-and-forget gameplay-critical calls - `await` them or handle failures explicitly.
+Find sync calls to thread-unsafe APIs running after an `await`, or inside a callback documented as off the game thread, replace with the `Async` variant, or wrap with `Core.Scheduler.NextTick`/`NextWorldUpdate`/`QueueOrNow` (or their awaitable variants) if no `Async` variant exists. Don't fire-and-forget gameplay-critical calls - `await` them or handle failures explicitly.
 
 ## Reference
 

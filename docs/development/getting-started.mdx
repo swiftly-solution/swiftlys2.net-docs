@@ -80,7 +80,7 @@ public partial class MyPlugin : BasePlugin
 
 ### Plugin Metadata
 
-`[PluginMetadata]` supplies the metadata SwiftlyS2 reports for your plugin, at runtime through <ApiRef name="IPluginManager" member="GetPluginMetadata" /> and <ApiRef name="IPluginManager" member="GetAllPluginMetadata" /> (see the member table under Managing Plugins at Runtime). `Id` and `Version` are `required`, so the attribute doesn't compile without them; `Name` falls back to `Id` when it isn't set, and the other properties have defaults:
+`[PluginMetadata]` supplies the metadata SwiftlyS2 reports for your plugin. Your own plugin reads it back from `Core.PluginMetadata` (<ApiRef name="ISwiftlyCore" member="PluginMetadata" />, typed <ApiRef name="PluginMetadata" />), while other plugins' metadata is looked up by plugin ID through <ApiRef name="IPluginManager" member="GetPluginMetadata" /> and <ApiRef name="IPluginManager" member="GetAllPluginMetadata" /> (see the member table under Managing Plugins at Runtime). `Id` and `Version` are `required`, so the attribute doesn't compile without them; `Name` falls back to `Id` when it isn't set, and the other properties have defaults:
 
 | Property            | Required | Default                     |
 | ------------------- | -------- | --------------------------- |
