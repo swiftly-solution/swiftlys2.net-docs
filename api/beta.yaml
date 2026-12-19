@@ -70286,7 +70286,7 @@ categories:
     methods:
     - name: AddTimer(Func<ITimerContext, TimerStep>)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.AddTimer(System.Func{SwiftlyS2.Shared.Scheduler.ITimerContext,SwiftlyS2.Shared.Scheduler.TimerStep})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L204
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L227
       summary: Add an advanced timer to the scheduler.
       declaration: CancellationTokenSource AddTimer(Func<ITimerContext, TimerStep> task)
       parameters:
@@ -70312,7 +70312,7 @@ categories:
         description: A CancellationTokenSource that can be used to cancel the timer.
     - name: Delay(int, Action)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.Delay(System.Int32,System.Action)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L145
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L168
       summary: Add a delayed task to the scheduler.
       declaration: CancellationTokenSource Delay(int delayTick, Action task)
       parameters:
@@ -70333,7 +70333,7 @@ categories:
         description: A CancellationTokenSource that can be used to cancel the timer.
     - name: DelayAndRepeat(int, int, Action)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.DelayAndRepeat(System.Int32,System.Int32,System.Action)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L163
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L186
       summary: Add a delayed and repeated task to the scheduler.
       declaration: CancellationTokenSource DelayAndRepeat(int delayTick, int periodTick, Action task)
       parameters:
@@ -70359,7 +70359,7 @@ categories:
         description: A CancellationTokenSource that can be used to cancel the timer.
     - name: DelayAndRepeatBySeconds(float, float, Action)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.DelayAndRepeatBySeconds(System.Single,System.Single,System.Action)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L196
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L219
       summary: Add a delayed and repeated task to the scheduler. The timing is based on game tick, which means it becomes inaccurate when intervals approachs 1 tick (approximately 15ms).
       declaration: CancellationTokenSource DelayAndRepeatBySeconds(float delaySeconds, float periodSeconds, Action task)
       parameters:
@@ -70385,7 +70385,7 @@ categories:
         description: A CancellationTokenSource that can be used to cancel the timer.
     - name: DelayBySeconds(float, Action)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.DelayBySeconds(System.Single,System.Action)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L174
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L197
       summary: Add a delayed task to the scheduler. The timing is based on game tick, which means it becomes inaccurate when intervals approachs 1 tick (approximately 15ms).
       declaration: CancellationTokenSource DelayBySeconds(float delaySeconds, Action task)
       parameters:
@@ -70766,9 +70766,81 @@ categories:
       typeParameters:
       - name: T
         description: The result type.
+    - name: QueueOrNow<TState>(TState, Action<TState>, bool)
+      uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.QueueOrNow``1(``0,System.Action{``0},System.Boolean)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L132
+      summary: 'Executes the task immediately if called from the main thread, otherwise queues it for the next tick (or next world update). Pass the state instead of capturing it: with a <code>static</code> lambda, no closure is allocated per call.'
+      declaration: Task QueueOrNow<TState>(TState state, Action<TState> task, bool onWorldUpdate = false)
+      parameters:
+      - name: state
+        type:
+        - TState
+        description: The state passed to the task.
+      - name: task
+        type:
+        - text: Action
+          url: https://learn.microsoft.com/dotnet/api/system.action-1
+        - <
+        - TState
+        - '>'
+        description: The task to execute with the state.
+      - name: onWorldUpdate
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
+        description: When queued, run on the next world update instead of the next tick.
+        optional: true
+      returns:
+        type:
+        - text: Task
+          url: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+        description: A task that is already completed when ran immediately, otherwise completes after the queued execution.
+      typeParameters:
+      - name: TState
+        description: The state type.
+    - name: QueueOrNow<TState, TResult>(TState, Func<TState, TResult>, bool)
+      uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.QueueOrNow``2(``0,System.Func{``0,``1},System.Boolean)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L144
+      summary: 'Executes the task immediately if called from the main thread, otherwise queues it for the next tick (or next world update). Pass the state instead of capturing it: with a <code>static</code> lambda, no closure is allocated per call.'
+      declaration: Task<TResult> QueueOrNow<TState, TResult>(TState state, Func<TState, TResult> task, bool onWorldUpdate = false)
+      parameters:
+      - name: state
+        type:
+        - TState
+        description: The state passed to the task.
+      - name: task
+        type:
+        - text: Func
+          url: https://learn.microsoft.com/dotnet/api/system.func-2
+        - <
+        - TState
+        - ','
+        - ' '
+        - TResult
+        - '>'
+        description: The task to execute with the state.
+      - name: onWorldUpdate
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
+        description: When queued, run on the next world update instead of the next tick.
+        optional: true
+      returns:
+        type:
+        - text: Task
+          url: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+        - <
+        - TResult
+        - '>'
+        description: A task holding the result, already completed when ran immediately.
+      typeParameters:
+      - name: TState
+        description: The state type.
+      - name: TResult
+        description: The result type.
     - name: QueueOrNow(Func<Task?>, bool)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.QueueOrNow(System.Func{System.Threading.Tasks.Task},System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L128
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L151
       summary: Never use this! you should never calls async callback in QueueOrNow, because async callback have chance to run in async context, which breaks the the synchronization safety this function gives.
       declaration: >-
         [Obsolete("Please remove the async modifier on your callback for safety reason. See comments for more details.")]
@@ -70800,7 +70872,7 @@ categories:
         description: Thrown when this method is called.
     - name: QueueOrNow<T>(Func<Task<T?>>, bool)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.QueueOrNow``1(System.Func{System.Threading.Tasks.Task{``0}},System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L136
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L159
       summary: Never use this! you should never calls async callback in QueueOrNow, because async callback have chance to run in async context, which breaks the the synchronization safety this function gives.
       declaration: >-
         [Obsolete("Please remove the async modifier on your callback for safety reason. See comments for more details.")]
@@ -70840,7 +70912,7 @@ categories:
         description: Thrown when this method is called.
     - name: Repeat(int, Action)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.Repeat(System.Int32,System.Action)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L154
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L177
       summary: Add a repeated task to the scheduler. This will be executed once immediately, and then every periodTick ticks.
       declaration: CancellationTokenSource Repeat(int periodTick, Action task)
       parameters:
@@ -70861,7 +70933,7 @@ categories:
         description: A CancellationTokenSource that can be used to cancel the timer.
     - name: RepeatBySeconds(float, Action)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.RepeatBySeconds(System.Single,System.Action)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L185
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L208
       summary: Add a repeated task to the scheduler. This will be executed once immediately, and then every periodSeconds seconds. The timing is based on game tick, which means it becomes inaccurate when intervals approachs 1 tick (approximately 15ms).
       declaration: CancellationTokenSource RepeatBySeconds(float periodSeconds, Action task)
       parameters:
@@ -70882,7 +70954,7 @@ categories:
         description: A CancellationTokenSource that can be used to cancel the timer.
     - name: StopOnMapChange(CancellationTokenSource)
       uid: SwiftlyS2.Shared.Scheduler.ISchedulerService.StopOnMapChange(System.Threading.CancellationTokenSource)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L210
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/ISchedulerService.cs#L233
       summary: Stop a timer when the map changes.
       declaration: void StopOnMapChange(CancellationTokenSource cts)
       parameters:
