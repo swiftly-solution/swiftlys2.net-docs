@@ -66845,16 +66845,18 @@ categories:
     type: Interface
     uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor
     parent: SwiftlyS2.Shared.NetMessages
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L5
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L23
+    summary: A generic accessor to a native protobuf message.
     declaration: 'public interface IProtobufAccessor : INativeHandle'
     implements:
     - text: INativeHandle
       url: SwiftlyS2.Shared.Natives.INativeHandle.html
       uid: SwiftlyS2.Shared.Natives.INativeHandle
+    remarks: 'Every field method comes in two flavors: <ul><li><code>string fieldName</code>: convenient, but the name is resolved on every call, which costs an extra native call.</li><li><code>int fieldNumber</code>: takes the protobuf field number, so nothing is looked up by name. Get it once with <xref href="SwiftlyS2.Shared.NetMessages.IProtobufAccessor.FindFieldIndexByName(System.String)" data-throw-if-not-resolved="false"></xref> and reuse it.</li></ul> A field number belongs to one message type: the same name can have a different number in another message, so only reuse a number on accessors of the same message type. <example> <pre><code class="lang-csharp">// resolve once per message type, then reuse var kills = accessor.FindFieldIndexByName("kills"); var value = accessor.GetInt32(kills);</code></pre> </example>'
     methods:
     - name: Add<T>(string, T)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.Add``1(System.String,``0)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L95
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L195
       declaration: void Add<T>(string fieldName, T value)
       parameters:
       - name: fieldName
@@ -66866,9 +66868,23 @@ categories:
         - T
       typeParameters:
       - name: T
+    - name: Add<T>(int, T)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.Add``1(System.Int32,``0)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L196
+      declaration: void Add<T>(int fieldNumber, T value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - T
+      typeParameters:
+      - name: T
     - name: AddBool(string, bool)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddBool(System.String,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L9
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L39
       declaration: void AddBool(string fieldName, bool value)
       parameters:
       - name: fieldName
@@ -66879,9 +66895,22 @@ categories:
         type:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
+    - name: AddBool(int, bool)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddBool(System.Int32,System.Boolean)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L40
+      declaration: void AddBool(int fieldNumber, bool value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: AddBytes(string, byte[])
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddBytes(System.String,System.Byte[])
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L57
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L127
       declaration: void AddBytes(string fieldName, byte[] value)
       parameters:
       - name: fieldName
@@ -66894,9 +66923,24 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.byte
         - '['
         - ']'
+    - name: AddBytes(int, byte[])
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddBytes(System.Int32,System.Byte[])
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L128
+      declaration: void AddBytes(int fieldNumber, byte[] value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: byte
+          url: https://learn.microsoft.com/dotnet/api/system.byte
+        - '['
+        - ']'
     - name: AddColor(string, Color)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddColor(System.String,SwiftlyS2.Shared.Natives.Color)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L75
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L160
       declaration: void AddColor(string fieldName, Color value)
       parameters:
       - name: fieldName
@@ -66908,9 +66952,23 @@ categories:
         - text: Color
           url: SwiftlyS2.Shared.Natives.Color.html
           uid: SwiftlyS2.Shared.Natives.Color
+    - name: AddColor(int, Color)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddColor(System.Int32,SwiftlyS2.Shared.Natives.Color)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L161
+      declaration: void AddColor(int fieldNumber, Color value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: Color
+          url: SwiftlyS2.Shared.Natives.Color.html
+          uid: SwiftlyS2.Shared.Natives.Color
     - name: AddDouble(string, double)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddDouble(System.String,System.Double)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L45
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L105
       declaration: void AddDouble(string fieldName, double value)
       parameters:
       - name: fieldName
@@ -66921,9 +66979,22 @@ categories:
         type:
         - text: double
           url: https://learn.microsoft.com/dotnet/api/system.double
+    - name: AddDouble(int, double)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddDouble(System.Int32,System.Double)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L106
+      declaration: void AddDouble(int fieldNumber, double value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: double
+          url: https://learn.microsoft.com/dotnet/api/system.double
     - name: AddFloat(string, float)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddFloat(System.String,System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L39
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L94
       declaration: void AddFloat(string fieldName, float value)
       parameters:
       - name: fieldName
@@ -66934,9 +67005,22 @@ categories:
         type:
         - text: float
           url: https://learn.microsoft.com/dotnet/api/system.single
+    - name: AddFloat(int, float)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddFloat(System.Int32,System.Single)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L95
+      declaration: void AddFloat(int fieldNumber, float value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: float
+          url: https://learn.microsoft.com/dotnet/api/system.single
     - name: AddInt32(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddInt32(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L15
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L50
       declaration: void AddInt32(string fieldName, int value)
       parameters:
       - name: fieldName
@@ -66947,9 +67031,22 @@ categories:
         type:
         - text: int
           url: https://learn.microsoft.com/dotnet/api/system.int32
+    - name: AddInt32(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddInt32(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L51
+      declaration: void AddInt32(int fieldNumber, int value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: AddInt64(string, long)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddInt64(System.String,System.Int64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L27
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L72
       declaration: void AddInt64(string fieldName, long value)
       parameters:
       - name: fieldName
@@ -66960,9 +67057,22 @@ categories:
         type:
         - text: long
           url: https://learn.microsoft.com/dotnet/api/system.int64
+    - name: AddInt64(int, long)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddInt64(System.Int32,System.Int64)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L73
+      declaration: void AddInt64(int fieldNumber, long value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: long
+          url: https://learn.microsoft.com/dotnet/api/system.int64
     - name: AddNestedMessage(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddNestedMessage(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L88
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L184
       declaration: nint AddNestedMessage(string fieldName)
       parameters:
       - name: fieldName
@@ -66973,9 +67083,22 @@ categories:
         type:
         - text: nint
           url: https://learn.microsoft.com/dotnet/api/system.intptr
+    - name: AddNestedMessage(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddNestedMessage(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L185
+      declaration: nint AddNestedMessage(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: nint
+          url: https://learn.microsoft.com/dotnet/api/system.intptr
     - name: AddQAngle(string, QAngle)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddQAngle(System.String,SwiftlyS2.Shared.Natives.QAngle)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L81
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L171
       declaration: void AddQAngle(string fieldName, QAngle value)
       parameters:
       - name: fieldName
@@ -66987,9 +67110,23 @@ categories:
         - text: QAngle
           url: SwiftlyS2.Shared.Natives.QAngle.html
           uid: SwiftlyS2.Shared.Natives.QAngle
+    - name: AddQAngle(int, QAngle)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddQAngle(System.Int32,SwiftlyS2.Shared.Natives.QAngle)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L172
+      declaration: void AddQAngle(int fieldNumber, QAngle value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: QAngle
+          url: SwiftlyS2.Shared.Natives.QAngle.html
+          uid: SwiftlyS2.Shared.Natives.QAngle
     - name: AddString(string, string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddString(System.String,System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L51
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L116
       declaration: void AddString(string fieldName, string value)
       parameters:
       - name: fieldName
@@ -67000,9 +67137,22 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
+    - name: AddString(int, string)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddString(System.Int32,System.String)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L117
+      declaration: void AddString(int fieldNumber, string value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
     - name: AddUInt32(string, uint)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddUInt32(System.String,System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L21
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L61
       declaration: void AddUInt32(string fieldName, uint value)
       parameters:
       - name: fieldName
@@ -67013,9 +67163,22 @@ categories:
         type:
         - text: uint
           url: https://learn.microsoft.com/dotnet/api/system.uint32
+    - name: AddUInt32(int, uint)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddUInt32(System.Int32,System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L62
+      declaration: void AddUInt32(int fieldNumber, uint value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: AddUInt64(string, ulong)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddUInt64(System.String,System.UInt64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L33
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L83
       declaration: void AddUInt64(string fieldName, ulong value)
       parameters:
       - name: fieldName
@@ -67026,9 +67189,22 @@ categories:
         type:
         - text: ulong
           url: https://learn.microsoft.com/dotnet/api/system.uint64
+    - name: AddUInt64(int, ulong)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddUInt64(System.Int32,System.UInt64)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L84
+      declaration: void AddUInt64(int fieldNumber, ulong value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: ulong
+          url: https://learn.microsoft.com/dotnet/api/system.uint64
     - name: AddVector(string, Vector)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddVector(System.String,SwiftlyS2.Shared.Natives.Vector)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L69
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L149
       declaration: void AddVector(string fieldName, Vector value)
       parameters:
       - name: fieldName
@@ -67040,9 +67216,23 @@ categories:
         - text: Vector
           url: SwiftlyS2.Shared.Natives.Vector.html
           uid: SwiftlyS2.Shared.Natives.Vector
+    - name: AddVector(int, Vector)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddVector(System.Int32,SwiftlyS2.Shared.Natives.Vector)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L150
+      declaration: void AddVector(int fieldNumber, Vector value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: Vector
+          url: SwiftlyS2.Shared.Natives.Vector.html
+          uid: SwiftlyS2.Shared.Natives.Vector
     - name: AddVector2D(string, Vector2D)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddVector2D(System.String,SwiftlyS2.Shared.Natives.Vector2D)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L63
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L138
       declaration: void AddVector2D(string fieldName, Vector2D value)
       parameters:
       - name: fieldName
@@ -67054,22 +67244,62 @@ categories:
         - text: Vector2D
           url: SwiftlyS2.Shared.Natives.Vector2D.html
           uid: SwiftlyS2.Shared.Natives.Vector2D
+    - name: AddVector2D(int, Vector2D)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.AddVector2D(System.Int32,SwiftlyS2.Shared.Natives.Vector2D)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L139
+      declaration: void AddVector2D(int fieldNumber, Vector2D value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: Vector2D
+          url: SwiftlyS2.Shared.Natives.Vector2D.html
+          uid: SwiftlyS2.Shared.Natives.Vector2D
     - name: Clear()
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.Clear
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L92
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L191
       declaration: void Clear()
     - name: ClearRepeatedField(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.ClearRepeatedField(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L91
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L189
       declaration: void ClearRepeatedField(string fieldName)
       parameters:
       - name: fieldName
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
+    - name: ClearRepeatedField(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.ClearRepeatedField(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L190
+      declaration: void ClearRepeatedField(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+    - name: FindFieldIndexByName(string)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.FindFieldIndexByName(System.String)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L34
+      summary: Resolves a field name to its protobuf field number, the key taken by every <code>int fieldNumber</code> overload.
+      declaration: int FindFieldIndexByName(string fieldName)
+      parameters:
+      - name: fieldName
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
+        description: Field name as declared in the <code>.proto</code> file, for example <code>"kills"</code>. Case-sensitive.
+      returns:
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+        description: The field number, or <code>-1</code> if this message has no such field. Using <code>-1</code> as a key reads default values and ignores writes.
+      remarks: Despite the name this is the field number declared in the <code>.proto</code> file, not the position of the field in the message. It is stable for a given message type, so compute it once (for example in a <code>static readonly</code> field) and reuse it.
     - name: Get<T>(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.Get``1(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L98
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L201
       declaration: T Get<T>(string fieldName)
       parameters:
       - name: fieldName
@@ -67081,9 +67311,23 @@ categories:
         - T
       typeParameters:
       - name: T
+    - name: Get<T>(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.Get``1(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L202
+      declaration: T Get<T>(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - T
+      typeParameters:
+      - name: T
     - name: GetBool(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetBool(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L12
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L45
       declaration: bool GetBool(string fieldName)
       parameters:
       - name: fieldName
@@ -67094,9 +67338,22 @@ categories:
         type:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
+    - name: GetBool(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetBool(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L46
+      declaration: bool GetBool(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: GetBytes(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetBytes(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L60
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L133
       declaration: byte[] GetBytes(string fieldName)
       parameters:
       - name: fieldName
@@ -67109,9 +67366,24 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.byte
         - '['
         - ']'
+    - name: GetBytes(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetBytes(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L134
+      declaration: byte[] GetBytes(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: byte
+          url: https://learn.microsoft.com/dotnet/api/system.byte
+        - '['
+        - ']'
     - name: GetColor(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetColor(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L78
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L166
       declaration: Color GetColor(string fieldName)
       parameters:
       - name: fieldName
@@ -67123,9 +67395,23 @@ categories:
         - text: Color
           url: SwiftlyS2.Shared.Natives.Color.html
           uid: SwiftlyS2.Shared.Natives.Color
+    - name: GetColor(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetColor(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L167
+      declaration: Color GetColor(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: Color
+          url: SwiftlyS2.Shared.Natives.Color.html
+          uid: SwiftlyS2.Shared.Natives.Color
     - name: GetDouble(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetDouble(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L48
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L111
       declaration: double GetDouble(string fieldName)
       parameters:
       - name: fieldName
@@ -67136,9 +67422,22 @@ categories:
         type:
         - text: double
           url: https://learn.microsoft.com/dotnet/api/system.double
+    - name: GetDouble(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetDouble(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L112
+      declaration: double GetDouble(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: double
+          url: https://learn.microsoft.com/dotnet/api/system.double
     - name: GetFloat(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetFloat(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L42
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L100
       declaration: float GetFloat(string fieldName)
       parameters:
       - name: fieldName
@@ -67149,9 +67448,22 @@ categories:
         type:
         - text: float
           url: https://learn.microsoft.com/dotnet/api/system.single
+    - name: GetFloat(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetFloat(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L101
+      declaration: float GetFloat(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: float
+          url: https://learn.microsoft.com/dotnet/api/system.single
     - name: GetInt32(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetInt32(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L18
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L56
       declaration: int GetInt32(string fieldName)
       parameters:
       - name: fieldName
@@ -67162,9 +67474,22 @@ categories:
         type:
         - text: int
           url: https://learn.microsoft.com/dotnet/api/system.int32
+    - name: GetInt32(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetInt32(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L57
+      declaration: int GetInt32(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: GetInt64(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetInt64(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L30
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L78
       declaration: long GetInt64(string fieldName)
       parameters:
       - name: fieldName
@@ -67175,9 +67500,22 @@ categories:
         type:
         - text: long
           url: https://learn.microsoft.com/dotnet/api/system.int64
+    - name: GetInt64(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetInt64(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L79
+      declaration: long GetInt64(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: long
+          url: https://learn.microsoft.com/dotnet/api/system.int64
     - name: GetNestedMessage(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetNestedMessage(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L86
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L180
       declaration: nint GetNestedMessage(string fieldName)
       parameters:
       - name: fieldName
@@ -67188,9 +67526,22 @@ categories:
         type:
         - text: nint
           url: https://learn.microsoft.com/dotnet/api/system.intptr
+    - name: GetNestedMessage(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetNestedMessage(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L181
+      declaration: nint GetNestedMessage(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: nint
+          url: https://learn.microsoft.com/dotnet/api/system.intptr
     - name: GetQAngle(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetQAngle(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L84
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L177
       declaration: QAngle GetQAngle(string fieldName)
       parameters:
       - name: fieldName
@@ -67202,9 +67553,23 @@ categories:
         - text: QAngle
           url: SwiftlyS2.Shared.Natives.QAngle.html
           uid: SwiftlyS2.Shared.Natives.QAngle
+    - name: GetQAngle(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetQAngle(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L178
+      declaration: QAngle GetQAngle(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: QAngle
+          url: SwiftlyS2.Shared.Natives.QAngle.html
+          uid: SwiftlyS2.Shared.Natives.QAngle
     - name: GetRepeated<T>(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeated``1(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L97
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L199
       declaration: T GetRepeated<T>(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67220,9 +67585,27 @@ categories:
         - T
       typeParameters:
       - name: T
+    - name: GetRepeated<T>(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeated``1(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L200
+      declaration: T GetRepeated<T>(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - T
+      typeParameters:
+      - name: T
     - name: GetRepeatedBool(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedBool(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L11
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L43
       declaration: bool GetRepeatedBool(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67237,9 +67620,26 @@ categories:
         type:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
+    - name: GetRepeatedBool(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedBool(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L44
+      declaration: bool GetRepeatedBool(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: GetRepeatedBytes(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedBytes(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L59
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L131
       declaration: byte[] GetRepeatedBytes(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67256,9 +67656,28 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.byte
         - '['
         - ']'
+    - name: GetRepeatedBytes(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedBytes(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L132
+      declaration: byte[] GetRepeatedBytes(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: byte
+          url: https://learn.microsoft.com/dotnet/api/system.byte
+        - '['
+        - ']'
     - name: GetRepeatedColor(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedColor(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L77
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L164
       declaration: Color GetRepeatedColor(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67274,9 +67693,27 @@ categories:
         - text: Color
           url: SwiftlyS2.Shared.Natives.Color.html
           uid: SwiftlyS2.Shared.Natives.Color
+    - name: GetRepeatedColor(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedColor(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L165
+      declaration: Color GetRepeatedColor(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: Color
+          url: SwiftlyS2.Shared.Natives.Color.html
+          uid: SwiftlyS2.Shared.Natives.Color
     - name: GetRepeatedDouble(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedDouble(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L47
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L109
       declaration: double GetRepeatedDouble(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67291,9 +67728,26 @@ categories:
         type:
         - text: double
           url: https://learn.microsoft.com/dotnet/api/system.double
+    - name: GetRepeatedDouble(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedDouble(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L110
+      declaration: double GetRepeatedDouble(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: double
+          url: https://learn.microsoft.com/dotnet/api/system.double
     - name: GetRepeatedFieldSize(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedFieldSize(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L90
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L187
       declaration: int GetRepeatedFieldSize(string fieldName)
       parameters:
       - name: fieldName
@@ -67304,9 +67758,22 @@ categories:
         type:
         - text: int
           url: https://learn.microsoft.com/dotnet/api/system.int32
+    - name: GetRepeatedFieldSize(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedFieldSize(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L188
+      declaration: int GetRepeatedFieldSize(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: GetRepeatedFloat(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedFloat(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L41
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L98
       declaration: float GetRepeatedFloat(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67321,9 +67788,26 @@ categories:
         type:
         - text: float
           url: https://learn.microsoft.com/dotnet/api/system.single
+    - name: GetRepeatedFloat(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedFloat(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L99
+      declaration: float GetRepeatedFloat(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: float
+          url: https://learn.microsoft.com/dotnet/api/system.single
     - name: GetRepeatedInt32(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedInt32(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L17
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L54
       declaration: int GetRepeatedInt32(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67338,9 +67822,26 @@ categories:
         type:
         - text: int
           url: https://learn.microsoft.com/dotnet/api/system.int32
+    - name: GetRepeatedInt32(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedInt32(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L55
+      declaration: int GetRepeatedInt32(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: GetRepeatedInt64(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedInt64(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L29
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L76
       declaration: long GetRepeatedInt64(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67355,9 +67856,26 @@ categories:
         type:
         - text: long
           url: https://learn.microsoft.com/dotnet/api/system.int64
+    - name: GetRepeatedInt64(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedInt64(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L77
+      declaration: long GetRepeatedInt64(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: long
+          url: https://learn.microsoft.com/dotnet/api/system.int64
     - name: GetRepeatedNestedMessage(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedNestedMessage(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L87
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L182
       declaration: nint GetRepeatedNestedMessage(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67372,9 +67890,26 @@ categories:
         type:
         - text: nint
           url: https://learn.microsoft.com/dotnet/api/system.intptr
+    - name: GetRepeatedNestedMessage(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedNestedMessage(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L183
+      declaration: nint GetRepeatedNestedMessage(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: nint
+          url: https://learn.microsoft.com/dotnet/api/system.intptr
     - name: GetRepeatedQAngle(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedQAngle(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L83
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L175
       declaration: QAngle GetRepeatedQAngle(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67390,9 +67925,27 @@ categories:
         - text: QAngle
           url: SwiftlyS2.Shared.Natives.QAngle.html
           uid: SwiftlyS2.Shared.Natives.QAngle
+    - name: GetRepeatedQAngle(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedQAngle(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L176
+      declaration: QAngle GetRepeatedQAngle(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: QAngle
+          url: SwiftlyS2.Shared.Natives.QAngle.html
+          uid: SwiftlyS2.Shared.Natives.QAngle
     - name: GetRepeatedString(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedString(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L53
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L120
       declaration: string GetRepeatedString(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67407,9 +67960,26 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
+    - name: GetRepeatedString(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedString(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L121
+      declaration: string GetRepeatedString(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
     - name: GetRepeatedUInt32(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedUInt32(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L23
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L65
       declaration: uint GetRepeatedUInt32(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67424,9 +67994,26 @@ categories:
         type:
         - text: uint
           url: https://learn.microsoft.com/dotnet/api/system.uint32
+    - name: GetRepeatedUInt32(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedUInt32(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L66
+      declaration: uint GetRepeatedUInt32(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: GetRepeatedUInt64(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedUInt64(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L35
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L87
       declaration: ulong GetRepeatedUInt64(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67441,9 +68028,26 @@ categories:
         type:
         - text: ulong
           url: https://learn.microsoft.com/dotnet/api/system.uint64
+    - name: GetRepeatedUInt64(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedUInt64(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L88
+      declaration: ulong GetRepeatedUInt64(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: ulong
+          url: https://learn.microsoft.com/dotnet/api/system.uint64
     - name: GetRepeatedVector(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedVector(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L71
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L153
       declaration: Vector GetRepeatedVector(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67459,9 +68063,27 @@ categories:
         - text: Vector
           url: SwiftlyS2.Shared.Natives.Vector.html
           uid: SwiftlyS2.Shared.Natives.Vector
+    - name: GetRepeatedVector(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedVector(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L154
+      declaration: Vector GetRepeatedVector(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: Vector
+          url: SwiftlyS2.Shared.Natives.Vector.html
+          uid: SwiftlyS2.Shared.Natives.Vector
     - name: GetRepeatedVector2D(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedVector2D(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L65
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L142
       declaration: Vector2D GetRepeatedVector2D(string fieldName, int index)
       parameters:
       - name: fieldName
@@ -67477,9 +68099,27 @@ categories:
         - text: Vector2D
           url: SwiftlyS2.Shared.Natives.Vector2D.html
           uid: SwiftlyS2.Shared.Natives.Vector2D
+    - name: GetRepeatedVector2D(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetRepeatedVector2D(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L143
+      declaration: Vector2D GetRepeatedVector2D(int fieldNumber, int index)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: Vector2D
+          url: SwiftlyS2.Shared.Natives.Vector2D.html
+          uid: SwiftlyS2.Shared.Natives.Vector2D
     - name: GetString(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetString(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L54
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L122
       declaration: string GetString(string fieldName)
       parameters:
       - name: fieldName
@@ -67490,9 +68130,22 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
+    - name: GetString(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetString(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L123
+      declaration: string GetString(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
     - name: GetUInt32(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetUInt32(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L24
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L67
       declaration: uint GetUInt32(string fieldName)
       parameters:
       - name: fieldName
@@ -67503,9 +68156,22 @@ categories:
         type:
         - text: uint
           url: https://learn.microsoft.com/dotnet/api/system.uint32
+    - name: GetUInt32(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetUInt32(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L68
+      declaration: uint GetUInt32(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: GetUInt64(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetUInt64(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L36
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L89
       declaration: ulong GetUInt64(string fieldName)
       parameters:
       - name: fieldName
@@ -67516,9 +68182,22 @@ categories:
         type:
         - text: ulong
           url: https://learn.microsoft.com/dotnet/api/system.uint64
+    - name: GetUInt64(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetUInt64(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L90
+      declaration: ulong GetUInt64(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: ulong
+          url: https://learn.microsoft.com/dotnet/api/system.uint64
     - name: GetVector(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetVector(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L72
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L155
       declaration: Vector GetVector(string fieldName)
       parameters:
       - name: fieldName
@@ -67530,9 +68209,23 @@ categories:
         - text: Vector
           url: SwiftlyS2.Shared.Natives.Vector.html
           uid: SwiftlyS2.Shared.Natives.Vector
+    - name: GetVector(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetVector(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L156
+      declaration: Vector GetVector(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: Vector
+          url: SwiftlyS2.Shared.Natives.Vector.html
+          uid: SwiftlyS2.Shared.Natives.Vector
     - name: GetVector2D(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetVector2D(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L66
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L144
       declaration: Vector2D GetVector2D(string fieldName)
       parameters:
       - name: fieldName
@@ -67544,9 +68237,23 @@ categories:
         - text: Vector2D
           url: SwiftlyS2.Shared.Natives.Vector2D.html
           uid: SwiftlyS2.Shared.Natives.Vector2D
+    - name: GetVector2D(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.GetVector2D(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L145
+      declaration: Vector2D GetVector2D(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: Vector2D
+          url: SwiftlyS2.Shared.Natives.Vector2D.html
+          uid: SwiftlyS2.Shared.Natives.Vector2D
     - name: HasField(string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.HasField(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L7
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L35
       declaration: bool HasField(string fieldName)
       parameters:
       - name: fieldName
@@ -67557,9 +68264,22 @@ categories:
         type:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
+    - name: HasField(int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.HasField(System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L36
+      declaration: bool HasField(int fieldNumber)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      returns:
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: Set<T>(string, T)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.Set``1(System.String,``0)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L94
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L193
       declaration: void Set<T>(string fieldName, T value)
       parameters:
       - name: fieldName
@@ -67571,9 +68291,23 @@ categories:
         - T
       typeParameters:
       - name: T
+    - name: Set<T>(int, T)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.Set``1(System.Int32,``0)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L194
+      declaration: void Set<T>(int fieldNumber, T value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - T
+      typeParameters:
+      - name: T
     - name: SetBool(string, bool)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetBool(System.String,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L8
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L37
       declaration: void SetBool(string fieldName, bool value)
       parameters:
       - name: fieldName
@@ -67584,9 +68318,22 @@ categories:
         type:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
+    - name: SetBool(int, bool)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetBool(System.Int32,System.Boolean)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L38
+      declaration: void SetBool(int fieldNumber, bool value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: SetBytes(string, byte[])
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetBytes(System.String,System.Byte[])
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L56
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L125
       declaration: void SetBytes(string fieldName, byte[] value)
       parameters:
       - name: fieldName
@@ -67599,9 +68346,24 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.byte
         - '['
         - ']'
+    - name: SetBytes(int, byte[])
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetBytes(System.Int32,System.Byte[])
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L126
+      declaration: void SetBytes(int fieldNumber, byte[] value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: byte
+          url: https://learn.microsoft.com/dotnet/api/system.byte
+        - '['
+        - ']'
     - name: SetColor(string, Color)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetColor(System.String,SwiftlyS2.Shared.Natives.Color)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L74
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L158
       declaration: void SetColor(string fieldName, Color value)
       parameters:
       - name: fieldName
@@ -67613,9 +68375,23 @@ categories:
         - text: Color
           url: SwiftlyS2.Shared.Natives.Color.html
           uid: SwiftlyS2.Shared.Natives.Color
+    - name: SetColor(int, Color)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetColor(System.Int32,SwiftlyS2.Shared.Natives.Color)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L159
+      declaration: void SetColor(int fieldNumber, Color value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: Color
+          url: SwiftlyS2.Shared.Natives.Color.html
+          uid: SwiftlyS2.Shared.Natives.Color
     - name: SetDouble(string, double)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetDouble(System.String,System.Double)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L44
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L103
       declaration: void SetDouble(string fieldName, double value)
       parameters:
       - name: fieldName
@@ -67626,9 +68402,22 @@ categories:
         type:
         - text: double
           url: https://learn.microsoft.com/dotnet/api/system.double
+    - name: SetDouble(int, double)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetDouble(System.Int32,System.Double)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L104
+      declaration: void SetDouble(int fieldNumber, double value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: double
+          url: https://learn.microsoft.com/dotnet/api/system.double
     - name: SetFloat(string, float)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetFloat(System.String,System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L38
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L92
       declaration: void SetFloat(string fieldName, float value)
       parameters:
       - name: fieldName
@@ -67639,9 +68428,22 @@ categories:
         type:
         - text: float
           url: https://learn.microsoft.com/dotnet/api/system.single
+    - name: SetFloat(int, float)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetFloat(System.Int32,System.Single)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L93
+      declaration: void SetFloat(int fieldNumber, float value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: float
+          url: https://learn.microsoft.com/dotnet/api/system.single
     - name: SetInt32(string, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetInt32(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L14
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L48
       declaration: void SetInt32(string fieldName, int value)
       parameters:
       - name: fieldName
@@ -67652,9 +68454,22 @@ categories:
         type:
         - text: int
           url: https://learn.microsoft.com/dotnet/api/system.int32
+    - name: SetInt32(int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetInt32(System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L49
+      declaration: void SetInt32(int fieldNumber, int value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: SetInt64(string, long)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetInt64(System.String,System.Int64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L26
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L70
       declaration: void SetInt64(string fieldName, long value)
       parameters:
       - name: fieldName
@@ -67665,9 +68480,22 @@ categories:
         type:
         - text: long
           url: https://learn.microsoft.com/dotnet/api/system.int64
+    - name: SetInt64(int, long)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetInt64(System.Int32,System.Int64)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L71
+      declaration: void SetInt64(int fieldNumber, long value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: long
+          url: https://learn.microsoft.com/dotnet/api/system.int64
     - name: SetQAngle(string, QAngle)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetQAngle(System.String,SwiftlyS2.Shared.Natives.QAngle)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L80
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L169
       declaration: void SetQAngle(string fieldName, QAngle value)
       parameters:
       - name: fieldName
@@ -67679,9 +68507,23 @@ categories:
         - text: QAngle
           url: SwiftlyS2.Shared.Natives.QAngle.html
           uid: SwiftlyS2.Shared.Natives.QAngle
+    - name: SetQAngle(int, QAngle)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetQAngle(System.Int32,SwiftlyS2.Shared.Natives.QAngle)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L170
+      declaration: void SetQAngle(int fieldNumber, QAngle value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: QAngle
+          url: SwiftlyS2.Shared.Natives.QAngle.html
+          uid: SwiftlyS2.Shared.Natives.QAngle
     - name: SetRepeated<T>(string, int, T)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeated``1(System.String,System.Int32,``0)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L96
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L197
       declaration: void SetRepeated<T>(string fieldName, int index, T value)
       parameters:
       - name: fieldName
@@ -67697,9 +68539,27 @@ categories:
         - T
       typeParameters:
       - name: T
+    - name: SetRepeated<T>(int, int, T)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeated``1(System.Int32,System.Int32,``0)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L198
+      declaration: void SetRepeated<T>(int fieldNumber, int index, T value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - T
+      typeParameters:
+      - name: T
     - name: SetRepeatedBool(string, int, bool)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedBool(System.String,System.Int32,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L10
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L41
       declaration: void SetRepeatedBool(string fieldName, int index, bool value)
       parameters:
       - name: fieldName
@@ -67714,9 +68574,26 @@ categories:
         type:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
+    - name: SetRepeatedBool(int, int, bool)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedBool(System.Int32,System.Int32,System.Boolean)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L42
+      declaration: void SetRepeatedBool(int fieldNumber, int index, bool value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: SetRepeatedBytes(string, int, byte[])
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedBytes(System.String,System.Int32,System.Byte[])
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L58
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L129
       declaration: void SetRepeatedBytes(string fieldName, int index, byte[] value)
       parameters:
       - name: fieldName
@@ -67733,9 +68610,28 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.byte
         - '['
         - ']'
+    - name: SetRepeatedBytes(int, int, byte[])
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedBytes(System.Int32,System.Int32,System.Byte[])
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L130
+      declaration: void SetRepeatedBytes(int fieldNumber, int index, byte[] value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: byte
+          url: https://learn.microsoft.com/dotnet/api/system.byte
+        - '['
+        - ']'
     - name: SetRepeatedColor(string, int, Color)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedColor(System.String,System.Int32,SwiftlyS2.Shared.Natives.Color)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L76
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L162
       declaration: void SetRepeatedColor(string fieldName, int index, Color value)
       parameters:
       - name: fieldName
@@ -67751,9 +68647,27 @@ categories:
         - text: Color
           url: SwiftlyS2.Shared.Natives.Color.html
           uid: SwiftlyS2.Shared.Natives.Color
+    - name: SetRepeatedColor(int, int, Color)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedColor(System.Int32,System.Int32,SwiftlyS2.Shared.Natives.Color)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L163
+      declaration: void SetRepeatedColor(int fieldNumber, int index, Color value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: Color
+          url: SwiftlyS2.Shared.Natives.Color.html
+          uid: SwiftlyS2.Shared.Natives.Color
     - name: SetRepeatedDouble(string, int, double)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedDouble(System.String,System.Int32,System.Double)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L46
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L107
       declaration: void SetRepeatedDouble(string fieldName, int index, double value)
       parameters:
       - name: fieldName
@@ -67768,9 +68682,26 @@ categories:
         type:
         - text: double
           url: https://learn.microsoft.com/dotnet/api/system.double
+    - name: SetRepeatedDouble(int, int, double)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedDouble(System.Int32,System.Int32,System.Double)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L108
+      declaration: void SetRepeatedDouble(int fieldNumber, int index, double value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: double
+          url: https://learn.microsoft.com/dotnet/api/system.double
     - name: SetRepeatedFloat(string, int, float)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedFloat(System.String,System.Int32,System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L40
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L96
       declaration: void SetRepeatedFloat(string fieldName, int index, float value)
       parameters:
       - name: fieldName
@@ -67785,9 +68716,26 @@ categories:
         type:
         - text: float
           url: https://learn.microsoft.com/dotnet/api/system.single
+    - name: SetRepeatedFloat(int, int, float)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedFloat(System.Int32,System.Int32,System.Single)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L97
+      declaration: void SetRepeatedFloat(int fieldNumber, int index, float value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: float
+          url: https://learn.microsoft.com/dotnet/api/system.single
     - name: SetRepeatedInt32(string, int, int)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedInt32(System.String,System.Int32,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L16
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L52
       declaration: void SetRepeatedInt32(string fieldName, int index, int value)
       parameters:
       - name: fieldName
@@ -67802,9 +68750,26 @@ categories:
         type:
         - text: int
           url: https://learn.microsoft.com/dotnet/api/system.int32
+    - name: SetRepeatedInt32(int, int, int)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedInt32(System.Int32,System.Int32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L53
+      declaration: void SetRepeatedInt32(int fieldNumber, int index, int value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: SetRepeatedInt64(string, int, long)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedInt64(System.String,System.Int32,System.Int64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L28
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L74
       declaration: void SetRepeatedInt64(string fieldName, int index, long value)
       parameters:
       - name: fieldName
@@ -67819,9 +68784,26 @@ categories:
         type:
         - text: long
           url: https://learn.microsoft.com/dotnet/api/system.int64
+    - name: SetRepeatedInt64(int, int, long)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedInt64(System.Int32,System.Int32,System.Int64)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L75
+      declaration: void SetRepeatedInt64(int fieldNumber, int index, long value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: long
+          url: https://learn.microsoft.com/dotnet/api/system.int64
     - name: SetRepeatedQAngle(string, int, QAngle)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedQAngle(System.String,System.Int32,SwiftlyS2.Shared.Natives.QAngle)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L82
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L173
       declaration: void SetRepeatedQAngle(string fieldName, int index, QAngle value)
       parameters:
       - name: fieldName
@@ -67837,9 +68819,27 @@ categories:
         - text: QAngle
           url: SwiftlyS2.Shared.Natives.QAngle.html
           uid: SwiftlyS2.Shared.Natives.QAngle
+    - name: SetRepeatedQAngle(int, int, QAngle)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedQAngle(System.Int32,System.Int32,SwiftlyS2.Shared.Natives.QAngle)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L174
+      declaration: void SetRepeatedQAngle(int fieldNumber, int index, QAngle value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: QAngle
+          url: SwiftlyS2.Shared.Natives.QAngle.html
+          uid: SwiftlyS2.Shared.Natives.QAngle
     - name: SetRepeatedString(string, int, string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedString(System.String,System.Int32,System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L52
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L118
       declaration: void SetRepeatedString(string fieldName, int index, string value)
       parameters:
       - name: fieldName
@@ -67854,9 +68854,26 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
+    - name: SetRepeatedString(int, int, string)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedString(System.Int32,System.Int32,System.String)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L119
+      declaration: void SetRepeatedString(int fieldNumber, int index, string value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
     - name: SetRepeatedUInt32(string, int, uint)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedUInt32(System.String,System.Int32,System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L22
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L63
       declaration: void SetRepeatedUInt32(string fieldName, int index, uint value)
       parameters:
       - name: fieldName
@@ -67871,9 +68888,26 @@ categories:
         type:
         - text: uint
           url: https://learn.microsoft.com/dotnet/api/system.uint32
+    - name: SetRepeatedUInt32(int, int, uint)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedUInt32(System.Int32,System.Int32,System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L64
+      declaration: void SetRepeatedUInt32(int fieldNumber, int index, uint value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: SetRepeatedUInt64(string, int, ulong)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedUInt64(System.String,System.Int32,System.UInt64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L34
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L85
       declaration: void SetRepeatedUInt64(string fieldName, int index, ulong value)
       parameters:
       - name: fieldName
@@ -67888,9 +68922,26 @@ categories:
         type:
         - text: ulong
           url: https://learn.microsoft.com/dotnet/api/system.uint64
+    - name: SetRepeatedUInt64(int, int, ulong)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedUInt64(System.Int32,System.Int32,System.UInt64)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L86
+      declaration: void SetRepeatedUInt64(int fieldNumber, int index, ulong value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: ulong
+          url: https://learn.microsoft.com/dotnet/api/system.uint64
     - name: SetRepeatedVector(string, int, Vector)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedVector(System.String,System.Int32,SwiftlyS2.Shared.Natives.Vector)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L70
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L151
       declaration: void SetRepeatedVector(string fieldName, int index, Vector value)
       parameters:
       - name: fieldName
@@ -67906,9 +68957,27 @@ categories:
         - text: Vector
           url: SwiftlyS2.Shared.Natives.Vector.html
           uid: SwiftlyS2.Shared.Natives.Vector
+    - name: SetRepeatedVector(int, int, Vector)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedVector(System.Int32,System.Int32,SwiftlyS2.Shared.Natives.Vector)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L152
+      declaration: void SetRepeatedVector(int fieldNumber, int index, Vector value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: Vector
+          url: SwiftlyS2.Shared.Natives.Vector.html
+          uid: SwiftlyS2.Shared.Natives.Vector
     - name: SetRepeatedVector2D(string, int, Vector2D)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedVector2D(System.String,System.Int32,SwiftlyS2.Shared.Natives.Vector2D)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L64
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L140
       declaration: void SetRepeatedVector2D(string fieldName, int index, Vector2D value)
       parameters:
       - name: fieldName
@@ -67924,9 +68993,27 @@ categories:
         - text: Vector2D
           url: SwiftlyS2.Shared.Natives.Vector2D.html
           uid: SwiftlyS2.Shared.Natives.Vector2D
+    - name: SetRepeatedVector2D(int, int, Vector2D)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetRepeatedVector2D(System.Int32,System.Int32,SwiftlyS2.Shared.Natives.Vector2D)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L141
+      declaration: void SetRepeatedVector2D(int fieldNumber, int index, Vector2D value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: index
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: Vector2D
+          url: SwiftlyS2.Shared.Natives.Vector2D.html
+          uid: SwiftlyS2.Shared.Natives.Vector2D
     - name: SetString(string, string)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetString(System.String,System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L50
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L114
       declaration: void SetString(string fieldName, string value)
       parameters:
       - name: fieldName
@@ -67937,9 +69024,22 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
+    - name: SetString(int, string)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetString(System.Int32,System.String)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L115
+      declaration: void SetString(int fieldNumber, string value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
     - name: SetUInt32(string, uint)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetUInt32(System.String,System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L20
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L59
       declaration: void SetUInt32(string fieldName, uint value)
       parameters:
       - name: fieldName
@@ -67950,9 +69050,22 @@ categories:
         type:
         - text: uint
           url: https://learn.microsoft.com/dotnet/api/system.uint32
+    - name: SetUInt32(int, uint)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetUInt32(System.Int32,System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L60
+      declaration: void SetUInt32(int fieldNumber, uint value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: SetUInt64(string, ulong)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetUInt64(System.String,System.UInt64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L32
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L81
       declaration: void SetUInt64(string fieldName, ulong value)
       parameters:
       - name: fieldName
@@ -67963,9 +69076,22 @@ categories:
         type:
         - text: ulong
           url: https://learn.microsoft.com/dotnet/api/system.uint64
+    - name: SetUInt64(int, ulong)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetUInt64(System.Int32,System.UInt64)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L82
+      declaration: void SetUInt64(int fieldNumber, ulong value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: ulong
+          url: https://learn.microsoft.com/dotnet/api/system.uint64
     - name: SetVector(string, Vector)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetVector(System.String,SwiftlyS2.Shared.Natives.Vector)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L68
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L147
       declaration: void SetVector(string fieldName, Vector value)
       parameters:
       - name: fieldName
@@ -67977,15 +69103,43 @@ categories:
         - text: Vector
           url: SwiftlyS2.Shared.Natives.Vector.html
           uid: SwiftlyS2.Shared.Natives.Vector
+    - name: SetVector(int, Vector)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetVector(System.Int32,SwiftlyS2.Shared.Natives.Vector)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L148
+      declaration: void SetVector(int fieldNumber, Vector value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+      - name: value
+        type:
+        - text: Vector
+          url: SwiftlyS2.Shared.Natives.Vector.html
+          uid: SwiftlyS2.Shared.Natives.Vector
     - name: SetVector2D(string, Vector2D)
       uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetVector2D(System.String,SwiftlyS2.Shared.Natives.Vector2D)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L62
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L136
       declaration: void SetVector2D(string fieldName, Vector2D value)
       parameters:
       - name: fieldName
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
+      - name: value
+        type:
+        - text: Vector2D
+          url: SwiftlyS2.Shared.Natives.Vector2D.html
+          uid: SwiftlyS2.Shared.Natives.Vector2D
+    - name: SetVector2D(int, Vector2D)
+      uid: SwiftlyS2.Shared.NetMessages.IProtobufAccessor.SetVector2D(System.Int32,SwiftlyS2.Shared.Natives.Vector2D)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/NetMessages/IProtobufAccessor.cs#L137
+      declaration: void SetVector2D(int fieldNumber, Vector2D value)
+      parameters:
+      - name: fieldNumber
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
       - name: value
         type:
         - text: Vector2D
