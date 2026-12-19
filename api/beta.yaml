@@ -52020,7 +52020,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Natives.AllocableNativeHandle
     parent: SwiftlyS2.Shared.Natives
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L7
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L5
     declaration: 'public abstract class AllocableNativeHandle : SafeHandleZeroOrMinusOneIsInvalid, IDisposable, INativeHandle'
     inherits:
     - text: object
@@ -52040,7 +52040,7 @@ categories:
     constructors:
     - name: AllocableNativeHandle(nint, bool)
       uid: SwiftlyS2.Shared.Natives.AllocableNativeHandle.#ctor(System.IntPtr,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L13
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L11
       declaration: protected AllocableNativeHandle(nint handle, bool ownsHandle)
       parameters:
       - name: handle
@@ -52054,7 +52054,7 @@ categories:
     properties:
     - name: Address
       uid: SwiftlyS2.Shared.Natives.AllocableNativeHandle.Address
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L18
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L16
       summary: Dangerous method to get the memory address of the object.
       declaration: public nint Address { get; }
       valueType:
@@ -52062,7 +52062,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.intptr
     - name: IsValid
       uid: SwiftlyS2.Shared.Natives.AllocableNativeHandle.IsValid
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L9
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L7
       summary: Return whether a handle is valid. Still might be dangerous for some pointer that borrowed from game instead of allocated by ourselves.
       declaration: public bool IsValid { get; }
       valueType:
@@ -52071,7 +52071,7 @@ categories:
     methods:
     - name: DangerouslySetAddress(nint)
       uid: SwiftlyS2.Shared.Natives.AllocableNativeHandle.DangerouslySetAddress(System.IntPtr)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L35
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L33
       summary: Dangerous method to set the memory address of the object. Unsafe.
       declaration: public void DangerouslySetAddress(nint address)
       parameters:
@@ -52082,7 +52082,7 @@ categories:
         description: The raw address.
     - name: Free()
       uid: SwiftlyS2.Shared.Natives.AllocableNativeHandle.Free
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L21
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L19
       declaration: protected abstract bool Free()
       returns:
         type:
@@ -52090,7 +52090,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: ReleaseHandle()
       uid: SwiftlyS2.Shared.Natives.AllocableNativeHandle.ReleaseHandle
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L23
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/AllocableNativeHandle.cs#L21
       summary: When overridden in a derived class, executes the code required to free the handle.
       declaration: protected override bool ReleaseHandle()
       returns:
@@ -74477,7 +74477,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.SteamAPI.CallResult`1
     parent: SwiftlyS2.Shared.SteamAPI
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L292
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L295
     summary: Represents a Steam call result that automatically manages its lifecycle
     declaration: 'public sealed class CallResult<T> : IDisposable where T : struct'
     typeParameters:
@@ -74491,7 +74491,7 @@ categories:
     methods:
     - name: Create(ulong, Action<T, bool>)
       uid: SwiftlyS2.Shared.SteamAPI.CallResult`1.Create(System.UInt64,System.Action{`0,System.Boolean})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L307
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L310
       summary: Create and register a new call result
       declaration: public static CallResult<T> Create(ulong hAPICall, Action<T, bool> callback)
       parameters:
@@ -74520,16 +74520,16 @@ categories:
         - '>'
     - name: Dispose()
       uid: SwiftlyS2.Shared.SteamAPI.CallResult`1.Dispose
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L355
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L354
       summary: Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
       declaration: public void Dispose()
     - name: ~CallResult()
       uid: SwiftlyS2.Shared.SteamAPI.CallResult`1.Finalize
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L374
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L373
       declaration: protected ~CallResult()
     - name: Set(ulong)
       uid: SwiftlyS2.Shared.SteamAPI.CallResult`1.Set(System.UInt64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L317
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L320
       summary: Set or change the API call to wait for
       declaration: public void Set(ulong hAPICall)
       parameters:
@@ -74541,7 +74541,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.SteamAPI.Callback`1
     parent: SwiftlyS2.Shared.SteamAPI
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L222
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L225
     summary: Represents a Steam callback that automatically manages its lifecycle
     declaration: 'public sealed class Callback<T> : IDisposable where T : struct'
     typeParameters:
@@ -74555,7 +74555,7 @@ categories:
     methods:
     - name: Create(Action<T>)
       uid: SwiftlyS2.Shared.SteamAPI.Callback`1.Create(System.Action{`0})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L236
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L239
       summary: Create and register a new callback
       declaration: public static Callback<T> Create(Action<T> callback)
       parameters:
@@ -74576,12 +74576,12 @@ categories:
         - '>'
     - name: Dispose()
       uid: SwiftlyS2.Shared.SteamAPI.Callback`1.Dispose
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L273
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L276
       summary: Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
       declaration: public void Dispose()
     - name: ~Callback()
       uid: SwiftlyS2.Shared.SteamAPI.Callback`1.Finalize
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L286
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/SteamAPI/CallbackDispatcher.cs#L289
       declaration: protected ~Callback()
   - name: CallbackIdentities
     type: Class
