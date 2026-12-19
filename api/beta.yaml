@@ -72630,7 +72630,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Scheduler.TimerStep
     parent: SwiftlyS2.Shared.Scheduler
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L5
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L3
     declaration: 'public abstract record TimerStep : IEquatable<TimerStep>'
     inherits:
     - text: object
@@ -72641,7 +72641,7 @@ categories:
     methods:
     - name: Spin()
       uid: SwiftlyS2.Shared.Scheduler.TimerStep.Spin
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L29
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L30
       summary: Spin the timer. The timer will be executed immediately on next tick.
       declaration: public static TimerStep Spin()
       returns:
@@ -72652,7 +72652,7 @@ categories:
         description: The timer step.
     - name: Stop()
       uid: SwiftlyS2.Shared.Scheduler.TimerStep.Stop
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L56
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L57
       summary: Stop the timer.
       declaration: public static TimerStep Stop()
       returns:
@@ -72663,7 +72663,7 @@ categories:
         description: The timer step.
     - name: WaitForMilliseconds(long)
       uid: SwiftlyS2.Shared.Scheduler.TimerStep.WaitForMilliseconds(System.Int64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L43
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L44
       summary: Wait for a number of milliseconds.
       declaration: public static TimerStep WaitForMilliseconds(long milliseconds)
       parameters:
@@ -72680,7 +72680,7 @@ categories:
         description: The timer step.
     - name: WaitForSeconds(float)
       uid: SwiftlyS2.Shared.Scheduler.TimerStep.WaitForSeconds(System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L50
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L51
       summary: Wait for a number of seconds.
       declaration: public static TimerStep WaitForSeconds(float seconds)
       parameters:
@@ -72697,7 +72697,7 @@ categories:
         description: The timer step.
     - name: WaitForTicks(long)
       uid: SwiftlyS2.Shared.Scheduler.TimerStep.WaitForTicks(System.Int64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L36
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Scheduler/TimerStep.cs#L37
       summary: Wait for a number of ticks.
       declaration: public static TimerStep WaitForTicks(long ticks)
       parameters:
