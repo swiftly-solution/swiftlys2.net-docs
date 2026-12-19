@@ -8103,26 +8103,44 @@ categories:
     type: Interface
     uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor
     parent: SwiftlyS2.Shared.GameEvents
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L10
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L26
     summary: A generic accessor to native IGameEvent.
     declaration: 'public interface IGameEventAccessor : INativeHandle'
     implements:
     - text: INativeHandle
       url: SwiftlyS2.Shared.Natives.INativeHandle.html
       uid: SwiftlyS2.Shared.Natives.INativeHandle
+    remarks: 'Every method comes in two flavors: <ul><li><code>string key</code>: convenient, but the name is hashed on every call.</li><li><code>uint key</code>: takes a key created once with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>. Prefer this on hot paths such as events that fire every tick or for every player.</li></ul> <example> <pre><code class="lang-csharp">private static readonly uint HeadshotKey = IGameEventAccessor.CreateKey("headshot"); // inside a handler var headshot = @event.Accessor.GetBool(HeadshotKey);</code></pre> </example>'
     properties:
     - name: DontBroadcast
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.DontBroadcast
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L15
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L44
       summary: When true, the event will not be broadcast to clients.
       declaration: bool DontBroadcast { get; set; }
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     methods:
+    - name: CreateKey(string)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L39
+      summary: Creates the key used by the <code>uint key</code> overloads for a field name.
+      declaration: public static uint CreateKey(string name)
+      parameters:
+      - name: name
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
+        description: Field name as it appears in the event definition, for example <code>"userid"</code>.
+      returns:
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key to pass to the <code>uint key</code> overloads.
+      remarks: The key is the 32-bit MurmurHash2 of the lowercase field name (seed <code>0x31415926</code>), the same token the engine uses to look up event fields, so it is not tied to a single event or accessor instance. Names are case-insensitive. Compute the key once (for example in a <code>static readonly</code> field) and reuse it. An unknown field name does not throw; reads return the default value.
     - name: GetBool(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetBool(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L29
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L65
       summary: Gets a boolean field from the event payload.
       declaration: bool GetBool(string key)
       parameters:
@@ -8130,15 +8148,31 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
       returns:
         type:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
-        description: Boolean value.
+        description: Boolean value, or <code>false</code> if the field does not exist.
+    - name: GetBool(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetBool(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L72
+      summary: Gets a boolean field from the event payload using a precomputed key.
+      declaration: bool GetBool(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
+      returns:
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
+        description: Boolean value, or <code>false</code> if the field does not exist.
     - name: GetEntity<K>(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetEntity``1(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L101
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L208
       summary: Gets an entity reference from the event payload.
       declaration: 'K GetEntity<K>(string key) where K : CEntityInstance'
       parameters:
@@ -8146,7 +8180,25 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      returns:
+        type:
+        - K
+        description: Entity instance.
+      typeParameters:
+      - name: K
+        description: Entity type derived from <xref href="SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance" data-throw-if-not-resolved="false"></xref>.
+    - name: GetEntity<K>(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetEntity``1(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L216
+      summary: Gets an entity reference from the event payload using a precomputed key.
+      declaration: 'K GetEntity<K>(uint key) where K : CEntityInstance'
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       returns:
         type:
         - K
@@ -8156,7 +8208,7 @@ categories:
         description: Entity type derived from <xref href="SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance" data-throw-if-not-resolved="false"></xref>.
     - name: GetEntityIndex(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetEntityIndex(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L115
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L237
       summary: Gets an entity index field from the event payload.
       declaration: int GetEntityIndex(string key)
       parameters:
@@ -8164,15 +8216,31 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
       returns:
         type:
         - text: int
           url: https://learn.microsoft.com/dotnet/api/system.int32
-        description: Entity index.
+        description: Entity index, or <code>-1</code> if the field does not exist.
+    - name: GetEntityIndex(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetEntityIndex(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L244
+      summary: Gets an entity index field from the event payload using a precomputed key.
+      declaration: int GetEntityIndex(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
+      returns:
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+        description: Entity index, or <code>-1</code> if the field does not exist.
     - name: GetFloat(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetFloat(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L71
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L149
       summary: Gets a floating-point field from the event payload.
       declaration: float GetFloat(string key)
       parameters:
@@ -8180,15 +8248,31 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
       returns:
         type:
         - text: float
           url: https://learn.microsoft.com/dotnet/api/system.single
-        description: Float value.
+        description: Float value, or <code>0</code> if the field does not exist.
+    - name: GetFloat(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetFloat(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L156
+      summary: Gets a floating-point field from the event payload using a precomputed key.
+      declaration: float GetFloat(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
+      returns:
+        type:
+        - text: float
+          url: https://learn.microsoft.com/dotnet/api/system.single
+        description: Float value, or <code>0</code> if the field does not exist.
     - name: GetInt32(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetInt32(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L43
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L93
       summary: Gets an integer field from the event payload.
       declaration: int GetInt32(string key)
       parameters:
@@ -8196,15 +8280,31 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
       returns:
         type:
         - text: int
           url: https://learn.microsoft.com/dotnet/api/system.int32
-        description: Integer value.
+        description: Integer value, or <code>0</code> if the field does not exist.
+    - name: GetInt32(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetInt32(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L100
+      summary: Gets an integer field from the event payload using a precomputed key.
+      declaration: int GetInt32(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
+      returns:
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+        description: Integer value, or <code>0</code> if the field does not exist.
     - name: GetPawnEntityIndex(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPawnEntityIndex(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L171
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L349
       summary: Gets the pawn entity index referenced by the given field.
       declaration: int GetPawnEntityIndex(string key)
       parameters:
@@ -8212,7 +8312,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      returns:
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+        description: Pawn entity index.
+    - name: GetPawnEntityIndex(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPawnEntityIndex(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L356
+      summary: Gets the pawn entity index referenced by the given field using a precomputed key.
+      declaration: int GetPawnEntityIndex(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       returns:
         type:
         - text: int
@@ -8220,7 +8336,7 @@ categories:
         description: Pawn entity index.
     - name: GetPlayer(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPlayer(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L150
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L307
       summary: Gets the player referenced by the given field.
       declaration: IPlayer? GetPlayer(string key)
       parameters:
@@ -8228,17 +8344,35 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
       returns:
         type:
         - text: IPlayer
           url: SwiftlyS2.Shared.Players.IPlayer.html
           uid: SwiftlyS2.Shared.Players.IPlayer
         - '?'
-        description: Player.
+        description: Player, or <code>null</code> if no player matches.
+    - name: GetPlayer(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPlayer(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L314
+      summary: Gets the player referenced by the given field using a precomputed key.
+      declaration: IPlayer? GetPlayer(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
+      returns:
+        type:
+        - text: IPlayer
+          url: SwiftlyS2.Shared.Players.IPlayer.html
+          uid: SwiftlyS2.Shared.Players.IPlayer
+        - '?'
+        description: Player, or <code>null</code> if no player matches.
     - name: GetPlayerController(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPlayerController(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L136
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L279
       summary: Gets the player controller referenced by the given field.
       declaration: CCSPlayerController GetPlayerController(string key)
       parameters:
@@ -8246,7 +8380,24 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      returns:
+        type:
+        - text: CCSPlayerController
+          url: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayerController.html
+          uid: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayerController
+        description: Player controller.
+    - name: GetPlayerController(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPlayerController(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L286
+      summary: Gets the player controller referenced by the given field using a precomputed key.
+      declaration: CCSPlayerController GetPlayerController(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       returns:
         type:
         - text: CCSPlayerController
@@ -8255,7 +8406,7 @@ categories:
         description: Player controller.
     - name: GetPlayerPawn(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPlayerPawn(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L143
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L293
       summary: Gets the player pawn referenced by the given field.
       declaration: CCSPlayerPawn GetPlayerPawn(string key)
       parameters:
@@ -8263,7 +8414,24 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      returns:
+        type:
+        - text: CCSPlayerPawn
+          url: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayerPawn.html
+          uid: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayerPawn
+        description: Player pawn.
+    - name: GetPlayerPawn(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPlayerPawn(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L300
+      summary: Gets the player pawn referenced by the given field using a precomputed key.
+      declaration: CCSPlayerPawn GetPlayerPawn(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       returns:
         type:
         - text: CCSPlayerPawn
@@ -8272,7 +8440,7 @@ categories:
         description: Player pawn.
     - name: GetPlayerSlot(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPlayerSlot(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L129
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L265
       summary: Gets a player slot field from the event payload.
       declaration: int GetPlayerSlot(string key)
       parameters:
@@ -8280,7 +8448,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      returns:
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+        description: Player slot.
+    - name: GetPlayerSlot(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPlayerSlot(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L272
+      summary: Gets a player slot field from the event payload using a precomputed key.
+      declaration: int GetPlayerSlot(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       returns:
         type:
         - text: int
@@ -8288,7 +8472,7 @@ categories:
         description: Player slot.
     - name: GetPtr(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPtr(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L164
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L335
       summary: Gets a raw pointer value from the event payload.
       declaration: nint GetPtr(string key)
       parameters:
@@ -8296,15 +8480,31 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
       returns:
         type:
         - text: nint
           url: https://learn.microsoft.com/dotnet/api/system.intptr
-        description: Pointer value.
+        description: Pointer value, or <code>0</code> if the field does not exist.
+    - name: GetPtr(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetPtr(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L342
+      summary: Gets a raw pointer value from the event payload using a precomputed key.
+      declaration: nint GetPtr(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
+      returns:
+        type:
+        - text: nint
+          url: https://learn.microsoft.com/dotnet/api/system.intptr
+        description: Pointer value, or <code>0</code> if the field does not exist.
     - name: GetString(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetString(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L85
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L177
       summary: Gets a string field from the event payload.
       declaration: string GetString(string key)
       parameters:
@@ -8312,15 +8512,31 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
       returns:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: String value.
+        description: String value, or an empty string if the field does not exist.
+    - name: GetString(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetString(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L184
+      summary: Gets a string field from the event payload using a precomputed key.
+      declaration: string GetString(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
+      returns:
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
+        description: String value, or an empty string if the field does not exist.
     - name: GetUInt64(string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetUInt64(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L57
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L121
       summary: Gets an unsigned 64-bit integer field from the event payload.
       declaration: ulong GetUInt64(string key)
       parameters:
@@ -8328,15 +8544,31 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
       returns:
         type:
         - text: ulong
           url: https://learn.microsoft.com/dotnet/api/system.uint64
-        description: Unsigned 64-bit value.
+        description: Unsigned 64-bit value, or <code>0</code> if the field does not exist.
+    - name: GetUInt64(uint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.GetUInt64(System.UInt32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L128
+      summary: Gets an unsigned 64-bit integer field from the event payload using a precomputed key.
+      declaration: ulong GetUInt64(uint key)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
+      returns:
+        type:
+        - text: ulong
+          url: https://learn.microsoft.com/dotnet/api/system.uint64
+        description: Unsigned 64-bit value, or <code>0</code> if the field does not exist.
     - name: IsLocal()
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.IsLocal
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L183
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L368
       summary: Indicates whether the event is local to this server/client.
       declaration: bool IsLocal()
       returns:
@@ -8346,7 +8578,7 @@ categories:
         description: True if local.
     - name: IsReliable()
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.IsReliable
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L177
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L362
       summary: Indicates whether the event is marked as reliable.
       declaration: bool IsReliable()
       returns:
@@ -8356,7 +8588,7 @@ categories:
         description: True if reliable.
     - name: SetBool(string, bool)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetBool(System.String,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L22
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L51
       summary: Sets a boolean field on the event payload.
       declaration: void SetBool(string key, bool value)
       parameters:
@@ -8364,7 +8596,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      - name: value
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
+        description: Boolean value.
+    - name: SetBool(uint, bool)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetBool(System.UInt32,System.Boolean)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L58
+      summary: Sets a boolean field on the event payload using a precomputed key.
+      declaration: void SetBool(uint key, bool value)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       - name: value
         type:
         - text: bool
@@ -8372,7 +8620,7 @@ categories:
         description: Boolean value.
     - name: SetEntity<K>(string, K)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetEntity``1(System.String,``0)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L93
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L192
       summary: Sets an entity reference on the event payload.
       declaration: 'void SetEntity<K>(string key, K value) where K : CEntityInstance'
       parameters:
@@ -8380,7 +8628,25 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      - name: value
+        type:
+        - K
+        description: Entity instance.
+      typeParameters:
+      - name: K
+        description: Entity type derived from <xref href="SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance" data-throw-if-not-resolved="false"></xref>.
+    - name: SetEntity<K>(uint, K)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetEntity``1(System.UInt32,``0)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L200
+      summary: Sets an entity reference on the event payload using a precomputed key.
+      declaration: 'void SetEntity<K>(uint key, K value) where K : CEntityInstance'
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       - name: value
         type:
         - K
@@ -8390,7 +8656,7 @@ categories:
         description: Entity type derived from <xref href="SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance" data-throw-if-not-resolved="false"></xref>.
     - name: SetEntityIndex(string, int)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetEntityIndex(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L108
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L223
       summary: Sets an entity index field on the event payload.
       declaration: void SetEntityIndex(string key, int value)
       parameters:
@@ -8398,7 +8664,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      - name: value
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+        description: Entity index.
+    - name: SetEntityIndex(uint, int)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetEntityIndex(System.UInt32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L230
+      summary: Sets an entity index field on the event payload using a precomputed key.
+      declaration: void SetEntityIndex(uint key, int value)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       - name: value
         type:
         - text: int
@@ -8406,7 +8688,7 @@ categories:
         description: Entity index.
     - name: SetFloat(string, float)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetFloat(System.String,System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L64
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L135
       summary: Sets a floating-point field on the event payload.
       declaration: void SetFloat(string key, float value)
       parameters:
@@ -8414,7 +8696,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      - name: value
+        type:
+        - text: float
+          url: https://learn.microsoft.com/dotnet/api/system.single
+        description: Float value.
+    - name: SetFloat(uint, float)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetFloat(System.UInt32,System.Single)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L142
+      summary: Sets a floating-point field on the event payload using a precomputed key.
+      declaration: void SetFloat(uint key, float value)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       - name: value
         type:
         - text: float
@@ -8422,7 +8720,7 @@ categories:
         description: Float value.
     - name: SetInt32(string, int)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetInt32(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L36
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L79
       summary: Sets an integer field on the event payload.
       declaration: void SetInt32(string key, int value)
       parameters:
@@ -8430,7 +8728,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      - name: value
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+        description: Integer value.
+    - name: SetInt32(uint, int)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetInt32(System.UInt32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L86
+      summary: Sets an integer field on the event payload using a precomputed key.
+      declaration: void SetInt32(uint key, int value)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       - name: value
         type:
         - text: int
@@ -8438,7 +8752,7 @@ categories:
         description: Integer value.
     - name: SetPlayerSlot(string, int)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetPlayerSlot(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L122
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L251
       summary: Sets a player slot field on the event payload.
       declaration: void SetPlayerSlot(string key, int value)
       parameters:
@@ -8446,7 +8760,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      - name: value
+        type:
+        - text: int
+          url: https://learn.microsoft.com/dotnet/api/system.int32
+        description: Player slot.
+    - name: SetPlayerSlot(uint, int)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetPlayerSlot(System.UInt32,System.Int32)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L258
+      summary: Sets a player slot field on the event payload using a precomputed key.
+      declaration: void SetPlayerSlot(uint key, int value)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       - name: value
         type:
         - text: int
@@ -8454,7 +8784,7 @@ categories:
         description: Player slot.
     - name: SetPtr(string, nint)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetPtr(System.String,System.IntPtr)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L157
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L321
       summary: Sets a raw pointer value on the event payload.
       declaration: void SetPtr(string key, nint value)
       parameters:
@@ -8462,7 +8792,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      - name: value
+        type:
+        - text: nint
+          url: https://learn.microsoft.com/dotnet/api/system.intptr
+        description: Pointer value.
+    - name: SetPtr(uint, nint)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetPtr(System.UInt32,System.IntPtr)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L328
+      summary: Sets a raw pointer value on the event payload using a precomputed key.
+      declaration: void SetPtr(uint key, nint value)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       - name: value
         type:
         - text: nint
@@ -8470,7 +8816,7 @@ categories:
         description: Pointer value.
     - name: SetString(string, string)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetString(System.String,System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L78
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L163
       summary: Sets a string field on the event payload.
       declaration: void SetString(string key, string value)
       parameters:
@@ -8478,7 +8824,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      - name: value
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
+        description: String value.
+    - name: SetString(uint, string)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetString(System.UInt32,System.String)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L170
+      summary: Sets a string field on the event payload using a precomputed key.
+      declaration: void SetString(uint key, string value)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       - name: value
         type:
         - text: string
@@ -8486,7 +8848,7 @@ categories:
         description: String value.
     - name: SetUInt64(string, ulong)
       uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetUInt64(System.String,System.UInt64)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L50
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L107
       summary: Sets an unsigned 64-bit integer field on the event payload.
       declaration: void SetUInt64(string key, ulong value)
       parameters:
@@ -8494,7 +8856,23 @@ categories:
         type:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
-        description: Field name.
+        description: Field name. Hashed on every call; see <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref> for the faster overload.
+      - name: value
+        type:
+        - text: ulong
+          url: https://learn.microsoft.com/dotnet/api/system.uint64
+        description: Unsigned 64-bit value.
+    - name: SetUInt64(uint, ulong)
+      uid: SwiftlyS2.Shared.GameEvents.IGameEventAccessor.SetUInt64(System.UInt32,System.UInt64)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/GameEvents/IGameEventAccessor.cs#L114
+      summary: Sets an unsigned 64-bit integer field on the event payload using a precomputed key.
+      declaration: void SetUInt64(uint key, ulong value)
+      parameters:
+      - name: key
+        type:
+        - text: uint
+          url: https://learn.microsoft.com/dotnet/api/system.uint32
+        description: Key created with <xref href="SwiftlyS2.Shared.GameEvents.IGameEventAccessor.CreateKey(System.String)" data-throw-if-not-resolved="false"></xref>.
       - name: value
         type:
         - text: ulong
