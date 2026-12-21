@@ -5833,13 +5833,6 @@ categories:
     sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L44
     summary: Called when a client's key state changes.
     declaration: public delegate void EventDelegates.OnClientKeyStateChanged(IOnClientKeyStateChangedEvent @event)
-  - name: EventDelegates.OnClientProcessUsercmds
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnClientProcessUsercmds
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L95
-    summary: Called when a client processes user commands. This callback is a hot path, be careful with it and don't do anything expensive.
-    declaration: public delegate void EventDelegates.OnClientProcessUsercmds(IOnClientProcessUsercmdsEvent @event)
   - name: EventDelegates.OnClientPutInServer
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnClientPutInServer
@@ -5851,7 +5844,7 @@ categories:
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnClientSettingsChanged
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L167
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L119
     summary: Called when a client changed one or several replicated convars (name etc).
     declaration: public delegate void EventDelegates.OnClientSettingsChanged(IOnClientSettingsChangedEvent @event)
   - name: EventDelegates.OnClientSteamAuthorize
@@ -5872,49 +5865,49 @@ categories:
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnClientVoice
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L162
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L114
     summary: Called when a client sends a voice packet.
     declaration: public delegate void EventDelegates.OnClientVoice(IOnClientVoiceEvent @event)
   - name: EventDelegates.OnCommandExecuteHook
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnCommandExecuteHook
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L177
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L129
     summary: Called when a server command (ConCommand) is executed.
     declaration: public delegate void EventDelegates.OnCommandExecuteHook(IOnCommandExecuteHookEvent @event)
   - name: EventDelegates.OnConCommandCreated
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnConCommandCreated
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L105
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L99
     summary: Called when a ConCommand is created.
     declaration: public delegate void EventDelegates.OnConCommandCreated(IOnConCommandCreated @event)
   - name: EventDelegates.OnConVarCreated
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnConVarCreated
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L110
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L104
     summary: Called when a ConVar is created.
     declaration: public delegate void EventDelegates.OnConVarCreated(IOnConVarCreated @event)
   - name: EventDelegates.OnConVarValueChanged
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnConVarValueChanged
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L100
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L94
     summary: Called when a ConVar value is changed.
     declaration: public delegate void EventDelegates.OnConVarValueChanged(IOnConVarValueChanged @event)
   - name: EventDelegates.OnConsoleOutput
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnConsoleOutput
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L172
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L124
     summary: Called when a console output is received on the dedicated console dispatch thread.
     declaration: public delegate void EventDelegates.OnConsoleOutput(IOnConsoleOutputEvent @event)
   - name: EventDelegates.OnCustomHudClicked
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnCustomHudClicked
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L211
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L139
     summary: Called when a custom hud element is clicked.
     declaration: public delegate void EventDelegates.OnCustomHudClicked(IOnCustomHudClickedEvent @event)
   - name: EventDelegates.OnEntityCreated
@@ -5931,36 +5924,6 @@ categories:
     sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L69
     summary: Called when an entity is deleted.
     declaration: public delegate void EventDelegates.OnEntityDeleted(IOnEntityDeletedEvent @event)
-  - name: EventDelegates.OnEntityEndTouch
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnEntityEndTouch
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L138
-    summary: Called when an entity ends touching another entity.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.EndTouch instead.")]
-
-      public delegate void EventDelegates.OnEntityEndTouch(IOnEntityEndTouchEvent @event)
-  - name: EventDelegates.OnEntityFireOutputHookEvent
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnEntityFireOutputHookEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L200
-    summary: Called when an entity fires output.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.FireOutput instead.")]
-
-      public delegate void EventDelegates.OnEntityFireOutputHookEvent(IOnEntityFireOutputHookEvent @event)
-  - name: EventDelegates.OnEntityIdentityAcceptInputHook
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnEntityIdentityAcceptInputHook
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L194
-    summary: Called when an entity identity accept input hook is triggered.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.AcceptInput instead.")]
-
-      public delegate void EventDelegates.OnEntityIdentityAcceptInputHook(IOnEntityIdentityAcceptInputHookEvent @event)
   - name: EventDelegates.OnEntityParentChanged
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnEntityParentChanged
@@ -5975,53 +5938,13 @@ categories:
     sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L79
     summary: Called when an entity is spawned.
     declaration: public delegate void EventDelegates.OnEntitySpawned(IOnEntitySpawnedEvent @event)
-  - name: EventDelegates.OnEntityStartTouch
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnEntityStartTouch
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L126
-    summary: Called when an entity starts touching another entity.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.StartTouch instead.")]
-
-      public delegate void EventDelegates.OnEntityStartTouch(IOnEntityStartTouchEvent @event)
-  - name: EventDelegates.OnEntityTakeDamage
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnEntityTakeDamage
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L115
-    summary: Called when an entity takes damage.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.TakeDamage instead.")]
-
-      public delegate void EventDelegates.OnEntityTakeDamage(IOnEntityTakeDamageEvent @event)
-  - name: EventDelegates.OnEntityTouch
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnEntityTouch
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L132
-    summary: Called when an entity is touching another entity.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.Touch instead.")]
-
-      public delegate void EventDelegates.OnEntityTouch(IOnEntityTouchEvent @event)
   - name: EventDelegates.OnFindTargettedPlayers
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnFindTargettedPlayers
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L217
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L145
     summary: Called for every candidate while resolving a target in FindTargettedPlayers. Lets plugins add their own target selectors or veto candidates.
     declaration: public delegate void EventDelegates.OnFindTargettedPlayers(IOnFindTargettedPlayersEvent @event)
-  - name: EventDelegates.OnItemServicesCanAcquireHook
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnItemServicesCanAcquireHook
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L144
-    summary: Called when an item services can acquire hook is triggered.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Items.CanAcquire instead.")]
-
-      public delegate void EventDelegates.OnItemServicesCanAcquireHook(IOnItemServicesCanAcquireHookEvent @event)
   - name: EventDelegates.OnMapLoad
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnMapLoad
@@ -6036,38 +5959,18 @@ categories:
     sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L89
     summary: Called when a map is unloaded.
     declaration: public delegate void EventDelegates.OnMapUnload(IOnMapUnloadEvent @event)
-  - name: EventDelegates.OnMovementServicesRunCommandHook
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnMovementServicesRunCommandHook
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L182
-    summary: Called when the movement services run command hook is triggered.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Movement.RunCommand instead.")]
-
-      public delegate void EventDelegates.OnMovementServicesRunCommandHook(IOnMovementServicesRunCommandHookEvent @event)
-  - name: EventDelegates.OnPlayerPawnPostThink
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnPlayerPawnPostThink
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L188
-    summary: Called when the player pawn post think hook is triggered.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Pawn.PostThink instead.")]
-
-      public delegate void EventDelegates.OnPlayerPawnPostThink(IOnPlayerPawnPostThinkHookEvent @event)
   - name: EventDelegates.OnPrecacheResource
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnPrecacheResource
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L121
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L109
     summary: Called when the game is precaching resources.
     declaration: public delegate void EventDelegates.OnPrecacheResource(IOnPrecacheResourceEvent @event)
   - name: EventDelegates.OnStartupServer
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnStartupServer
     parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L206
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L134
     summary: Called when the server is started.
     declaration: public delegate void EventDelegates.OnStartupServer()
   - name: EventDelegates.OnSteamAPIActivated
@@ -6084,26 +5987,6 @@ categories:
     sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L13
     summary: Called when game has processed a tick. Won't be called if the server is in hibernation. This callback is a hot path, be careful with it and don't do anything expensive.
     declaration: public delegate void EventDelegates.OnTick()
-  - name: EventDelegates.OnWeaponServicesCanUseHook
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnWeaponServicesCanUseHook
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L150
-    summary: Called when a weapon services can use hook is triggered.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Weapons.CanUse instead.")]
-
-      public delegate void EventDelegates.OnWeaponServicesCanUseHook(IOnWeaponServicesCanUseHookEvent @event)
-  - name: EventDelegates.OnWeaponServicesDropWeaponHook
-    type: Delegate
-    uid: SwiftlyS2.Shared.Events.EventDelegates.OnWeaponServicesDropWeaponHook
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventDelegates.cs#L156
-    summary: Called when a weapon services drop weapon hook is triggered.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Weapons.DropWeapon instead.")]
-
-      public delegate void EventDelegates.OnWeaponServicesDropWeaponHook(IOnWeaponServicesDropWeaponHook @event)
   - name: EventDelegates.OnWorldUpdate
     type: Delegate
     uid: SwiftlyS2.Shared.Events.EventDelegates.OnWorldUpdate
@@ -6523,54 +6406,6 @@ categories:
       valueType:
       - text: bool
         url: https://learn.microsoft.com/dotnet/api/system.boolean
-  - name: IOnClientProcessUsercmdsEvent
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnClientProcessUsercmdsEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnClientProcessUsercmdsEvent.cs#L9
-    summary: Called when a client processes user commands. This callback is a hot path, be careful with it and don't do anything expensive.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks instead.")]
-
-      public interface IOnClientProcessUsercmdsEvent
-    properties:
-    - name: Margin
-      uid: SwiftlyS2.Shared.Events.IOnClientProcessUsercmdsEvent.Margin
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnClientProcessUsercmdsEvent.cs#L31
-      summary: The margin of the client, milliseconds.
-      declaration: float Margin { get; }
-      valueType:
-      - text: float
-        url: https://learn.microsoft.com/dotnet/api/system.single
-    - name: Paused
-      uid: SwiftlyS2.Shared.Events.IOnClientProcessUsercmdsEvent.Paused
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnClientProcessUsercmdsEvent.cs#L26
-      summary: Whether the client is paused.
-      declaration: bool Paused { get; }
-      valueType:
-      - text: bool
-        url: https://learn.microsoft.com/dotnet/api/system.boolean
-    - name: PlayerId
-      uid: SwiftlyS2.Shared.Events.IOnClientProcessUsercmdsEvent.PlayerId
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnClientProcessUsercmdsEvent.cs#L16
-      summary: The player ID of the client that processed the user commands.
-      declaration: int PlayerId { get; }
-      valueType:
-      - text: int
-        url: https://learn.microsoft.com/dotnet/api/system.int32
-    - name: Usercmds
-      uid: SwiftlyS2.Shared.Events.IOnClientProcessUsercmdsEvent.Usercmds
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnClientProcessUsercmdsEvent.cs#L21
-      summary: The user commands that the client processed.
-      declaration: List<CSGOUserCmdPB> Usercmds { get; }
-      valueType:
-      - text: List
-        url: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
-      - <
-      - text: CSGOUserCmdPB
-        url: SwiftlyS2.Shared.ProtobufDefinitions.CSGOUserCmdPB.html
-        uid: SwiftlyS2.Shared.ProtobufDefinitions.CSGOUserCmdPB
-      - '>'
   - name: IOnClientPutInServerEvent
     type: Interface
     uid: SwiftlyS2.Shared.Events.IOnClientPutInServerEvent
@@ -6849,32 +6684,6 @@ categories:
       - text: CEntityInstance
         url: SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance.html
         uid: SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance
-  - name: IOnEntityEndTouchEvent
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnEntityEndTouchEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTouchHookEvent.cs#L42
-    summary: Called when an entity ends touching another entity.
-    declaration: public interface IOnEntityEndTouchEvent
-    properties:
-    - name: Entity
-      uid: SwiftlyS2.Shared.Events.IOnEntityEndTouchEvent.Entity
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTouchHookEvent.cs#L48
-      summary: Gets the entity that initiated the touch.
-      declaration: CBaseEntity Entity { get; }
-      valueType:
-      - text: CBaseEntity
-        url: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity
-    - name: OtherEntity
-      uid: SwiftlyS2.Shared.Events.IOnEntityEndTouchEvent.OtherEntity
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTouchHookEvent.cs#L53
-      summary: Gets the entity being touched.
-      declaration: CBaseEntity OtherEntity { get; }
-      valueType:
-      - text: CBaseEntity
-        url: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity
   - name: IOnEntityFireOutputHookEvent
     type: Interface
     uid: SwiftlyS2.Shared.Events.IOnEntityFireOutputHookEvent
@@ -7096,105 +6905,6 @@ categories:
       - text: CEntityInstance
         url: SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance.html
         uid: SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance
-  - name: IOnEntityStartTouchEvent
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnEntityStartTouchEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTouchHookEvent.cs#L8
-    summary: Called when an entity starts touching another entity.
-    declaration: public interface IOnEntityStartTouchEvent
-    properties:
-    - name: Entity
-      uid: SwiftlyS2.Shared.Events.IOnEntityStartTouchEvent.Entity
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTouchHookEvent.cs#L14
-      summary: Gets the entity that initiated the touch.
-      declaration: CBaseEntity Entity { get; }
-      valueType:
-      - text: CBaseEntity
-        url: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity
-    - name: OtherEntity
-      uid: SwiftlyS2.Shared.Events.IOnEntityStartTouchEvent.OtherEntity
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTouchHookEvent.cs#L19
-      summary: Gets the entity being touched.
-      declaration: CBaseEntity OtherEntity { get; }
-      valueType:
-      - text: CBaseEntity
-        url: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity
-  - name: IOnEntityTakeDamageEvent
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnEntityTakeDamageEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTakeDamageEvent.cs#L11
-    summary: Called when an entity takes damage.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.TakeDamage instead.")]
-
-      public interface IOnEntityTakeDamageEvent
-    properties:
-    - name: DamageResult
-      uid: SwiftlyS2.Shared.Events.IOnEntityTakeDamageEvent.DamageResult
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTakeDamageEvent.cs#L29
-      summary: The damage result. Throws <xref href="System.InvalidOperationException" data-throw-if-not-resolved="false"></xref> when the native call did not provide a result. Use <xref href="SwiftlyS2.Shared.GameHooks.IGameHooks.Entities" data-throw-if-not-resolved="false"></xref> to access the nullable native result.
-      declaration: ref CTakeDamageResult DamageResult { get; }
-      valueType:
-      - text: CTakeDamageResult
-        url: SwiftlyS2.Shared.Natives.CTakeDamageResult.html
-        uid: SwiftlyS2.Shared.Natives.CTakeDamageResult
-    - name: Entity
-      uid: SwiftlyS2.Shared.Events.IOnEntityTakeDamageEvent.Entity
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTakeDamageEvent.cs#L17
-      summary: The entity that took damage.
-      declaration: CEntityInstance Entity { get; }
-      valueType:
-      - text: CEntityInstance
-        url: SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance
-    - name: Info
-      uid: SwiftlyS2.Shared.Events.IOnEntityTakeDamageEvent.Info
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTakeDamageEvent.cs#L22
-      summary: The damage info.
-      declaration: ref CTakeDamageInfo Info { get; }
-      valueType:
-      - text: CTakeDamageInfo
-        url: SwiftlyS2.Shared.Natives.CTakeDamageInfo.html
-        uid: SwiftlyS2.Shared.Natives.CTakeDamageInfo
-    - name: Result
-      uid: SwiftlyS2.Shared.Events.IOnEntityTakeDamageEvent.Result
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTakeDamageEvent.cs#L34
-      summary: If return <xref href="SwiftlyS2.Shared.Misc.HookResult.Stop" data-throw-if-not-resolved="false"></xref> or <xref href="SwiftlyS2.Shared.Misc.HookResult.CancelOriginal" data-throw-if-not-resolved="false"></xref>, the damage will not be applied.
-      declaration: HookResult Result { get; set; }
-      valueType:
-      - text: HookResult
-        url: SwiftlyS2.Shared.Misc.HookResult.html
-        uid: SwiftlyS2.Shared.Misc.HookResult
-  - name: IOnEntityTouchEvent
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnEntityTouchEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTouchHookEvent.cs#L25
-    summary: Called when an entity is touching another entity.
-    declaration: public interface IOnEntityTouchEvent
-    properties:
-    - name: Entity
-      uid: SwiftlyS2.Shared.Events.IOnEntityTouchEvent.Entity
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTouchHookEvent.cs#L31
-      summary: Gets the entity that initiated the touch.
-      declaration: CBaseEntity Entity { get; }
-      valueType:
-      - text: CBaseEntity
-        url: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity
-    - name: OtherEntity
-      uid: SwiftlyS2.Shared.Events.IOnEntityTouchEvent.OtherEntity
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnEntityTouchHookEvent.cs#L36
-      summary: Gets the entity being touched.
-      declaration: CBaseEntity OtherEntity { get; }
-      valueType:
-      - text: CBaseEntity
-        url: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CBaseEntity
   - name: IOnFindTargettedPlayersEvent
     type: Interface
     uid: SwiftlyS2.Shared.Events.IOnFindTargettedPlayersEvent
@@ -7255,75 +6965,6 @@ categories:
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
-  - name: IOnItemServicesCanAcquireHookEvent
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnItemServicesCanAcquireHookEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnItemServicesCanAcquireHookEvent.cs#L6
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks instead.")]
-
-      public interface IOnItemServicesCanAcquireHookEvent
-    properties:
-    - name: AcquireMethod
-      uid: SwiftlyS2.Shared.Events.IOnItemServicesCanAcquireHookEvent.AcquireMethod
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnItemServicesCanAcquireHookEvent.cs#L28
-      summary: The acquire method.
-      declaration: AcquireMethod AcquireMethod { get; }
-      valueType:
-      - text: AcquireMethod
-        url: SwiftlyS2.Shared.Misc.AcquireMethod.html
-        uid: SwiftlyS2.Shared.Misc.AcquireMethod
-    - name: EconItemView
-      uid: SwiftlyS2.Shared.Events.IOnItemServicesCanAcquireHookEvent.EconItemView
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnItemServicesCanAcquireHookEvent.cs#L18
-      summary: The econ item view.
-      declaration: CEconItemView EconItemView { get; }
-      valueType:
-      - text: CEconItemView
-        url: SwiftlyS2.Shared.SchemaDefinitions.CEconItemView.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CEconItemView
-    - name: ItemServices
-      uid: SwiftlyS2.Shared.Events.IOnItemServicesCanAcquireHookEvent.ItemServices
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnItemServicesCanAcquireHookEvent.cs#L13
-      summary: The item services.
-      declaration: CCSPlayer_ItemServices ItemServices { get; }
-      valueType:
-      - text: CCSPlayer_ItemServices
-        url: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayer_ItemServices.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayer_ItemServices
-    - name: OriginalResult
-      uid: SwiftlyS2.Shared.Events.IOnItemServicesCanAcquireHookEvent.OriginalResult
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnItemServicesCanAcquireHookEvent.cs#L33
-      summary: The original result of the CanAcquire call.
-      declaration: AcquireResult OriginalResult { get; }
-      valueType:
-      - text: AcquireResult
-        url: SwiftlyS2.Shared.Misc.AcquireResult.html
-        uid: SwiftlyS2.Shared.Misc.AcquireResult
-    - name: WeaponVData
-      uid: SwiftlyS2.Shared.Events.IOnItemServicesCanAcquireHookEvent.WeaponVData
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnItemServicesCanAcquireHookEvent.cs#L23
-      summary: The weapon vdata if found, otherwise null.
-      declaration: CCSWeaponBaseVData? WeaponVData { get; }
-      valueType:
-      - text: CCSWeaponBaseVData
-        url: SwiftlyS2.Shared.SchemaDefinitions.CCSWeaponBaseVData.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CCSWeaponBaseVData
-      - '?'
-    methods:
-    - name: SetAcquireResult(AcquireResult)
-      uid: SwiftlyS2.Shared.Events.IOnItemServicesCanAcquireHookEvent.SetAcquireResult(SwiftlyS2.Shared.Misc.AcquireResult)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnItemServicesCanAcquireHookEvent.cs#L40
-      summary: Intercept and modify the acquire result. This will modify the acquire result and stop the following hooks and original function.
-      declaration: void SetAcquireResult(AcquireResult result)
-      parameters:
-      - name: result
-        type:
-        - text: AcquireResult
-          url: SwiftlyS2.Shared.Misc.AcquireResult.html
-          uid: SwiftlyS2.Shared.Misc.AcquireResult
-        description: The result to modify.
   - name: IOnMapLoadEvent
     type: Interface
     uid: SwiftlyS2.Shared.Events.IOnMapLoadEvent
@@ -7356,64 +6997,6 @@ categories:
       valueType:
       - text: string
         url: https://learn.microsoft.com/dotnet/api/system.string
-  - name: IOnMovementServicesRunCommandHookEvent
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnMovementServicesRunCommandHookEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnMovementServicesRunCommandHookEvent.cs#L9
-    summary: Called when the movement services run command hook is triggered.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks instead.")]
-
-      public interface IOnMovementServicesRunCommandHookEvent
-    properties:
-    - name: ButtonState
-      uid: SwiftlyS2.Shared.Events.IOnMovementServicesRunCommandHookEvent.ButtonState
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnMovementServicesRunCommandHookEvent.cs#L19
-      summary: The button state.
-      declaration: CInButtonState ButtonState { get; }
-      valueType:
-      - text: CInButtonState
-        url: SwiftlyS2.Shared.SchemaDefinitions.CInButtonState.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CInButtonState
-    - name: MovementServices
-      uid: SwiftlyS2.Shared.Events.IOnMovementServicesRunCommandHookEvent.MovementServices
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnMovementServicesRunCommandHookEvent.cs#L15
-      summary: The movement services.
-      declaration: CCSPlayer_MovementServices MovementServices { get; }
-      valueType:
-      - text: CCSPlayer_MovementServices
-        url: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayer_MovementServices.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayer_MovementServices
-    - name: UserCmdPB
-      uid: SwiftlyS2.Shared.Events.IOnMovementServicesRunCommandHookEvent.UserCmdPB
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnMovementServicesRunCommandHookEvent.cs#L23
-      summary: The user command protobuf.
-      declaration: CSGOUserCmdPB UserCmdPB { get; }
-      valueType:
-      - text: CSGOUserCmdPB
-        url: SwiftlyS2.Shared.ProtobufDefinitions.CSGOUserCmdPB.html
-        uid: SwiftlyS2.Shared.ProtobufDefinitions.CSGOUserCmdPB
-  - name: IOnPlayerPawnPostThinkHookEvent
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnPlayerPawnPostThinkHookEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnPlayerPawnPostThinkHookEvent.cs#L8
-    summary: Called when the player pawn post think hook is triggered.
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks instead.")]
-
-      public interface IOnPlayerPawnPostThinkHookEvent
-    properties:
-    - name: PlayerPawn
-      uid: SwiftlyS2.Shared.Events.IOnPlayerPawnPostThinkHookEvent.PlayerPawn
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnPlayerPawnPostThinkHookEvent.cs#L14
-      summary: The player pawn.
-      declaration: CCSPlayerPawn PlayerPawn { get; }
-      valueType:
-      - text: CCSPlayerPawn
-        url: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayerPawn.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayerPawn
   - name: IOnPrecacheResourceEvent
     type: Interface
     uid: SwiftlyS2.Shared.Events.IOnPrecacheResourceEvent
@@ -7432,100 +7015,6 @@ categories:
         - text: string
           url: https://learn.microsoft.com/dotnet/api/system.string
         description: The path of the resource to precache.
-  - name: IOnWeaponServicesCanUseHookEvent
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnWeaponServicesCanUseHookEvent
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesCanUseHookEvent.cs#L5
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks instead.")]
-
-      public interface IOnWeaponServicesCanUseHookEvent
-    properties:
-    - name: OriginalResult
-      uid: SwiftlyS2.Shared.Events.IOnWeaponServicesCanUseHookEvent.OriginalResult
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesCanUseHookEvent.cs#L20
-      summary: The original result of the CanUse call.
-      declaration: bool OriginalResult { get; }
-      valueType:
-      - text: bool
-        url: https://learn.microsoft.com/dotnet/api/system.boolean
-    - name: Weapon
-      uid: SwiftlyS2.Shared.Events.IOnWeaponServicesCanUseHookEvent.Weapon
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesCanUseHookEvent.cs#L16
-      summary: The weapon.
-      declaration: CCSWeaponBase Weapon { get; }
-      valueType:
-      - text: CCSWeaponBase
-        url: SwiftlyS2.Shared.SchemaDefinitions.CCSWeaponBase.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CCSWeaponBase
-    - name: WeaponServices
-      uid: SwiftlyS2.Shared.Events.IOnWeaponServicesCanUseHookEvent.WeaponServices
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesCanUseHookEvent.cs#L12
-      summary: The weapon services.
-      declaration: CCSPlayer_WeaponServices WeaponServices { get; }
-      valueType:
-      - text: CCSPlayer_WeaponServices
-        url: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayer_WeaponServices.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayer_WeaponServices
-    methods:
-    - name: SetResult(bool)
-      uid: SwiftlyS2.Shared.Events.IOnWeaponServicesCanUseHookEvent.SetResult(System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesCanUseHookEvent.cs#L27
-      summary: Intercept and modify the can use result. This will modify the can use result and stop the following hooks and original function.
-      declaration: void SetResult(bool result)
-      parameters:
-      - name: result
-        type:
-        - text: bool
-          url: https://learn.microsoft.com/dotnet/api/system.boolean
-        description: The result to modify.
-  - name: IOnWeaponServicesDropWeaponHook
-    type: Interface
-    uid: SwiftlyS2.Shared.Events.IOnWeaponServicesDropWeaponHook
-    parent: SwiftlyS2.Shared.Events
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesDropWeaponHook.cs#L6
-    declaration: >-
-      [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks instead.")]
-
-      public interface IOnWeaponServicesDropWeaponHook
-    properties:
-    - name: Result
-      uid: SwiftlyS2.Shared.Events.IOnWeaponServicesDropWeaponHook.Result
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesDropWeaponHook.cs#L26
-      summary: The result of the hook.
-      declaration: HookResult Result { get; set; }
-      valueType:
-      - text: HookResult
-        url: SwiftlyS2.Shared.Misc.HookResult.html
-        uid: SwiftlyS2.Shared.Misc.HookResult
-    - name: SwappingWeapon
-      uid: SwiftlyS2.Shared.Events.IOnWeaponServicesDropWeaponHook.SwappingWeapon
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesDropWeaponHook.cs#L21
-      summary: Swapping weapon with one from the ground.
-      declaration: bool SwappingWeapon { get; }
-      valueType:
-      - text: bool
-        url: https://learn.microsoft.com/dotnet/api/system.boolean
-    - name: Weapon
-      uid: SwiftlyS2.Shared.Events.IOnWeaponServicesDropWeaponHook.Weapon
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesDropWeaponHook.cs#L17
-      summary: The weapon.
-      declaration: CBasePlayerWeapon? Weapon { get; }
-      valueType:
-      - text: CBasePlayerWeapon
-        url: SwiftlyS2.Shared.SchemaDefinitions.CBasePlayerWeapon.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CBasePlayerWeapon
-      - '?'
-    - name: WeaponServices
-      uid: SwiftlyS2.Shared.Events.IOnWeaponServicesDropWeaponHook.WeaponServices
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Events/EventParams/IOnWeaponServicesDropWeaponHook.cs#L13
-      summary: The weapon services.
-      declaration: CCSPlayer_WeaponServices WeaponServices { get; }
-      valueType:
-      - text: CCSPlayer_WeaponServices
-        url: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayer_WeaponServices.html
-        uid: SwiftlyS2.Shared.SchemaDefinitions.CCSPlayer_WeaponServices
   - name: KeyKind
     type: Enum
     uid: SwiftlyS2.Shared.Events.KeyKind
