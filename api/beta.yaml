@@ -104974,7 +104974,7 @@ categories:
         description: The index of the string, or null if the string is not found.
     - name: GetOrAddString(string)
       uid: SwiftlyS2.Shared.StringTable.IStringTable.GetOrAddString(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/StringTable/IStringTable.cs#L109
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/StringTable/IStringTable.cs#L117
       summary: Gets the index of the specified string in the string table, or adds it if it does not exist.
       declaration: int GetOrAddString(string str)
       parameters:
@@ -104988,6 +104988,29 @@ categories:
         - text: int
           url: https://learn.microsoft.com/dotnet/api/system.int32
         description: The index of the string, or new index if the string is not found and added.
+    - name: GetOrAddStringUserData(string, StringTableUserData)
+      uid: SwiftlyS2.Shared.StringTable.IStringTable.GetOrAddStringUserData(System.String,SwiftlyS2.Shared.StringTable.StringTableUserData)
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/StringTable/IStringTable.cs#L110
+      summary: Gets the user data of the specified string. If the string does not exist or has no user data, it is added with the given user data.
+      declaration: StringTableOutUserData GetOrAddStringUserData(string str, StringTableUserData userData)
+      parameters:
+      - name: str
+        type:
+        - text: string
+          url: https://learn.microsoft.com/dotnet/api/system.string
+        description: The string to get the user data for.
+      - name: userData
+        type:
+        - text: StringTableUserData
+          url: SwiftlyS2.Shared.StringTable.StringTableUserData.html
+          uid: SwiftlyS2.Shared.StringTable.StringTableUserData
+        description: The user data to add if there is none. Existing user data is never replaced.
+      returns:
+        type:
+        - text: StringTableOutUserData
+          url: SwiftlyS2.Shared.StringTable.StringTableOutUserData.html
+          uid: SwiftlyS2.Shared.StringTable.StringTableOutUserData
+        description: The user data stored for the string. It is invalid if nothing could be stored.
     - name: GetString(int)
       uid: SwiftlyS2.Shared.StringTable.IStringTable.GetString(System.Int32)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/StringTable/IStringTable.cs#L42
@@ -105057,7 +105080,7 @@ categories:
         description: True if the index is valid, false otherwise.
     - name: ReplicateUserData(int, StringTableUserData, in CRecipientFilter)
       uid: SwiftlyS2.Shared.StringTable.IStringTable.ReplicateUserData(System.Int32,SwiftlyS2.Shared.StringTable.StringTableUserData,SwiftlyS2.Shared.Natives.CRecipientFilter@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/StringTable/IStringTable.cs#L117
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/StringTable/IStringTable.cs#L125
       summary: Replicates the user data for the specified string to the specified recipients.
       declaration: void ReplicateUserData(int stringIndex, StringTableUserData userData, in CRecipientFilter filter)
       parameters:
@@ -105080,7 +105103,7 @@ categories:
         description: The recipients to replicate the user data to.
     - name: ReplicateUserData(string, StringTableUserData, in CRecipientFilter)
       uid: SwiftlyS2.Shared.StringTable.IStringTable.ReplicateUserData(System.String,SwiftlyS2.Shared.StringTable.StringTableUserData,SwiftlyS2.Shared.Natives.CRecipientFilter@)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/StringTable/IStringTable.cs#L130
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/StringTable/IStringTable.cs#L138
       summary: Replicates the user data for the specified string to the specified recipients. Notice that the string MUST be already added to the string table BEFORE A FEW TICKS. If the string is not added, the replication will fail. If the string is added only 1-2 ticks ago before this call, the server will overwrites the replicated value.
       declaration: void ReplicateUserData(string str, StringTableUserData userData, in CRecipientFilter filter)
       parameters:
