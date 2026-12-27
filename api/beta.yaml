@@ -51694,7 +51694,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Misc.MurmurHash2
     parent: SwiftlyS2.Shared.Misc
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L5
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L6
     declaration: public static class MurmurHash2
     inherits:
     - text: object
@@ -51702,7 +51702,7 @@ categories:
     methods:
     - name: Hash(byte[], uint)
       uid: SwiftlyS2.Shared.Misc.MurmurHash2.Hash(System.Byte[],System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L10
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L11
       summary: Compute MurmurHash2 (32-bit) of a byte array with an optional seed.
       declaration: public static uint Hash(byte[] data, uint seed = 826366246)
       parameters:
@@ -51723,7 +51723,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: HashLowercaseAscii(ReadOnlySpan<byte>, uint)
       uid: SwiftlyS2.Shared.Misc.MurmurHash2.HashLowercaseAscii(System.ReadOnlySpan{System.Byte},System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L71
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L78
       declaration: public static uint HashLowercaseAscii(ReadOnlySpan<byte> data, uint seed = 826366246)
       parameters:
       - name: data
@@ -51745,7 +51745,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: HashString(string, uint)
       uid: SwiftlyS2.Shared.Misc.MurmurHash2.HashString(System.String,System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L58
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L59
       summary: Convenience method for strings (UTF8).
       declaration: public static uint HashString(string text, uint seed = 826366246)
       parameters:
@@ -51764,7 +51764,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: HashStringLowercase(string, uint)
       uid: SwiftlyS2.Shared.Misc.MurmurHash2.HashStringLowercase(System.String,System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L66
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Misc/MurmurHash2.cs#L70
       summary: Convert a string to lowercase and then hash it.
       declaration: public static uint HashStringLowercase(string text, uint seed = 826366246)
       parameters:
