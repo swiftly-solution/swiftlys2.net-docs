@@ -40086,7 +40086,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Menu.Components.ButtonComponent
     parent: SwiftlyS2.Shared.Menu.Components
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L10
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L12
     summary: A selectable line that runs a callback when activated.
     declaration: 'public class ButtonComponent : TextComponent, IMenuComponent'
     inherits:
@@ -40106,7 +40106,7 @@ categories:
     constructors:
     - name: ButtonComponent(string, Func<MenuActionContext, ValueTask>?, string?)
       uid: SwiftlyS2.Shared.Menu.Components.ButtonComponent.#ctor(System.String,System.Func{SwiftlyS2.Shared.Menu.MenuActionContext,System.Threading.Tasks.ValueTask},System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L18
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L20
       summary: Creates a button.
       declaration: public ButtonComponent(string text = "", Func<MenuActionContext, ValueTask>? onSelect = null, string? id = null)
       parameters:
@@ -40142,7 +40142,7 @@ categories:
     properties:
     - name: CloseOnSelect
       uid: SwiftlyS2.Shared.Menu.Components.ButtonComponent.CloseOnSelect
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L35
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L37
       summary: Whether activating the button also closes the menu.
       declaration: public bool CloseOnSelect { get; set; }
       valueType:
@@ -40150,7 +40150,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: FocusedColor
       uid: SwiftlyS2.Shared.Menu.Components.ButtonComponent.FocusedColor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L40
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L42
       summary: The colour applied when the button is focused, or null to keep <xref href="SwiftlyS2.Shared.Menu.Components.TextComponent.Style" data-throw-if-not-resolved="false"></xref>.
       declaration: public string? FocusedColor { get; set; }
       valueType:
@@ -40159,7 +40159,7 @@ categories:
       - '?'
     - name: IsFocusable
       uid: SwiftlyS2.Shared.Menu.Components.ButtonComponent.IsFocusable
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L25
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L27
       summary: Whether the selection can land on this component.
       declaration: public override bool IsFocusable { get; }
       valueType:
@@ -40168,7 +40168,7 @@ categories:
       remarks: A label can hold the selection like any other body entry, so a menu scrolls past it rather than skipping over it, but it never overrides <xref href="SwiftlyS2.Shared.Menu.MenuComponentBase.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)" data-throw-if-not-resolved="false"></xref> so activating it is always a no-op.
     - name: OnSelect
       uid: SwiftlyS2.Shared.Menu.Components.ButtonComponent.OnSelect
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L30
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L32
       summary: Runs when the button is activated.
       declaration: public Func<MenuActionContext, ValueTask>? OnSelect { get; set; }
       valueType:
@@ -40187,7 +40187,7 @@ categories:
     methods:
     - name: HandleActionAsync(MenuActionContext)
       uid: SwiftlyS2.Shared.Menu.Components.ButtonComponent.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L43
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L45
       summary: Offers an action to this component before the menu handles it.
       declaration: public override ValueTask<bool> HandleActionAsync(MenuActionContext context)
       parameters:
@@ -40209,7 +40209,7 @@ categories:
       remarks: Only the focused component is offered actions. Returning <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> is how a component takes over a key that would otherwise navigate or close the menu.
     - name: ResolveStyle(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.ButtonComponent.ResolveStyle(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L64
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ButtonComponent.cs#L74
       summary: Resolves the style to draw with, accounting for the disabled state.
       declaration: protected override MenuTextStyle ResolveStyle(IMenuComponentRenderContext context)
       parameters:
@@ -44015,7 +44015,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Menu.Components.SubmenuComponent
     parent: SwiftlyS2.Shared.Menu.Components
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L11
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L13
     summary: A selectable line that opens another menu.
     declaration: 'public class SubmenuComponent : TextComponent, IMenuComponent'
     inherits:
@@ -44035,7 +44035,7 @@ categories:
     constructors:
     - name: SubmenuComponent(string, IMenu, string?)
       uid: SwiftlyS2.Shared.Menu.Components.SubmenuComponent.#ctor(System.String,SwiftlyS2.Shared.Menu.IMenu,System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L21
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L23
       summary: Creates a submenu entry from an already built menu.
       declaration: public SubmenuComponent(string text, IMenu submenu, string? id = null)
       parameters:
@@ -44059,7 +44059,7 @@ categories:
         optional: true
     - name: SubmenuComponent(string, Func<IMenuSession, IMenu?>, string?)
       uid: SwiftlyS2.Shared.Menu.Components.SubmenuComponent.#ctor(System.String,System.Func{SwiftlyS2.Shared.Menu.IMenuSession,SwiftlyS2.Shared.Menu.IMenu},System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L30
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L32
       summary: Creates a submenu entry from a factory.
       declaration: public SubmenuComponent(string text, Func<IMenuSession, IMenu?> factory, string? id = null)
       parameters:
@@ -44093,7 +44093,7 @@ categories:
         optional: true
     - name: SubmenuComponent(string, Func<IMenuSession, ValueTask<IMenu?>>, string?)
       uid: SwiftlyS2.Shared.Menu.Components.SubmenuComponent.#ctor(System.String,System.Func{SwiftlyS2.Shared.Menu.IMenuSession,System.Threading.Tasks.ValueTask{SwiftlyS2.Shared.Menu.IMenu}},System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L39
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L41
       summary: Creates a submenu entry from an asynchronous factory.
       declaration: public SubmenuComponent(string text, Func<IMenuSession, ValueTask<IMenu?>> factory, string? id = null)
       parameters:
@@ -44132,7 +44132,7 @@ categories:
     properties:
     - name: FocusedColor
       uid: SwiftlyS2.Shared.Menu.Components.SubmenuComponent.FocusedColor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L51
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L53
       summary: The colour applied when the entry is focused, or null to keep <xref href="SwiftlyS2.Shared.Menu.Components.TextComponent.Style" data-throw-if-not-resolved="false"></xref>.
       declaration: public string? FocusedColor { get; set; }
       valueType:
@@ -44141,7 +44141,7 @@ categories:
       - '?'
     - name: IsFocusable
       uid: SwiftlyS2.Shared.Menu.Components.SubmenuComponent.IsFocusable
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L46
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L48
       summary: Whether the selection can land on this component.
       declaration: public override bool IsFocusable { get; }
       valueType:
@@ -44151,7 +44151,7 @@ categories:
     methods:
     - name: HandleActionAsync(MenuActionContext)
       uid: SwiftlyS2.Shared.Menu.Components.SubmenuComponent.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L54
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L56
       summary: Offers an action to this component before the menu handles it.
       declaration: public override ValueTask<bool> HandleActionAsync(MenuActionContext context)
       parameters:
@@ -44173,7 +44173,7 @@ categories:
       remarks: Only the focused component is offered actions. Returning <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> is how a component takes over a key that would otherwise navigate or close the menu.
     - name: ResolveStyle(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.SubmenuComponent.ResolveStyle(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L79
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/SubmenuComponent.cs#L91
       summary: Resolves the style to draw with, accounting for the disabled state.
       declaration: protected override MenuTextStyle ResolveStyle(IMenuComponentRenderContext context)
       parameters:
@@ -46637,7 +46637,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Menu.MenuComponentBase.MenuActivationState
     parent: SwiftlyS2.Shared.Menu
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L170
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L194
     summary: Per-player activation bookkeeping.
     declaration: protected sealed class MenuComponentBase.MenuActivationState
     inherits:
@@ -46646,7 +46646,7 @@ categories:
     properties:
     - name: IsBusy
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.MenuActivationState.IsBusy
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L175
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L201
       summary: Whether an activation is running right now.
       declaration: public bool IsBusy { get; set; }
       valueType:
@@ -46656,7 +46656,7 @@ categories:
     type: Class
     uid: SwiftlyS2.Shared.Menu.MenuComponentBase
     parent: SwiftlyS2.Shared.Menu
-    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L11
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L13
     summary: The recommended starting point for a component.
     declaration: 'public abstract class MenuComponentBase : IMenuComponent'
     inherits:
@@ -46670,7 +46670,7 @@ categories:
     constructors:
     - name: MenuComponentBase(string?)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.#ctor(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L17
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L19
       summary: Creates a component.
       declaration: protected MenuComponentBase(string? id = null)
       parameters:
@@ -46684,7 +46684,7 @@ categories:
     properties:
     - name: Comment
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.Comment
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L55
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L57
       summary: The hint shown while this component holds the selection, or null for the component's translated default (none for most). An empty string shows nothing.
       declaration: public string? Comment { get; set; }
       valueType:
@@ -46693,7 +46693,7 @@ categories:
       - '?'
     - name: Enabled
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.Enabled
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L36
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L38
       summary: Whether this component accepts actions, for every player.
       declaration: public bool Enabled { get; set; }
       valueType:
@@ -46701,7 +46701,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: EnabledWhen
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.EnabledWhen
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L50
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L52
       summary: Decides interactivity per player, or null to use <xref href="SwiftlyS2.Shared.Menu.MenuComponentBase.Enabled" data-throw-if-not-resolved="false"></xref>.
       declaration: public Func<IMenuSession, bool>? EnabledWhen { get; set; }
       valueType:
@@ -46719,7 +46719,7 @@ categories:
       - '?'
     - name: Id
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.Id
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L23
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L25
       summary: A stable id for this component, unique within its menu.
       declaration: public string Id { get; }
       valueType:
@@ -46727,7 +46727,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: IsFocusable
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.IsFocusable
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L26
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L28
       summary: Whether the selection can land on this component.
       declaration: public virtual bool IsFocusable { get; }
       valueType:
@@ -46735,7 +46735,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: LineCount
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.LineCount
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L63
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L65
       summary: How many lines this component draws.
       declaration: public virtual int LineCount { get; }
       valueType:
@@ -46744,7 +46744,7 @@ categories:
       remarks: 'Used to decide how much of the body fits on one page, without rendering components that will not be shown. It must match what <xref href="SwiftlyS2.Shared.Menu.IMenuComponent.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)" data-throw-if-not-resolved="false"></xref> produces: a <xref href="SwiftlyS2.Shared.Menu.MenuBlankNode" data-throw-if-not-resolved="false"></xref> costs its <xref href="SwiftlyS2.Shared.Menu.MenuBlankNode.Lines" data-throw-if-not-resolved="false"></xref>, a <xref href="SwiftlyS2.Shared.Menu.MenuStackNode" data-throw-if-not-resolved="false"></xref> costs the sum of its children, and everything else costs one. A component that returns a stack has to override this, otherwise it is budgeted as a single line and the page overflows.'
     - name: PlaySound
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.PlaySound
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L60
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L62
       summary: Whether activating this component plays the menu's selection sound.
       declaration: public bool PlaySound { get; set; }
       valueType:
@@ -46752,7 +46752,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: Tag
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.Tag
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L83
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L85
       summary: An arbitrary value carried alongside this component.
       declaration: public object? Tag { get; set; }
       valueType:
@@ -46761,7 +46761,7 @@ categories:
       - '?'
     - name: Validating
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.Validating
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L68
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L70
       summary: Runs before an activation and can cancel it by returning <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
       declaration: public Func<MenuActionContext, ValueTask<bool>>? Validating { get; set; }
       valueType:
@@ -46783,7 +46783,7 @@ categories:
       - '?'
     - name: Visible
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.Visible
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L31
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L33
       summary: Whether this component is shown, for every player.
       declaration: public bool Visible { get; set; }
       valueType:
@@ -46791,7 +46791,7 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: VisibleWhen
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.VisibleWhen
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L45
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L47
       summary: Decides visibility per player, or null to use <xref href="SwiftlyS2.Shared.Menu.MenuComponentBase.Visible" data-throw-if-not-resolved="false"></xref>.
       declaration: public Func<IMenuSession, bool>? VisibleWhen { get; set; }
       valueType:
@@ -46810,7 +46810,7 @@ categories:
       remarks: Evaluated on every frame. This is how one component instance is hidden from some players and not others without holding any per-player state itself.
     - name: WaitingColor
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.WaitingColor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L78
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L80
       summary: The colour applied to <xref href="SwiftlyS2.Shared.Menu.MenuComponentBase.WaitingText" data-throw-if-not-resolved="false"></xref>, or null to keep the normal style.
       declaration: public string? WaitingColor { get; set; }
       valueType:
@@ -46819,7 +46819,7 @@ categories:
       - '?'
     - name: WaitingText
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.WaitingText
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L73
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L75
       summary: The text shown in place of this component's own while an activation is still running, or null for the translated default.
       declaration: public string? WaitingText { get; set; }
       valueType:
@@ -46829,7 +46829,7 @@ categories:
     methods:
     - name: ActivateAsync(MenuActionContext, Func<MenuActionContext, ValueTask>)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.ActivateAsync(SwiftlyS2.Shared.Menu.MenuActionContext,System.Func{SwiftlyS2.Shared.Menu.MenuActionContext,System.Threading.Tasks.ValueTask})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L127
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L129
       summary: Runs an activation through the shared pipeline.
       declaration: protected ValueTask<bool> ActivateAsync(MenuActionContext context, Func<MenuActionContext, ValueTask> body)
       parameters:
@@ -46865,7 +46865,7 @@ categories:
       remarks: Refuses when the component is disabled or a previous activation for the same player is still running, then consults <xref href="SwiftlyS2.Shared.Menu.MenuComponentBase.Validating" data-throw-if-not-resolved="false"></xref>. While <code class="paramref">body</code> runs the component draws <xref href="SwiftlyS2.Shared.Menu.MenuComponentBase.WaitingText" data-throw-if-not-resolved="false"></xref>, so a slow callback cannot be triggered twice.
     - name: GetHint(IMenuSession, Func<string, string>)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.GetHint(SwiftlyS2.Shared.Menu.IMenuSession,System.Func{System.String,System.String})
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L92
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L94
       summary: Produces the hint shown while this component holds the selection.
       declaration: public virtual string? GetHint(IMenuSession session, Func<string, string> translate)
       parameters:
@@ -46897,7 +46897,7 @@ categories:
       remarks: Use this for a per-entry explanation, or to advertise keys the component takes over through <xref href="SwiftlyS2.Shared.Menu.IMenuComponent.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)" data-throw-if-not-resolved="false"></xref>.
     - name: GetWaitingText(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.GetWaitingText(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L114
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L116
       summary: 'The text to draw while busy: <xref href="SwiftlyS2.Shared.Menu.MenuComponentBase.WaitingText" data-throw-if-not-resolved="false"></xref>, or the translated default when it is null.'
       declaration: protected string GetWaitingText(IMenuComponentRenderContext context)
       parameters:
@@ -46913,7 +46913,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.string
     - name: HandleActionAsync(MenuActionContext)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L101
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L103
       summary: Offers an action to this component before the menu handles it.
       declaration: public virtual ValueTask<bool> HandleActionAsync(MenuActionContext context)
       parameters:
@@ -46935,7 +46935,7 @@ categories:
       remarks: Only the focused component is offered actions. Returning <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> is how a component takes over a key that would otherwise navigate or close the menu.
     - name: IsBusy(IMenuSession)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.IsBusy(SwiftlyS2.Shared.Menu.IMenuSession)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L108
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L110
       summary: Whether an activation started by this player is still running.
       declaration: protected bool IsBusy(IMenuSession session)
       parameters:
@@ -46952,7 +46952,7 @@ categories:
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> while the previous activation has not finished.
     - name: IsEnabled(IMenuSession)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.IsEnabled(SwiftlyS2.Shared.Menu.IMenuSession)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L89
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L91
       summary: Whether this component can be interacted with by a player.
       declaration: public virtual bool IsEnabled(IMenuSession session)
       parameters:
@@ -46969,7 +46969,7 @@ categories:
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the component accepts actions.
     - name: IsVisible(IMenuSession)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.IsVisible(SwiftlyS2.Shared.Menu.IMenuSession)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L86
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L88
       summary: Whether this component is shown to a player.
       declaration: public virtual bool IsVisible(IMenuSession session)
       parameters:
@@ -46986,7 +46986,7 @@ categories:
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the component should be drawn.
     - name: Matches(MenuActionContext, MenuActionId)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.Matches(SwiftlyS2.Shared.Menu.MenuActionContext,SwiftlyS2.Shared.Menu.MenuActionId)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L164
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L188
       summary: Whether an action matches a built-in or declared action by name.
       declaration: protected static bool Matches(MenuActionContext context, MenuActionId action)
       parameters:
@@ -47009,7 +47009,7 @@ categories:
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the names match.
     - name: NeedsRedraw(IMenuSession, DateTime)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.NeedsRedraw(SwiftlyS2.Shared.Menu.IMenuSession,System.DateTime)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L95
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L97
       summary: Whether this component needs a new frame even though nothing invalidated the session.
       declaration: public virtual bool NeedsRedraw(IMenuSession session, DateTime now)
       parameters:
@@ -47032,7 +47032,7 @@ categories:
       remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
     - name: Render(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L98
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L100
       summary: Produces this component's renderer-agnostic output.
       declaration: public abstract MenuNode Render(IMenuComponentRenderContext context)
       parameters:
