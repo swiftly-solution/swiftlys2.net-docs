@@ -73867,11 +73867,11 @@ categories:
     constructors:
     - name: SoundEvent()
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.#ctor
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L77
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L82
       declaration: public SoundEvent()
     - name: SoundEvent(string, float, float)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.#ctor(System.String,System.Single,System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L85
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L90
       declaration: public SoundEvent(string name, float volume = 1, float pitch = 1)
       parameters:
       - name: name
@@ -73898,14 +73898,14 @@ categories:
         url: https://learn.microsoft.com/dotnet/api/system.string
     - name: Pitch
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.Pitch
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L66
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L71
       declaration: public float Pitch { get; set; }
       valueType:
       - text: float
         url: https://learn.microsoft.com/dotnet/api/system.single
     - name: Recipients
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.Recipients
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L73
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L78
       declaration: public ref CRecipientFilter Recipients { get; }
       valueType:
       - text: CRecipientFilter
@@ -73913,14 +73913,14 @@ categories:
         uid: SwiftlyS2.Shared.Natives.CRecipientFilter
     - name: SourceEntityIndex
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.SourceEntityIndex
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L59
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L64
       declaration: public int SourceEntityIndex { get; set; }
       valueType:
       - text: int
         url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: Volume
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.Volume
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L61
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L66
       declaration: public float Volume { get; set; }
       valueType:
       - text: float
@@ -73928,12 +73928,12 @@ categories:
     methods:
     - name: Dispose()
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.Dispose
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L252
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L270
       summary: Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
       declaration: public void Dispose()
     - name: Emit()
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.Emit
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L216
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L234
       declaration: >-
         [ThreadUnsafe]
 
@@ -73944,7 +73944,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: EmitAsync()
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.EmitAsync
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L247
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L265
       declaration: public Task<uint> EmitAsync()
       returns:
         type:
@@ -73956,7 +73956,7 @@ categories:
         - '>'
     - name: GetBool(string)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.GetBool(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L106
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L110
       declaration: public bool GetBool(string fieldName)
       parameters:
       - name: fieldName
@@ -73969,7 +73969,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: GetFloat(string)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.GetFloat(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L149
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L150
       declaration: public float GetFloat(string fieldName)
       parameters:
       - name: fieldName
@@ -73982,7 +73982,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.single
     - name: GetFloat3(string)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.GetFloat3(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L172
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L190
       declaration: public Vector GetFloat3(string fieldName)
       parameters:
       - name: fieldName
@@ -73996,7 +73996,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.Vector
     - name: GetInt32(string)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.GetInt32(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L119
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L122
       declaration: public int GetInt32(string fieldName)
       parameters:
       - name: fieldName
@@ -74009,7 +74009,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: GetUInt32(string)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.GetUInt32(System.String)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L134
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L136
       declaration: public uint GetUInt32(string fieldName)
       parameters:
       - name: fieldName
@@ -74022,7 +74022,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.uint32
     - name: SetBool(string, bool)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.SetBool(System.String,System.Boolean)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L98
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L103
       declaration: public void SetBool(string fieldName, bool value)
       parameters:
       - name: fieldName
@@ -74035,7 +74035,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.boolean
     - name: SetFloat(string, float)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.SetFloat(System.String,System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L141
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L143
       declaration: public void SetFloat(string fieldName, float value)
       parameters:
       - name: fieldName
@@ -74048,7 +74048,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.single
     - name: SetFloat3(string, float, float, float)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.SetFloat3(System.String,System.Single,System.Single,System.Single)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L156
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L157
       declaration: public void SetFloat3(string fieldName, float x, float y, float z)
       parameters:
       - name: fieldName
@@ -74069,7 +74069,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.single
     - name: SetFloat3(string, Vector)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.SetFloat3(System.String,SwiftlyS2.Shared.Natives.Vector)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L161
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L162
       declaration: public void SetFloat3(string fieldName, Vector vec)
       parameters:
       - name: fieldName
@@ -74083,7 +74083,7 @@ categories:
           uid: SwiftlyS2.Shared.Natives.Vector
     - name: SetInt32(string, int)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.SetInt32(System.String,System.Int32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L111
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L115
       declaration: public void SetInt32(string fieldName, int value)
       parameters:
       - name: fieldName
@@ -74096,7 +74096,7 @@ categories:
           url: https://learn.microsoft.com/dotnet/api/system.int32
     - name: SetSourceEntity(CEntityInstance)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.SetSourceEntity(SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L93
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L98
       declaration: public void SetSourceEntity(CEntityInstance entity)
       parameters:
       - name: entity
@@ -74106,7 +74106,7 @@ categories:
           uid: SwiftlyS2.Shared.SchemaDefinitions.CEntityInstance
     - name: SetUInt32(string, uint)
       uid: SwiftlyS2.Shared.Sounds.SoundEvent.SetUInt32(System.String,System.UInt32)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L126
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Sounds/SoundEvent.cs#L129
       declaration: public void SetUInt32(string fieldName, uint value)
       parameters:
       - name: fieldName
