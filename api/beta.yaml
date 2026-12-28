@@ -57408,6 +57408,62 @@ categories:
         - text: CUtlSymbolLarge
           url: SwiftlyS2.Shared.Natives.CUtlSymbolLarge.html
           uid: SwiftlyS2.Shared.Natives.CUtlSymbolLarge
+  - name: CUtlVector`1.Enumerator
+    type: Struct
+    uid: SwiftlyS2.Shared.Natives.CUtlVector`1.Enumerator
+    parent: SwiftlyS2.Shared.Natives
+    sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CUtlVector.cs#L250
+    declaration: 'public struct CUtlVector<T>.Enumerator : IEnumerator<T>, IEnumerator, IDisposable'
+    implements:
+    - text: IEnumerator<T>
+      url: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1
+    - text: IEnumerator
+      url: https://learn.microsoft.com/dotnet/api/system.collections.ienumerator
+    - text: IDisposable
+      url: https://learn.microsoft.com/dotnet/api/system.idisposable
+    properties:
+    - name: Current
+      uid: SwiftlyS2.Shared.Natives.CUtlVector`1.Enumerator.Current
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CUtlVector.cs#L263
+      summary: Gets the element in the collection at the current position of the enumerator.
+      declaration: public readonly T Current { get; }
+      valueType:
+      - T
+    methods:
+    - name: Dispose()
+      uid: SwiftlyS2.Shared.Natives.CUtlVector`1.Enumerator.Dispose
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CUtlVector.cs#L281
+      summary: Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+      declaration: public readonly void Dispose()
+    - name: MoveNext()
+      uid: SwiftlyS2.Shared.Natives.CUtlVector`1.Enumerator.MoveNext
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CUtlVector.cs#L267
+      summary: Advances the enumerator to the next element of the collection.
+      declaration: public bool MoveNext()
+      returns:
+        type:
+        - text: bool
+          url: https://learn.microsoft.com/dotnet/api/system.boolean
+        description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the enumerator was successfully advanced to the next element; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> if the enumerator has passed the end of the collection.
+      exceptions:
+      - type:
+        - text: InvalidOperationException
+          url: https://learn.microsoft.com/dotnet/api/system.invalidoperationexception
+        description: The collection was modified after the enumerator was created.
+    - name: Reset()
+      uid: SwiftlyS2.Shared.Natives.CUtlVector`1.Enumerator.Reset
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CUtlVector.cs#L275
+      summary: Sets the enumerator to its initial position, which is before the first element in the collection.
+      declaration: public void Reset()
+      exceptions:
+      - type:
+        - text: InvalidOperationException
+          url: https://learn.microsoft.com/dotnet/api/system.invalidoperationexception
+        description: The collection was modified after the enumerator was created.
+      - type:
+        - text: NotSupportedException
+          url: https://learn.microsoft.com/dotnet/api/system.notsupportedexception
+        description: The enumerator does not support being reset.
   - name: CUtlVector`1
     type: Struct
     uid: SwiftlyS2.Shared.Natives.CUtlVector`1
@@ -57621,16 +57677,19 @@ categories:
     - name: GetEnumerator()
       uid: SwiftlyS2.Shared.Natives.CUtlVector`1.GetEnumerator
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CUtlVector.cs#L244
-      summary: Returns an enumerator that iterates through the collection.
-      declaration: public IEnumerator<T> GetEnumerator()
+      declaration: public CUtlVector<T>.Enumerator GetEnumerator()
       returns:
         type:
-        - text: IEnumerator
-          url: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1
+        - text: CUtlVector
+          url: SwiftlyS2.Shared.Natives.CUtlVector-1.html
+          uid: SwiftlyS2.Shared.Natives.CUtlVector-1
         - <
         - T
         - '>'
-        description: An enumerator that can be used to iterate through the collection.
+        - .
+        - text: Enumerator
+          url: SwiftlyS2.Shared.Natives.CUtlVector-1.Enumerator.html
+          uid: SwiftlyS2.Shared.Natives.CUtlVector-1.Enumerator
     - name: GrowVector(int)
       uid: SwiftlyS2.Shared.Natives.CUtlVector`1.GrowVector(System.Int32)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Natives/Structs/CUtlVector.cs#L72
