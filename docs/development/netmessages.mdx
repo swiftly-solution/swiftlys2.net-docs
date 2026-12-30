@@ -223,7 +223,7 @@ private HookResult OnServerSound(CMsgSosStartSoundEvent msg)
 }
 ```
 
-Every field type follows the same naming pattern: `Set<Type>(fieldName, value)` writes, `Get<Type>(fieldName)` reads, `Add<Type>(fieldName, value)` appends to a repeated field, and `SetRepeated<Type>(fieldName, index, value)` / `GetRepeated<Type>(fieldName, index)` address an element by index:
+Every field type follows the same naming pattern: `Set<Type>(fieldName, value)` writes, `Get<Type>(fieldName)` reads, `Add<Type>(fieldName, value)` appends to a repeated field, and `SetRepeated<Type>(fieldName, index, value)` / `GetRepeated<Type>(fieldName, index)` address an element by index - each of them also has an `int fieldNumber` overload (see [Field Numbers](#field-numbers) below):
 
 | Field type | `<Type>` suffix |
 | ---------- | --------------- |
@@ -270,13 +270,15 @@ msg.Accessor.Clear(); // reset every field on the message
 The remaining members cover nested messages and untyped values:
 
 - `GetNestedMessage(fieldName)`, `GetRepeatedNestedMessage(fieldName, index)` and `AddNestedMessage(fieldName)` return a native pointer (`nint`) to a nested message - wrap it in a typed message again with <ApiRef name="Helper" member="AsProtobuf" />, `Helper.AsProtobuf<T>(nint ptr, bool manuallyAllocated)` (`T : ITypedProtobuf<T>`), where `manuallyAllocated` tells the wrapper whether it owns the pointer (`true` for a message you allocated yourself, `false` for one borrowed from the game).
+- <ApiRef name="IProtobufAccessor" member="FindFieldIndexByName" /> resolves a field name to the protobuf field number taken by the `int fieldNumber` overloads - see [Field Numbers](#field-numbers).
 - `HasField(fieldName)` checks for presence, `GetRepeatedFieldSize(fieldName)` counts the elements of a repeated field, `ClearRepeatedField(fieldName)` empties one repeated field and `Clear()` resets the whole message.
 - Generic `Set<T>(fieldName, value)`/`Get<T>(fieldName)`, `Add<T>(fieldName, value)` and `SetRepeated<T>(fieldName, index, value)`/`GetRepeated<T>(fieldName, index)` overloads are available alongside the typed helpers.
 
-Every member of <ApiRef name="IProtobufAccessor" /> - the accessor is also an <ApiRef name="INativeHandle" />, so `IsValid`, `Address` and `DangerouslySetAddress(IntPtr)` are available on it:
+Every member of <ApiRef name="IProtobufAccessor" /> - the accessor is also an <ApiRef name="INativeHandle" />, so `IsValid`, `Address` and `DangerouslySetAddress(IntPtr)` are available on it. Except for `Clear()` and `FindFieldIndexByName`, every member below also has an `int fieldNumber` overload taking the field number in place of the field name - see [Field Numbers](#field-numbers):
 
 | Member                                                                         | Signature                                                                                     | Returns                              |
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------ |
+| <ApiRef name="IProtobufAccessor" member="FindFieldIndexByName" />               | `int FindFieldIndexByName(string fieldName)`                                                  | the field number, or `-1` if the message has no such field |
 | <ApiRef name="IProtobufAccessor" member="HasField" />                           | `bool HasField(string fieldName)`                                                             | whether the field is present         |
 | `Set<Type>`, `Get<Type>`, `Add<Type>`, `SetRepeated<Type>`, `GetRepeated<Type>` | per the suffix table above: `(fieldName, value)`, `(fieldName, index, value)` or `(fieldName)` | the field value (`Get*` only)        |
 | <ApiRef name="IProtobufAccessor" member="GetNestedMessage" />                   | `nint GetNestedMessage(string fieldName)`                                                     | pointer to the nested message        |
@@ -286,6 +288,22 @@ Every member of <ApiRef name="IProtobufAccessor" /> - the accessor is also an <A
 | <ApiRef name="IProtobufAccessor" member="ClearRepeatedField" />                 | `void ClearRepeatedField(string fieldName)`                                                   | -                                    |
 | <ApiRef name="IProtobufAccessor" member="Clear" />                              | `void Clear()`                                                                                | -                                    |
 | `Set<T>`, `Get<T>`, `Add<T>`, `SetRepeated<T>`, `GetRepeated<T>`                | `Set<T>(string fieldName, T value)`, `Get<T>(string fieldName)` and the indexed/repeated forms | the field value (`Get*` only)        |
+
+### Field Numbers
+
+Every field method comes in two flavors: `string fieldName`, which resolves the name on every call, and `int fieldNumber`, which takes the protobuf field number so nothing is looked up by name. <ApiRef name="IProtobufAccessor" member="FindFieldIndexByName" /> turns a name into that number:
+
+```csharp
+// resolve the number once, then reuse it
+int soundHash = msg.Accessor.FindFieldIndexByName("soundevent_hash");
+
+uint hash = msg.Accessor.GetUInt32(soundHash);
+bool hasHash = msg.Accessor.HasField(soundHash);
+```
+
+The number is the field number declared in the `.proto` file, not the position of the field in the message, and it is stable for a given message type - so compute it once (for example in a `static readonly` field of your plugin) and reuse it on every message of that type. Field names are case-sensitive.
+
+`FindFieldIndexByName` returns `-1` when the message has no such field; using `-1` as a key reads default values and ignores writes. A field number belongs to one message type - the same name can have a different number in another message, so only reuse a number on accessors of the same message type.
 
 ## Reference
 
@@ -321,7 +339,7 @@ Members a generated message type carries, through <ApiRef name="INetMessage`1" /
 | <ApiRef name="INetMessage`1" member="Send" />              | `void`                      | sends with the current recipient filter            |
 | `SendToAllPlayers()`                                      | `void`                      | sends to every player                              |
 | `SendToPlayer(int playerId)`                              | `void`                      | sends to one player slot                           |
-| <ApiRef name="ITypedProtobuf`1" member="Accessor" />       | <ApiRef name="IProtobufAccessor" /> | field-based access by protobuf field name   |
+| <ApiRef name="ITypedProtobuf`1" member="Accessor" />       | <ApiRef name="IProtobufAccessor" /> | field-based access by protobuf field name or number |
 | `IsValid`, `Address`                                      | `bool`, `IntPtr`            | from <ApiRef name="INativeHandle" />               |
 | `DangerouslySetAddress(IntPtr)`                           | `void`                      | from <ApiRef name="INativeHandle" />               |
 | `Dispose()`                                               | `void`                      | releases a message created with `Create<T>()`      |

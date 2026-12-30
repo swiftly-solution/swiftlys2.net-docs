@@ -26,7 +26,7 @@ finally
 
 Neither method returns anything - `StartRecording` gives you no scope, handle or token, so the name is the only thing tying a start call to its stop call.
 
-A duration you already measured is profiled the same way: wrap the measured work in the pair instead of passing a number, and use the outer measurement only for your own logging if you need it.
+The recorded duration is the time between the `StartRecording` and `StopRecording` call, so wrap only the work you want measured and keep anything else outside the pair.
 
 ## Profiling Sub-Operations
 
@@ -59,7 +59,13 @@ Avoid generic names like `Operation` or `Process` - they make hot spots hard to 
 
 ## Reading Results
 
-The service only writes. <ApiRef name="IContextedProfilerService" /> has no member that returns a recording, a duration, a snapshot of the collected metrics or any current state - both members return `void` - so a plugin can't read back what it recorded through this API. Recording names are therefore write-only keys: keep them in a consistent naming scheme and consume the results outside the plugin API.
+The service only writes. <ApiRef name="IContextedProfilerService" /> has no member that returns a recording, a duration, a snapshot of the collected metrics or any current state - both members return `void` - so a plugin can't read back what it recorded through this API.
+
+Recording of native and managed events, and reading the results, is controlled from the server console instead. The `sw profiler` commands start and stop the recording and are where the profiler is queried - see [Core Commands](/docs/resources/core-commands).
+
+Recording names are therefore write-only keys: keep them in a consistent naming scheme so console entries can be traced back to the code that recorded them.
+
+Profiling itself is enabled on startup with the `ProfilerLevel` key - see [Core Configuration](/docs/resources/core-config).
 
 ## Members
 
@@ -78,4 +84,4 @@ The service only writes. <ApiRef name="IContextedProfilerService" /> has no memb
 
 ## Reference
 
-See <ApiRef name="ISwiftlyCore" /> for the full service list, and [Swiftly Core](/docs/development/swiftly-core) for the other core services.
+See <ApiRef name="ISwiftlyCore" /> for the full service list, [Swiftly Core](/docs/development/swiftly-core) for the other core services, and [Core Commands](/docs/resources/core-commands) for the `sw profiler` commands.

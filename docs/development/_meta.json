@@ -73,5 +73,14 @@
     },
     "extensions": {
         "page": "extensions.mdx"
+    },
+    "gamedata": {
+        "page": "gamedata.mdx"
+    },
+    "atomics": {
+        "page": "atomics.mdx"
+    },
+    "string-tables": {
+        "page": "string-tables.mdx"
     }
 }

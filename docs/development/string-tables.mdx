@@ -1,0 +1,206 @@
+---
+title: String Tables
+---
+
+`Core.StringTable` (<ApiRef name="IStringTableService" />) reaches the game's string tables - the engine's named lists of strings, where each entry can carry a block of user data. Tables are looked up by name or ID and come back as <ApiRef name="IStringTable" />; user data is written as <ApiRef name="StringTableUserData" /> and read back as <ApiRef name="StringTableOutUserData" />. Everything on this page lives in the `SwiftlyS2.Shared.StringTable` namespace.
+
+## Finding a String Table
+
+```csharp
+using SwiftlyS2.Shared.StringTable;
+
+IStringTable? table = Core.StringTable.FindTable("UserMessages");
+if (table == null)
+{
+    Core.Logger.LogWarning("String table not found");
+    return;
+}
+
+// or by ID, e.g. the ID of a table you already hold
+IStringTable? byId = Core.StringTable.FindTableById(table.TableId);
+```
+
+| Member                                              | Signature                             | Returns                                                     |
+| --------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------- |
+| <ApiRef name="IStringTableService" member="FindTable" />     | `IStringTable? FindTable(string tableName)` | the table, or `null` when no table has that name   |
+| <ApiRef name="IStringTableService" member="FindTableById" /> | `IStringTable? FindTableById(int tableId)`  | the table, or `null` when no table has that ID     |
+
+Both return `null` when nothing matches, so a table lookup is always a null check before use.
+
+<Callout type="info">
+    `Core.StringTable` is not registered by `services.AddSwiftly(Core)`, so a
+    helper class that takes <ApiRef name="IStringTableService" /> in its
+    constructor needs it added with `services.AddSingleton(Core.StringTable)` -
+    see [Swiftly Core](/docs/development/swiftly-core).
+</Callout>
+
+## Table Properties
+
+```csharp
+string name = table.TableName;
+int id = table.TableId;
+int count = table.NumStrings;
+```
+
+| Member        | Signature           | Notes                                     |
+| ------------- | ------------------- | ----------------------------------------- |
+| `TableName`   | `string { get; }`   | the name of the string table              |
+| `TableId`     | `int { get; }`      | the ID of the string table                |
+| `NumStrings`  | `int { get; }`      | how many strings the table currently has  |
+
+## Strings and Indices
+
+Every entry has an index, and a string can be resolved to its index and back:
+
+```csharp
+int? index = table.FindStringIndex("some_string");
+if (index is not int i) return;
+
+if (!table.IsStringIndexValid(i)) return;
+
+string? str = table.GetString(i);
+```
+
+| Member                                              | Signature                     | Returns                                                            |
+| --------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------- |
+| <ApiRef name="IStringTable" member="FindStringIndex" />     | `int? FindStringIndex(string str)` | the index of the string, or `null` when the string is not in the table |
+| <ApiRef name="IStringTable" member="IsStringIndexValid" />  | `bool IsStringIndexValid(int index)` | whether `index` refers to an entry in the table              |
+| <ApiRef name="IStringTable" member="GetString" />           | `string? GetString(int index)`     | the string at `index`, or `null` when the index is invalid      |
+
+<ApiRef name="IStringTable" member="GetOrAddString" /> (`int GetOrAddString(string str)`) returns the index of the string, adding the string to the table when it is not there yet - the returned index is the existing or the newly assigned one:
+
+```csharp
+int idx = table.GetOrAddString("some_string");
+```
+
+## Reading User Data
+
+Each entry may have user data attached. Reads come in two shapes - by index and by string - and each shape exists as a `TryGet` and a plain `Get`:
+
+```csharp
+if (table.TryGetStringUserData(i, out StringTableOutUserData byIndex) && byIndex.IsValid)
+{
+    Console.WriteLine(byIndex.AsString());
+}
+
+StringTableOutUserData byString = table.GetStringUserData("some_string");
+if (byString.IsValid)
+{
+    ReadOnlySpan<byte> raw = byString.AsRaw();
+    string text = byString.AsString(); // UTF-8 decoded
+}
+```
+
+| Member                                                     | Signature                                                            | Notes                                                                    |
+| ---------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| <ApiRef name="IStringTable" member="TryGetStringUserData" /> | `bool TryGetStringUserData(int index, out StringTableOutUserData result)` | `true` when the user data was retrieved; `result` is invalid otherwise |
+| <ApiRef name="IStringTable" member="TryGetStringUserData" /> | `bool TryGetStringUserData(string str, out StringTableOutUserData result)` | `true` when the user data was retrieved; `result` is invalid otherwise |
+| <ApiRef name="IStringTable" member="GetStringUserData" />    | `StringTableOutUserData GetStringUserData(int index)`                 | the user data, or an invalid value when the index is invalid              |
+| <ApiRef name="IStringTable" member="GetStringUserData" />    | `StringTableOutUserData GetStringUserData(string str)`                | the user data, or an invalid value when the string is not in the table    |
+
+Always check `IsValid` before using the result - the `Get*` overloads don't throw for an unknown index or string, they hand back an invalid value. `AsString()` and `AsRaw()` do throw `InvalidOperationException` when the value is invalid.
+
+## Writing User Data
+
+```csharp
+table.SetStringUserData(i, StringTableUserData.FromString("hello"));
+table.SetStringUserData("some_string", StringTableUserData.FromRaw(new byte[] { 1, 2, 3 }));
+
+// keep whatever is already stored: only write when the entry has no user data yet
+table.SetStringUserData("some_string", StringTableUserData.FromString("hello"), forceOverride: false);
+```
+
+| Member                                                             | Signature                                                                                  | Notes                                                                |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| <ApiRef name="IStringTable" member="SetStringUserData" />           | `bool SetStringUserData(int index, StringTableUserData userData, bool forceOverride = true)` | throws `ArgumentException` when the index is invalid                 |
+| <ApiRef name="IStringTable" member="SetStringUserData" />           | `bool SetStringUserData(string str, StringTableUserData userData, bool forceOverride = true)` | throws `ArgumentException` when the string is not in the table       |
+| <ApiRef name="IStringTable" member="SetOrAddStringUserData" />      | `bool SetOrAddStringUserData(string str, StringTableUserData userData, bool forceOverride = true)` | adds the string to the table first when it is not there yet   |
+
+`forceOverride` defaults to `true`, so a plain call replaces user data that is already stored. Passing `forceOverride: false` keeps the existing user data and the call reports `false` because nothing was written. All three return `true` when the user data was set (or the string was added and set), `false` otherwise. Unlike the two `SetStringUserData` overloads, `SetOrAddStringUserData` does not throw for an unknown string - it adds it.
+
+### Getting or Adding Without Replacing
+
+<ApiRef name="IStringTable" member="GetOrAddStringUserData" /> (`StringTableOutUserData GetOrAddStringUserData(string str, StringTableUserData userData)`) is the add-if-absent variant: if the string is missing from the table it is added, and if it has no user data the `userData` you passed is stored - in both cases the user data now stored for the string is returned.
+
+```csharp
+StringTableOutUserData data = table.GetOrAddStringUserData(
+    "some_string",
+    StringTableUserData.FromString("default"));
+
+if (data.IsValid)
+{
+    Core.Logger.LogInformation("user data: {Data}", data.AsString());
+}
+```
+
+Existing user data is never replaced by this call - when the string already has user data, that is what comes back and the value you passed is ignored. The returned value is invalid if nothing could be stored, so check `IsValid` before reading it. Use `SetStringUserData`/`SetOrAddStringUserData` when you want to overwrite.
+
+## User Data Types
+
+Both user data types are `readonly ref struct`s with no public constructor - build <ApiRef name="StringTableUserData" /> through its static factories and take <ApiRef name="StringTableOutUserData" /> from the table.
+
+| Factory                                                        | Signature                                        | Notes                                                              |
+| -------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------- |
+| <ApiRef name="StringTableUserData" member="FromString" />        | `static StringTableUserData FromString(string str)` | UTF-8 bytes of `str` followed by a `\0` terminator                |
+| <ApiRef name="StringTableUserData" member="FromRaw" />           | `static StringTableUserData FromRaw(byte[] data)`   | the bytes exactly as passed                                        |
+| <ApiRef name="StringTableUserData" member="FromRaw" />           | `static StringTableUserData FromRaw(ReadOnlySpan<byte> data)` | the bytes exactly as passed                              |
+
+`StringTableUserData` is write-only: there is no way to read the payload back from it, so read through `GetStringUserData`/`TryGetStringUserData` instead.
+
+| Member                                                        | Signature                          | Notes                                                                                       |
+| ------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------- |
+| `IsValid`                                                     | `bool { get; }`                    | whether the value holds user data                                                             |
+| <ApiRef name="StringTableOutUserData" member="AsString" />     | `string AsString()`                | UTF-8 decoded payload; throws `InvalidOperationException` when `IsValid` is `false`           |
+| <ApiRef name="StringTableOutUserData" member="AsRaw" />        | `ReadOnlySpan<byte> AsRaw()`       | the raw bytes; throws `InvalidOperationException` when `IsValid` is `false`                   |
+
+Because `FromString` appends the `\0` terminator, `AsString()` on data written with `FromString` returns your text followed by a `\0` character - trim it (`TrimEnd('\0')`) when you compare against a plain string.
+
+<Callout type="info">
+    Both types are `readonly ref struct`s, so they live on the stack only.
+    Create them where you use them - they cannot be stored in fields, arrays or
+    collections, and cannot be captured by a lambda or across an `await`.
+</Callout>
+
+## Replicating User Data
+
+<ApiRef name="IStringTable" member="ReplicateUserData" /> sends user data to the given recipients, addressed by index or by string and taking a <ApiRef name="CRecipientFilter" /> by `in` reference:
+
+```csharp
+CRecipientFilter filter = CRecipientFilter.FromSingle(player.Slot);
+table.ReplicateUserData(i, StringTableUserData.FromString("hello"), filter);
+table.ReplicateUserData("some_string", StringTableUserData.FromString("hello"), filter);
+```
+
+| Member                                                                | Signature                                                                                   | Notes                                                            |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| <ApiRef name="IStringTable" member="ReplicateUserData" />              | `void ReplicateUserData(int stringIndex, StringTableUserData userData, in CRecipientFilter filter)` | `filter` is the set of recipients                        |
+| <ApiRef name="IStringTable" member="ReplicateUserData" />              | `void ReplicateUserData(string str, StringTableUserData userData, in CRecipientFilter filter)`     | throws `ArgumentException` when the string is not in the table |
+
+<Callout type="warning">
+    The string must already be in the table a few ticks before you replicate.
+    Replicating for a string that is not in the table fails, and a string added
+    only 1-2 ticks before the call gets its replicated value overwritten by the
+    server.
+</Callout>
+
+`CRecipientFilter` (`SwiftlyS2.Shared.Natives`) is the same filter used by net messages and sound events - `AddAllPlayers()`, `AddRecipient(slot)`, or one of its static factories such as `FromSingle`/`FromPlayers`. See [Network Messages](/docs/development/netmessages) for its full member list.
+
+## Members at a Glance
+
+| Member                                                       | Signature                                                                                     | Notes                                                             |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| <ApiRef name="IStringTableService" member="FindTable" />      | `IStringTable? FindTable(string tableName)`                                                    | `null` when no table has that name                                 |
+| <ApiRef name="IStringTableService" member="FindTableById" />  | `IStringTable? FindTableById(int tableId)`                                                     | `null` when no table has that ID                                   |
+| `TableName` / `TableId` / `NumStrings`                        | `string`, `int`, `int` get-only properties                                                     | table metadata                                                     |
+| `FindStringIndex`                                             | `int? FindStringIndex(string str)`                                                             | `null` when the string is not in the table                        |
+| `IsStringIndexValid`                                          | `bool IsStringIndexValid(int index)`                                                           | whether the index refers to an entry                               |
+| `GetString`                                                   | `string? GetString(int index)`                                                                 | `null` when the index is invalid                                   |
+| `GetOrAddString`                                              | `int GetOrAddString(string str)`                                                               | adds the string when missing, returns its index                    |
+| `TryGetStringUserData`                                        | `bool TryGetStringUserData(int index, out StringTableOutUserData result)`, `bool TryGetStringUserData(string str, out StringTableOutUserData result)` | `result` is invalid on failure |
+| `GetStringUserData`                                           | `StringTableOutUserData GetStringUserData(int index)`, `StringTableOutUserData GetStringUserData(string str)` | returns an invalid value when nothing is found |
+| `SetStringUserData`                                           | `bool SetStringUserData(int index, StringTableUserData userData, bool forceOverride = true)`, `bool SetStringUserData(string str, StringTableUserData userData, bool forceOverride = true)` | throws `ArgumentException` for an invalid index / unknown string |
+| `SetOrAddStringUserData`                                      | `bool SetOrAddStringUserData(string str, StringTableUserData userData, bool forceOverride = true)` | adds the string when missing                                       |
+| `GetOrAddStringUserData`                                      | `StringTableOutUserData GetOrAddStringUserData(string str, StringTableUserData userData)`       | returns the stored data; never replaces existing user data         |
+| `ReplicateUserData`                                           | `void ReplicateUserData(int stringIndex, StringTableUserData userData, in CRecipientFilter filter)`, `void ReplicateUserData(string str, StringTableUserData userData, in CRecipientFilter filter)` | string must already be in the table a few ticks earlier |
+| `StringTableUserData.FromString` / `FromRaw`                  | `static StringTableUserData FromString(string str)`, `static StringTableUserData FromRaw(byte[] data)`, `static StringTableUserData FromRaw(ReadOnlySpan<byte> data)` | payload factories; `FromString` appends `\0` |
+| `StringTableOutUserData`                                      | `bool IsValid { get; }`, `string AsString()`, `ReadOnlySpan<byte> AsRaw()`                      | check `IsValid` first; the readers throw when invalid              |

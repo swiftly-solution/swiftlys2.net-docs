@@ -64,6 +64,8 @@ Attributes either carry their configuration as constructor arguments (`[Command]
 | <ApiRef name="EntityOutputHandlerAttribute" /> / <ApiRef name="EntityOutputHandlerAttribute`1" /> | method                    | `(designerName, outputName)` or `<T>(outputName)` (`T : class, ISchemaClass<T>`)          | `void (IOnEntityFireOutputHookEvent @event)`                          |
 | <ApiRef name="EntityInputHandlerAttribute" /> / <ApiRef name="EntityInputHandlerAttribute`1" />   | method                    | `(designerName, inputName)` or `<T>(inputName)` (`T : class, ISchemaClass<T>`)            | `void (IOnEntityIdentityAcceptInputHookEvent @event)`                 |
 
+Each attribute lives in the namespace of the service it serves: `SwiftlyS2.Shared.Commands` (`[Command]`, `[CommandAlias]`, `[ClientCommandHookHandler]`, `[ClientChatHookHandler]`), `SwiftlyS2.Shared.Events` (`[EventListener<T>]`), `SwiftlyS2.Shared.GameEvents` (`[GameEventHandler]`), `SwiftlyS2.Shared.GameHooks` (`[GameHookHandler]`), `SwiftlyS2.Shared.NetMessages` (the net-message handlers) and `SwiftlyS2.Shared.EntitySystem` (`[EntityOutputHandler]`, `[EntityInputHandler]`), with <ApiRef name="PluginMetadata" /> in `SwiftlyS2.Shared`.
+
 ### <ApiRef name="PluginMetadata" />
 
 On your plugin class. `Id` and `Version` are required; the rest optional - `Name` falls back to `Id` and `MinimumAPIVersion` defaults to `"0.0.0"`. See [Getting Started](/docs/development/getting-started) for the defaults of every property:

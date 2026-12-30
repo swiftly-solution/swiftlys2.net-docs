@@ -14,7 +14,7 @@ Native interop splits across three services: `Core.GameData` (<ApiRef name="IGam
 
 ### From Your Plugin's GameData
 
-Each plugin ships its own `resources/gamedata/*.jsonc` with signatures, offsets and patches per platform, keyed by name - signatures in `signatures.jsonc`, offsets in `offsets.jsonc` and byte patches in `patches.jsonc`. Look them up with `TryGetSignature`/`TryGetOffset`:
+Each plugin ships its own `resources/gamedata/*.jsonc` with signatures, offsets and patches per platform, keyed by name - the file each kind lives in is named in the table below, and [GameData](/docs/development/gamedata) documents the file formats. Look them up with `TryGetSignature`/`TryGetOffset`:
 
 ```csharp
 if (!Core.GameData.TryGetSignature("CBaseEntity::DispatchSpawn", out nint dispatchSpawnAddress))
@@ -66,31 +66,53 @@ nint? interfaceAddress = Core.Memory.GetInterfaceByName("VEngineServer");
 
 ### Binary Analysis Helpers (S2BinLib)
 
-`Core.Memory.S2BinLib` exposes <ApiRef name="IS2BinLib" />, the binary analysis layer behind those lookups: pattern scans, vtables and virtual functions, symbols, exports, strings, cross-references, file reads and trampolines. Every member takes the module name as its first argument (`"server"`, `"engine2"`, ... - see <ApiRef name="Library" />); members ending in `Rva` work with offsets relative to the module base, the others with runtime addresses, and lookups return `null`, `false` or an empty list when nothing was found. The most used members:
+`Core.Memory.S2BinLib` exposes <ApiRef name="IS2BinLib" />, the binary analysis layer behind those lookups: pattern scans, vtables and virtual functions, symbols, exports, strings, cross-references, file reads and trampolines. Lookups inside a module take its name as the first argument (`"server"`, `"engine2"`, ... - see <ApiRef name="Library" />); the members that resolve something from an already known address, vtable or object pointer (`FindVFunc(nint, int)`, `ObjectPtrHasVtable(nint)`, `FollowXref(nint)`, `InstallTrampoline(nint)`, ...) take that instead. Members ending in `Rva` work with offsets relative to the module base, the others with runtime addresses, and lookups return `null`, `false` or an empty list when nothing was found. Where a member has an `Rva` counterpart with the same parameters, both share a row:
 
-| Member                              | Signature                                                           | Returns                                                              |
-| ----------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `GetModuleBase`                     | `nint? GetModuleBase(string binary)`                                | runtime base address of the module                                   |
-| `IsBinaryLoaded`                    | `bool IsBinaryLoaded(string binary)`                                | whether the module is loaded in S2BinLib                             |
-| `LoadBinary` / `UnloadBinary`       | `bool LoadBinary(string binary)`                                    | whether the module was loaded/unloaded                               |
-| `PatternScan`                       | `nint? PatternScan(string binary, string pattern)`                  | address of the first IDA-style pattern match                         |
-| `PatternScanRva`                    | `ulong? PatternScanRva(string binary, string pattern)`              | the same match as an RVA                                             |
-| `PatternScanAll`                    | `IReadOnlyList<nint> PatternScanAll(string binary, string pattern)`  | every match                                                          |
-| `FindVTable`                        | `nint? FindVTable(string binary, string vtableName)`                | the vtable address; `"Outer::Inner"` for nested classes (2 levels max) |
-| `FindVFunc`                         | `nint? FindVFunc(string binary, string vtableName, int index)`      | the virtual function at `index`                                      |
-| `FindVFunc`                         | `nint? FindVFunc(nint vtable, int index)`                           | the same, from an already resolved vtable address                    |
-| `FindVFuncContaining`               | `S2VFunc? FindVFuncContaining(string binary, ulong rva)`            | the virtual function containing that RVA                             |
-| `FindVFuncWithString`               | `S2VFunc? FindVFuncWithString(string binary, string value)`         | the virtual function referencing that string                         |
-| `GetVTableFuncCount`                | `int? GetVTableFuncCount(string binary, string vtableName)`         | number of virtual functions in the vtable                            |
-| `FindSymbol`                        | `nint? FindSymbol(string binary, string symbolName)`                | the symbol address, `null` when not found                            |
-| `FindExport`                        | `nint? FindExport(string binary, string exportName)`                | the export address, `null` when not found                            |
-| `FindString`                        | `nint? FindString(string binary, string value)`                     | the address of the string literal, `null` when not found             |
-| `ReadByRva`                         | `byte[]? ReadByRva(string binary, ulong rva, int size)`             | `size` bytes at that RVA                                             |
-| `FollowXref`                        | `nint? FollowXref(nint address)`                                    | the target of the cross-reference at `address`                       |
-| `FindFuncStart`                     | `nint? FindFuncStart(string binary, ulong rva)`                     | start of the function containing the RVA                             |
-| `FindXrefFuncWithString`            | `nint? FindXrefFuncWithString(string binary, string value)`         | the function referencing that string                                 |
-| `MakeSignature`                     | `string? MakeSignature(string binary, ulong funcRva)`               | an IDA-style signature for the function                              |
-| `InstallTrampoline`                 | `nint? InstallTrampoline(nint address)`                             | the trampoline address installed at `address`                        |
+| Member                                     | Signature                                                           | Returns                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `GetModuleBase`                            | `nint? GetModuleBase(string binary)`                                | runtime base address of the module                                    |
+| `SetModuleBase`                            | `bool SetModuleBase(string binary, nint pointerInsideModule)`        | whether the base was set from a pointer inside the module             |
+| `ClearModuleBase`                          | `bool ClearModuleBase(string binary)`                               | whether a manually set module base was cleared                        |
+| `SetCustomBinaryPath`                      | `bool SetCustomBinaryPath(string binary, string path, string os)`    | whether the custom file was set; `os` is `"windows"` or `"linux"`      |
+| `GetBinaryPath`                            | `string? GetBinaryPath(string binary)`                              | the file path of the binary                                           |
+| `IsBinaryLoaded`                           | `bool IsBinaryLoaded(string binary)`                                | whether the module is loaded in S2BinLib                              |
+| `LoadBinary` / `UnloadBinary`              | `bool LoadBinary(string binary)`                                    | whether the module was loaded/unloaded                                |
+| `PatternScan` / `PatternScanRva`           | `nint? PatternScan(string binary, string pattern)`                   | address of the first IDA-style pattern match; the `Rva` variant returns `ulong?` |
+| `PatternScanAll` / `PatternScanAllRva`     | `IReadOnlyList<nint> PatternScanAll(string binary, string pattern)`  | every match; the `Rva` variant returns `IReadOnlyList<ulong>`          |
+| `FindVTable` / `FindVTableRva`             | `nint? FindVTable(string binary, string vtableName)`                 | the vtable address; `"Outer::Inner"` for nested classes (2 levels max) |
+| `FindVTableMangled` / `FindVTableMangledRva` | `nint? FindVTableMangled(string binary, string mangledName)`        | the vtable found by its mangled name                                  |
+| `GetVTableFuncCount`                       | `int? GetVTableFuncCount(string binary, string vtableName)`          | number of virtual functions in the vtable                             |
+| `GetVTableFuncCount`                       | `int? GetVTableFuncCount(string binary, ulong vtableRva)`            | the same, for the vtable at that RVA                                  |
+| `FindVFunc` / `FindVFuncRva`               | `nint? FindVFunc(string binary, string vtableName, int index)`       | the virtual function at `index`                                       |
+| `FindVFunc` / `FindVFuncRva`               | `nint? FindVFunc(nint vtable, int index)`                            | the same, from an already resolved vtable address                     |
+| `FindVFuncContaining` / `FindVFuncContainingRva` | `S2VFunc? FindVFuncContaining(string binary, ulong rva)`        | the virtual function containing that RVA                              |
+| `FindVFuncWithString` / `FindVFuncWithStringRva` | `S2VFunc? FindVFuncWithString(string binary, string value)`     | the virtual function referencing that string                          |
+| `FindNetworkVarStateChangedIndex` / `FindNetworkVarStateChangedIndexRva` | `int? FindNetworkVarStateChangedIndex(ulong vtableAddress)` | the vtable index of `NetworkStateChanged` for that vtable      |
+| `DumpVTables`                              | `bool DumpVTables(string binary)`                                    | whether the vtable metadata was cached                                |
+| `GetObjectPtrVtableName`                   | `string? GetObjectPtrVtableName(nint objectPtr)`                     | the vtable class name of the object, `null` when it has no vtable     |
+| `ObjectPtrHasVtable`                       | `bool ObjectPtrHasVtable(nint objectPtr)`                            | whether the object has a vtable                                       |
+| `ObjectPtrHasBaseClass`                    | `bool ObjectPtrHasBaseClass(nint objectPtr, string baseClassName)`   | whether the object derives from that class                            |
+| `FindSymbol` / `FindSymbolRva`             | `nint? FindSymbol(string binary, string symbolName)`                 | the symbol address, `null` when not found                             |
+| `FindExport` / `FindExportRva`             | `nint? FindExport(string binary, string exportName)`                 | the export address, `null` when not found                             |
+| `FindString` / `FindStringRva`             | `nint? FindString(string binary, string value)`                      | the address of the string literal, `null` when not found              |
+| `ReadByFileOffset`                         | `byte[]? ReadByFileOffset(string binary, ulong fileOffset, int size)` | `size` bytes at that file offset                                      |
+| `ReadByRva`                                | `byte[]? ReadByRva(string binary, ulong rva, int size)`              | `size` bytes at that RVA                                              |
+| `ReadByAddress`                            | `byte[]? ReadByAddress(string binary, ulong address, int size)`      | `size` bytes at that runtime address                                  |
+| `DumpXrefs`                                | `bool DumpXrefs(string binary)`                                      | whether every cross-reference of the binary was cached                 |
+| `GetXrefs`                                 | `IReadOnlyList<nint> GetXrefs(string binary, ulong targetRva)`       | the cached cross-references to that target RVA                        |
+| `FollowXref`                               | `nint? FollowXref(nint address)`                                     | the target of the cross-reference at `address`                        |
+| `FollowXrefRvaToAddress`                   | `nint? FollowXrefRvaToAddress(string binary, ulong rva)`             | the target address of the cross-reference at that RVA                  |
+| `FollowXrefRva`                            | `ulong? FollowXrefRva(string binary, ulong rva)`                     | the target RVA of the cross-reference at that RVA                      |
+| `FindFuncStart` / `FindFuncStartRva`       | `nint? FindFuncStart(string binary, ulong rva)`                      | start of the function containing the RVA                              |
+| `FindXrefFuncStart` / `FindXrefFuncStartRva` | `nint? FindXrefFuncStart(string binary, ulong rva)`                | the same, using cross-references                                      |
+| `FindFuncWithString` / `FindFuncWithStringRva` | `nint? FindFuncWithString(string binary, string value)`          | the function referencing that string                                  |
+| `FindXrefFuncWithString` / `FindXrefFuncWithStringRva` | `nint? FindXrefFuncWithString(string binary, string value)` | the function referencing that string, using cross-references          |
+| `FindCallWithXrefArg`                      | `nint? FindCallWithXrefArg(string binary, nint funcStart, nint target)` | the call inside `funcStart` with an argument referencing `target`  |
+| `FindCallWithXrefArgRva`                   | `ulong? FindCallWithXrefArgRva(string binary, ulong funcStartRva, ulong targetRva)` | the same, taking and returning RVAs                      |
+| `FindCallWithStringArg`                    | `nint? FindCallWithStringArg(string binary, nint funcStart, string value)` | the call inside `funcStart` with that string as argument         |
+| `FindCallWithStringArgRva`                 | `ulong? FindCallWithStringArgRva(string binary, ulong funcStartRva, string value)` | the same, taking and returning RVAs                              |
+| `MakeSignature`                            | `string? MakeSignature(string binary, ulong funcRva)`                | an IDA-style signature for the function                               |
+| `InstallTrampoline`                        | `nint? InstallTrampoline(nint address)`                              | the trampoline address installed at `address`                         |
 
 <ApiRef name="S2VFunc" /> is a `record struct` with `VTableName` (`string`), `Index` (`int`) and `Address` (`nint`); <ApiRef name="S2VFuncRva" /> carries `Rva` (`ulong`) instead of `Address`:
 
@@ -139,6 +161,15 @@ Core.Memory.Free(block);
 | `Alloc(ulong size)`                                         | `nint`, the address of the allocated block     |
 | `Resize(nint pointer, ulong newSize)`                       | `nint`, the address of the resized block       |
 | `Free(nint pointer)`                                        | `void`                                         |
+| `S2BinLib`                                                  | <ApiRef name="IS2BinLib" />, the helpers above  |
+| `GetInterfaceByName(string name)`                           | `nint?`, the address of a Valve or Swiftly native interface, `null` when not found |
+| `GetAddressBySignature(string library, string signature)`   | `nint?`, the address of an IDA-style signature, `null` when not found |
+| `GetVTableAddress(string library, string vtableName)`       | `nint?`, the address of the vtable, `null` when not found |
+| `GetUnmanagedFunctionByAddress<TDelegate>(nint address)`    | <ApiRef name="IUnmanagedFunction`1" />, `TDelegate : Delegate` |
+| `GetUnmanagedFunctionByVTable<TDelegate>(nint pVTable, int index)` | <ApiRef name="IUnmanagedFunction`1" />, `TDelegate : Delegate` |
+| `GetUnmanagedMemoryByAddress(nint address)`                 | <ApiRef name="IUnmanagedMemory" />             |
+
+Those 7 are every remaining member of <ApiRef name="IMemoryService" /> - the rest of this page is the usage of the ones they return.
 
 ## Declaring a Delegate
 

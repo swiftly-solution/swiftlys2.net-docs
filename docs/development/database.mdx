@@ -32,13 +32,28 @@ Connections are defined in `configs/database.jsonc` and referenced by name from 
 }
 ```
 
-`default_connection` is the connection name a lookup falls back to when the requested name isn't found. Supported URI formats: `driver://user:password@host:port/database` for `mysql` and `postgresql`, and `sqlite://path/to/database.db` for `sqlite`.
+`default_connection` is the connection name a lookup falls back to when the requested name isn't found. When it is missing or empty, the first connection in `connections` is used as the default.
 
-A URI can't carry `options`. For `sqlite`, a `?` in the URI isn't read as options and becomes part of the file name, so use the object format when you need options.
+Supported URI formats: `driver://user:password@host:port/database` for `mysql` and `postgresql`, and `sqlite://path/to/database.db` for `sqlite`. A `mysql` or `postgresql` URI without a port uses the driver's default port, `3306` and `5432`.
+
+A URI can't carry `options` - a `?` in it is not read as options. In a `sqlite://` URI it becomes part of the file name, in a `mysql://` or `postgresql://` URI part of the database name, so use the object format when you need options.
 
 ### Object Format and Options
 
-A connection can also be an object. Besides `driver`, `host`, `port`, `database`, `user`, `pass` and `timeout`, it takes an `options` field with the connection string keywords of the driver:
+A connection can also be an object:
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `driver` | `string` | `"mysql"` | Driver of the connection: `mysql`, `postgresql` or `sqlite` |
+| `host` | `string` | `"localhost"` | Host of the database server |
+| `database` | `string` | `""` | Database name, or the file path for `sqlite` |
+| `user` | `string` | `""` | User name |
+| `pass` | `string` | `""` | Password |
+| `port` | `number` | `0` | Port of the database server. `0` or omitted uses the driver's default port |
+| `timeout` | `number` | `0` | Connection timeout in seconds. `0` or omitted leaves it to the driver. Not used by `sqlite`, where the `Default Timeout` option sets the timeout instead |
+| `options` | `object` | none | Connection string keywords of the driver |
+
+The object format with `options`:
 
 ```jsonc
 {
@@ -80,7 +95,7 @@ A connection can also be an object. Besides `driver`, `host`, `port`, `database`
                 "Journal Mode": "Wal",
                 "Foreign Keys": true,
                 "Cache Size": 4000,
-                "Busy Timeout": 30000
+                "Default Timeout": 30
             }
         }
     }
@@ -95,7 +110,9 @@ A connection can also be an object. Besides `driver`, `host`, `port`, `database`
 | `postgresql` | Npgsql | [Connection string parameters](https://www.npgsql.org/doc/connection-string-parameters.html) |
 | `sqlite` | System.Data.SQLite | The properties of `SQLiteConnectionStringBuilder`, such as `Journal Mode`, `Foreign Keys`, `Cache Size`, `Busy Timeout` and `Pooling` |
 
-Every keyword that the driver supports works, with the same names and synonyms as in its own connection string. Keys are matched ignoring case, spaces and underscores, so `Journal Mode`, `journal_mode` and `JournalMode` all set the same keyword. Values can be strings, numbers or booleans. Options are applied after the other fields, so an option can override one of them, for example `Server`.
+Every keyword that the driver supports works, with the same names and synonyms as in its own connection string. Values can be strings, numbers or booleans. Options are applied after the other fields, so an option can override one of them - `Server` for `mysql`, `Host` for `postgresql`, `Data Source` for `sqlite`.
+
+For `sqlite`, keys are matched against the properties of `SQLiteConnectionStringBuilder` ignoring case, spaces and underscores, so `Journal Mode`, `journal_mode` and `JournalMode` all set the same keyword. For `mysql` and `postgresql`, the key is handed to the driver's connection string builder as written, so the driver's own rules for its keywords apply.
 
 For `sqlite`, these options map to SQLite's PRAGMAs:
 
@@ -115,11 +132,13 @@ For `sqlite`, these options map to SQLite's PRAGMAs:
 
 ### SQLite Paths
 
-The `database` of a `sqlite` object, and the path in a `sqlite://` URI, are resolved the same way:
+The path in a `sqlite://` URI is resolved as follows:
 
 - A plain file name, such as `swiftlys2-local.db`, is placed in the core's `data` folder, `addons/swiftlys2/data/` by default.
 - A path that contains a `/`, such as `data/swiftlys2-detailed.db`, is relative to the game's `csgo` folder.
 - An absolute path is used as it is.
+
+The `database` of a `sqlite` object is not resolved - it is passed to the driver as written, so use an absolute path or a path relative to the folder the server was started from.
 
 ## Getting a Connection
 
@@ -128,8 +147,10 @@ The `database` of a `sqlite` object, and the path in a `sqlite://` URI, are reso
 if the name isn't found. <ApiRef name="IDatabaseService" member="GetConnectionString" /> and
 <ApiRef name="IDatabaseService" member="GetConnectionInfo" /> share the same
 fallback and give you the connection string / the parsed metadata instead (see
-<ApiRef name="DatabaseConnectionInfo" />). The returned connection is not
-opened - call `Open()`/`OpenAsync()` yourself:
+<ApiRef name="DatabaseConnectionInfo" />). <ApiRef name="IDatabaseService" member="GetConnectionString" />
+returns what <ApiRef name="DatabaseConnectionInfo" member="ToString" /> renders. Each
+<ApiRef name="IDatabaseService" member="GetConnection" /> call returns a new,
+unopened connection - call `Open()`/`OpenAsync()` yourself:
 
 ```csharp
 using var connection = Core.Database.GetConnection("default");
@@ -141,6 +162,8 @@ Console.WriteLine($"{info.Driver} -> {info.Host}:{info.Port}/{info.Database}");
 Console.WriteLine(info.ToString()); // connection string built from the info
 ```
 
+The driver of a connection has to be `mysql`, `postgresql` or `sqlite` - <ApiRef name="IDatabaseService" member="GetConnection" /> throws `NotSupportedException` for anything else.
+
 <ApiRef name="DatabaseConnectionInfo" /> is a `record struct`, so its properties are positional and it can be deconstructed:
 
 | Member | Type | Description |
@@ -150,7 +173,7 @@ Console.WriteLine(info.ToString()); // connection string built from the info
 | `Database` | `string` | Database name, or the file path for `sqlite` |
 | `User` | `string` | User name |
 | `Pass` | `string` | Password |
-| `Timeout` | `uint` | Timeout value of the connection |
+| `Timeout` | `uint` | Connection timeout in seconds, `0` when none is configured |
 | `Port` | `ushort` | Port of the database server |
 | `RawUri` | `string` | The raw connection URI, when one is available |
 | `Options` | `IReadOnlyDictionary<string, string>` | The parsed `options` of the connection, empty when it has none |
@@ -177,3 +200,13 @@ var players = await connection.QueryAsync<PlayerRow>(
     new { IsActive = true }
 );
 ```
+
+## Beta Changes
+
+These changes are available on the beta branch only.
+
+The `database` of a `sqlite` connection written in the object format is resolved the same way as the path in a `sqlite://` URI:
+
+- A plain file name, such as `swiftlys2-detailed.db`, is placed in the core's `data` folder, `addons/swiftlys2/data/` by default.
+- A path that contains a `/`, such as `data/swiftlys2-detailed.db`, is relative to the game's `csgo` folder.
+- An absolute path is used as it is.

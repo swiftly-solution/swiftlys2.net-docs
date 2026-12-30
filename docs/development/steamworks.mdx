@@ -39,7 +39,7 @@ if (!steamId.IsValid() || !steamId.BIndividualAccount())
 }
 ```
 
-Going the other way round, <ApiRef name="IPlayerManagerService" member="GetPlayerFromSteamId" /> (`IPlayer? GetPlayerFromSteamId(ulong steamId, bool allowUnauthorized = true)`) takes the same `ulong` and returns the matching player. When you already have the engine-side client object, <ApiRef name="IPlayer" member="ServerSideClient" /> (`IServerSideClient`) exposes `SteamID` as a `CSteamID` already, so no wrapping is needed there.
+Going the other way round, <ApiRef name="IPlayerManagerService" member="GetPlayerFromSteamId" /> (`IPlayer? GetPlayerFromSteamId(ulong steamId, bool allowUnauthorized = true)`) takes the same `ulong` and returns the matching player. When you already have the engine-side client object, <ApiRef name="IPlayer" member="ServerSideClient" /> (`IServerSideClient`) exposes `SteamID` as a `ref CSteamID` already, so no wrapping is needed there. The same client object carries `LastSteamID`, `AuthTicketSteamID` and `FriendsID`, all also `ref CSteamID`.
 
 ## Authorization Signals
 
@@ -177,7 +177,7 @@ Steam surfaces two async patterns: <ApiRef name="Callback`1" /> fires whenever a
 
 Exceptions thrown inside a handler are caught and written to the console instead of propagating into the Steam API, and the other handlers for the same callback still run. A callback handler may also dispose itself or register another handler while it runs - the handlers of the current post are already collected, so the change takes effect from the next one.
 
-`T` has to be one of the generated Steam callback structs - it must carry a callback identity, otherwise `Callback<T>.Create` (through <ApiRef name="CallbackIdentities" member="GetCallbackIdentity" />) throws.
+`T` has to be one of the generated Steam callback structs. The numeric callback ID is read off the struct by <ApiRef name="CallbackIdentities" member="GetCallbackIdentity" />, which looks for an internal attribute the generated structs carry - so your own structs can't be registered, and `Create` throws when the type carries no identity.
 
 ### Registration Members
 
@@ -185,7 +185,7 @@ Exceptions thrown inside a handler are caught and written to the console instead
 | --------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | <ApiRef name="Callback`1" member="Create" />         | `static Callback<T> Create(Action<T> callback)`                 | creates and registers the handler in one step; throws when `T` carries no callback identity         |
 | <ApiRef name="Callback`1" member="Dispose" />        | `void Dispose()`                                                | unregisters the handler, drops the callback and is safe to call more than once                      |
-| <ApiRef name="CallResult`1" member="Create" />       | `static CallResult<T> Create(ulong hAPICall, Action<T, bool> callback)` | `hAPICall` is the `SteamAPICall_t` handle, the callback receives the result struct and `ioFailure` |
+| <ApiRef name="CallResult`1" member="Create" />       | `static CallResult<T> Create(ulong hAPICall, Action<T, bool> callback)` | `hAPICall` is the `SteamAPICall_t` handle, the callback receives the result struct and `ioFailure`; passing `0` registers nothing, so `Set` has to be called later |
 | <ApiRef name="CallResult`1" member="Set" />          | `void Set(ulong hAPICall)`                                      | re-points an existing instance at another call handle, unregistering the previous one; pass `0` to only unregister, and a no-op once the instance is disposed |
 | <ApiRef name="CallResult`1" member="Dispose" />      | `void Dispose()`                                                | cancels the pending call, and is safe to call more than once                                        |
 
@@ -209,7 +209,7 @@ SteamGameServer.EndAuthSession(steamId);
 ## Helpers
 
 - <ApiRef name="InteropHelp" /> - `static void TestIfAvailableGameServer()` initializes the game server API context if it isn't available yet and throws `InvalidOperationException` when that fails, see [Waiting for the Steam API](#waiting-for-the-steam-api).
-- <ApiRef name="CallbackIdentities" /> - `static int GetCallbackIdentity(Type callbackStruct)` takes a callback struct `Type` and returns its numeric Steam callback ID (`int`), throwing when the struct carries no identity. Mostly useful for logging which callback fired.
+- <ApiRef name="CallbackIdentities" /> - `static int GetCallbackIdentity(Type callbackStruct)` takes a callback struct `Type` and returns its numeric Steam callback ID (`int`), throwing an `Exception` when the struct carries no identity - the identity comes from an internal attribute, so only the shipped callback structs have one. Mostly useful for logging which callback fired; `Callback<T>` and `CallResult<T>` go through the same lookup.
 - <ApiRef name="Packsize" /> - `Packsize.value` is the `const int` pack size (`8` on Windows, `4` on other platforms) the generated Steam structs are declared with.
 
 ## Quick Reference

@@ -25,7 +25,7 @@ The file is a single JSONC object where each entry defines one filter rule:
 }
 ```
 
-- Key: rule name used to identify the rule in `sw confilter status` and in error messages. Rule names are otherwise free-form and have to be unique.
+- Key: rule name used to identify the rule in `sw confilter status` and in error messages. Rule names are otherwise free-form; writing a name twice is not an error, the later value replaces the earlier one.
 - Value: [PCRE2](https://www.pcre.org/) pattern matched against the console line. Values have to be JSON strings, so a backslash is escaped as `\\` - `"\\d+"` in the file is the pattern `\d+`.
 
 Both `//` and `/* */` comments are stripped before the file is parsed. Everything else has to be regular JSON: the root has to be an object, every value has to be a string, and trailing commas are not allowed. A file that fails to parse - a trailing comma, a missing comma - is loaded as an empty rule set, so nothing is filtered until the file is fixed.

@@ -141,7 +141,7 @@ private HookResult OnPlayerDeath(EventPlayerDeath @event)
 }
 ```
 
-Fall back to `Accessor` for fields without a generated property - it reads and writes the raw payload fields by name. Every getter takes the field name, every setter the field name and the value:
+Fall back to `Accessor` for fields without a generated property - it reads and writes the raw payload fields by name. Every getter and setter takes the field name as a `string` or as a precomputed `uint` key (see [Field Keys](#field-keys)), every setter also the value:
 
 | Getter / setter                     | Payload type                  |
 | ----------------------------------- | ----------------------------- |
@@ -163,7 +163,30 @@ int attackerSlot = @event.Accessor.GetPlayerSlot("attacker");
 @event.Accessor.SetBool("headshot", true);
 ```
 
-<ApiRef name="IGameEventAccessor" /> also exposes read-only helpers, resolved through the player manager:
+A field that isn't on the event doesn't throw - the getters return the payload type's default instead: `false` for `GetBool`, `0` for the numeric ones, `-1` for `GetEntityIndex`, and an empty string for `GetString`.
+
+### Field Keys
+
+Every accessor member that takes a field name has two overloads: the `string key` one hashes the name on every call, and the `uint key` one takes a key computed once with the static `IGameEventAccessor.CreateKey(string name)`, which returns the `uint` to pass. The keys are case-insensitive and not tied to one event or accessor instance - the same key works for any event that carries a field of that name.
+
+```csharp
+private static readonly uint HeadshotKey = IGameEventAccessor.CreateKey("headshot");
+
+[GameEventHandler(HookMode.Post)]
+private HookResult OnPlayerDeath(EventPlayerDeath @event)
+{
+    if (@event.Accessor.GetBool(HeadshotKey))
+    {
+        Console.WriteLine($"headshot by {@event.Attacker}");
+    }
+
+    return HookResult.Continue;
+}
+```
+
+Create the key once - in a `static readonly` field or a class constant - and reuse it on hot paths, such as events that fire every tick or once per player. The `string` overloads are fine for the occasional read.
+
+<ApiRef name="IGameEventAccessor" /> also exposes read-only helpers, resolved through the player manager - the keyed ones take a `string` or a `uint` key the same way:
 
 | Method                            | Returns               | Meaning                                           |
 | --------------------------------- | --------------------- | ------------------------------------------------- |
@@ -198,5 +221,7 @@ Every member of <ApiRef name="IGameEventService" /> constrains its event type wi
 | <ApiRef name="IGameEventService" member="IsListeningToEvent" /> | `bool IsListeningToEvent(int slot, string eventName)` / `bool IsListeningToEvent<T>(int slot)`                    | whether that slot listens for the event |
 
 The handler delegate is nested in the service: <ApiRef name="IGameEventService" member="GameEventHandler" /> is `HookResult (T eventObj)`.
+
+On the accessor side, every keyed getter and setter is declared twice - `(string key, ...)` and `(uint key, ...)` - and <ApiRef name="IGameEventAccessor" member="CreateKey" /> (`static uint CreateKey(string name)`) produces the key for the `uint` flavor. `DontBroadcast`, `IsReliable()` and `IsLocal()` are the members that take no key.
 
 `IGameEvent<T>` itself only exposes `Accessor` (<ApiRef name="IGameEventAccessor" />, get-only) and the settable `DontBroadcast` (`bool`); its remaining members are internal to the framework.

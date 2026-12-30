@@ -1,0 +1,338 @@
+---
+title: Core Commands
+---
+
+SwiftlyS2 registers a single `sw` command in the server console that groups the core management functions: player list, server status, memory information, plugins, extensions, the profiler, the console filter, translations and the list of plugin commands.
+
+The command is registered without the `sw_` prefix and without a permission, subcommands are matched case-insensitively and trimmed, and everything it prints goes through the managed logger, so the output shows up in the server console and in the managed log files as well.
+
+<Callout type="warning">
+    `sw` is server console only. The handler returns before doing anything when the
+    command is sent by a player, so players get no output at all. The management
+    subcommands (`memory`, `plugins`, `ext`, `profiler`, `confilter`,
+    `translations`, `cmds`) also check the sender themselves and answer `This
+    command can only be executed from the server console.` when the sender is a
+    player, and `sw help` only lists them for console senders.
+</Callout>
+
+## Usage
+
+```text
+sw <subcommand> [arguments]
+```
+
+`sw` without arguments prints the help. An unrecognized subcommand prints the help as well, while an unrecognized subcommand of one of the management menus prints `Unknown command`.
+
+## Subcommands
+
+| Subcommand     | Arguments                                    | Description                                                                                                                     |
+| -------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `help`         | -                                            | Show the help for Swiftly Commands.                                                                                              |
+| `credits`      | -                                            | List Swiftly credits.                                                                                                            |
+| `list`         | -                                            | Show the list of online players.                                                                                                 |
+| `status`       | -                                            | Show the status of the server.                                                                                                   |
+| `version`      | -                                            | Display Swiftly version.                                                                                                         |
+| `memory`       | `[enable\|disable\|--detailed]`              | Show GC info. `enable`/`disable` toggle per-plugin allocation tracking (off by default). `--detailed` adds a live heap breakdown (pauses the server). |
+| `plugins`      | `[list\|info\|load\|unload\|reload]`         | Plugin Management Menu.                                                                                                          |
+| `ext`          | `[list\|load\|unload]`                       | Extension Management Menu.                                                                                                       |
+| `profiler`     | `[enable\|disable\|status\|save]`            | Profiler Menu.                                                                                                                   |
+| `confilter`    | `[enable\|disable\|status\|reload]`          | Console Filter Menu - see [Console Filter](/docs/resources/console-filter).                                                       |
+| `translations` | `[reload]`                                   | Translations Menu.                                                                                                               |
+| `cmds`         | `[page]`                                     | List all plugin commands (paginated, 20 per page).                                                                               |
+
+## Help and Information
+
+### help
+
+`sw help` and `sw` without arguments print the same list. The command column is padded to the longest entry, and the management subcommands are only included for console senders:
+
+```text
+SwiftlyS2 Commands:
+  credits                            - List Swiftly credits
+  help                               - Show the help for Swiftly Commands
+  list                               - Show the list of online players
+  status                             - Show the status of the server
+  cmds [page]                        - List all plugin commands (paginated, 20 per page)
+  confilter                          - Console Filter Menu
+  plugins                            - Plugin Management Menu
+  ext                                - Extension Management Menu
+  memory [enable|disable|--detailed] - Show GC info. enable/disable toggles per-plugin allocation tracking (off by default). --detailed adds a live heap breakdown (pauses the server)
+  profiler                           - Profiler Menu
+  translations                       - Translations Menu
+  version                            - Display Swiftly version
+```
+
+### credits
+
+Prints the authorship and license block:
+
+```text
+SwiftlyS2 was created and developed by Swiftly Solution SRL and the contributors.
+SwiftlyS2 is licensed under the GNU General Public License v3.0 or later.
+Website: https://swiftlys2.net/
+GitHub: https://github.com/swiftly-solution/swiftlys2
+```
+
+### list
+
+Prints the player count against the server limit followed by one line per valid player - slot, controller name, a `(BOT)` marker for fake clients and the Steam ID:
+
+```text
+Connected players: 2/64
+0. PlayerName (steamid=76561198000000000)
+1. BotName (BOT) (steamid=0)
+```
+
+### status
+
+Prints a snapshot of the running server:
+
+```text
+Uptime: 0d 1h 23m 45s
+Managed Heap Memory: 18.42 MB
+Process Threads: 42
+ThreadPool Worker Threads: 3/32767 (Busy/Max)
+ThreadPool Completion Port Threads: 0/1000 (Busy/Max)
+Loaded Plugins: 5
+Players: 2/64
+Map: de_dust2
+```
+
+`Uptime` is measured from the start time of the server process, `Loaded Plugins` counts every plugin the plugin manager knows about, and `Managed Heap Memory` is the managed heap size without forcing a collection.
+
+### version
+
+Prints the native, managed, runtime and .NET versions:
+
+```text
+SwiftlyS2 Version: 1.0.0
+SwiftlyS2 Managed Version: 1.0.0.0
+SwiftlyS2 Runtime Version: 9.0.0
+SwiftlyS2 C++ Version: C++23
+SwiftlyS2 .NET Version: .NET 9.0.0
+GitHub URL: https://github.com/swiftly-solution/swiftlys2
+```
+
+## Memory
+
+`sw memory` reports garbage collection information for the managed runtime and, when allocation tracking is enabled, the allocation rate per plugin.
+
+| Subcommand   | Description                                                                                              |
+| ------------ | -------------------------------------------------------------------------------------------------------- |
+| `enable`     | Start per-plugin allocation tracking.                                                                    |
+| `disable`    | Stop allocation tracking.                                                                                |
+| `--detailed` | Take a live heap snapshot in addition to the GC and allocation information (pauses the server).          |
+
+Without a subcommand the command prints the GC block, the allocation information and a hint pointing at `--detailed`:
+
+```text
+Garbage Collection Information:
+  - Total Memory: 18.42 MB
+  - Is Server GC: True
+  - Max Generation: 2
+    - Generation 0 Collection Count: 31
+    - Generation 1 Collection Count: 12
+    - Generation 2 Collection Count: 2
+  - Latency Mode: Interactive
+Allocation tracking is disabled. Use 'sw memory enable' to see per-plugin allocation rates.
+Use 'sw memory --detailed' to get a live heap breakdown (pauses the server).
+```
+
+### Allocation Tracking
+
+Allocation tracking is off by default and is only started by `sw memory enable`; it is not persisted, so it is off again after a restart. `enable` starts an EventPipe session that samples GC allocation events once per roughly 100 KB allocated, attributes every allocation to the assembly that defines the type - a plugin, `SwiftlyS2 Core` for `SwiftlyS2.*` types, or `Framework & shared` - and prints `Allocation tracking has been enabled. Run 'sw memory' after a few seconds to see the rates.` `disable` stops the session and prints `Allocation tracking has been disabled.`
+
+While tracking is enabled, `sw memory` prints the rates below the GC block:
+
+```text
+Allocation tracking is enabled. Use 'sw memory disable' to turn it off.
+Allocations (last 60 s, process total 2.11 MB/s):
+  01 [Loaded] "MyPlugin" (1.0.0) by Swiftly Solution: 512.0 KB/s, 30.00 MB since start (321 samples)
+       Load time: 12.3 ms, Assemblies: 1 (MyPlugin), Types: 42
+       Top types:
+         - System.String (300.0 KB)
+  -- SwiftlyS2 Core: 1.20 MB/s, 70.00 MB since start (1200 samples)
+  -- Framework & shared: 400.0 KB/s, 25.00 MB since start (800 samples)
+  Allocation rate by defining assembly, sampled once per ~100 KB. It is not retained memory: framework types such as string, byte[] and List<T> count as shared.
+```
+
+- Plugin rows are numbered and listed first, ordered by descending rate; every other owner is printed as `-- <owner>`.
+- The rate is averaged over a window sampled every 10 seconds, of which the last 7 samples are kept, and the header shows the length of that window and the process-wide allocation rate.
+- Each plugin row carries its status, ID, version, author, then a second line with its load time, loaded assembly names and loaded type count.
+- Up to 5 top types per owner are shown, only when the owner allocated at all.
+- If the session is still starting or failed, `Allocation tracking is not running` is printed instead of the table, with the error message when one was reported.
+
+The numbers are allocation rates, not retained memory, and the plugin list is resynchronized whenever a plugin is loaded or unloaded.
+
+### Heap Snapshot
+
+`--detailed` - searched for anywhere after `memory`, as long as the second argument is not `enable` or `disable` - additionally takes a live heap snapshot apart from the GC and allocation output, showing what each owner currently keeps on the managed heap:
+
+```text
+Taking a heap snapshot. The server will pause while the heap is walked.
+Live Heap (snapshot took 214 ms):
+  MyPlugin - 1.23 MB (4562 objects)
+       Top types:
+         - System.String (512.0 KB, 1200 objects)
+  SwiftlyS2 Core - 3.45 MB (12345 objects)
+  Framework & shared - 2.00 MB (30000 objects)
+  Total - 6.68 MB (46907 objects)
+  Live objects by defining assembly. Framework types such as string, byte[] and List<T> count as shared, even when a plugin holds them.
+```
+
+- The walk pauses the server while the heap is walked, so run it during a quiet moment; it aborts after 30 seconds and the result is printed when it finishes, not immediately.
+- While a walk is in progress a second `sw memory --detailed` warns `A heap snapshot is already running.` and does nothing else.
+- Rows are ordered by size, up to 10 top types are listed per owner, and sizes are printed in MB with 2 decimals from 1 MB upwards, otherwise in KB with 1 decimal.
+- Types that cannot be attributed to a module are reported as `Unattributed`; shared framework types are counted under `Framework & shared` even when a plugin holds them.
+
+## Plugins
+
+`sw plugins` lists, inspects and (re)loads plugins at runtime. Run it without a subcommand to print the menu:
+
+```text
+Plugin Management Menu:
+  list [page] [--details] - List all plugins (paginated, 20 per page)
+  info <id|dllName>       - Show full metadata of a plugin
+  load                    - Load a plugin
+  unload                  - Unload a plugin
+  reload                  - Reload a plugin
+```
+
+| Subcommand                | Description                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `list [page] [--details]` | List all plugins, 20 per page. The first numeric argument is the page, `--details` adds metadata lines.  |
+| `info <id\|dllName>`      | Show the full metadata of one plugin.                                                                   |
+| `load <dllName>`          | Load a plugin by its directory name.                                                                    |
+| `unload <dllName>`        | Unload a plugin by its directory name.                                                                  |
+| `reload <dllName>`        | Unload and load a plugin again.                                                                         |
+
+Plugins are sorted by ID (falling back to the directory name), then by directory, both case-insensitively. `<dllName>` is the name of the plugin's directory under `plugins/`; a trailing `.dll` is accepted, so `MyPlugin` and `MyPlugin.dll` both work. `<id|dllName>` in `info` matches either the plugin ID or the directory name, case-insensitively.
+
+`list` prints the plugin status (`Loaded`, `Error`, `Loading`, `Unloaded`, `Indeterminate` or `Unknown`), the ID, version in parentheses when known and the author, defaulting to `Anonymous`. With `--details` five more lines are printed per plugin: `Location` (relative to the SwiftlyS2 root, prefixed with `(swRoot)`), `Name`, `Description`, `Website` (`-` when empty) and `Minimum API version` (`-` when missing):
+
+```text
+Plugins (page 1/2, 21 total):
+  01 [Loaded] "MyPlugin" (1.0.0) by Swiftly Solution
+       Location: (swRoot)/plugins/MyPlugin
+       Name: My Plugin
+       Description: Example plugin
+       Website: https://example.com
+       Minimum API version: 1.0.0
+Use 'sw plugins list 2 --details' to see the next page.
+```
+
+The next-page hint is printed with ` --details` appended when details were requested, a page out of range answers `Page 2 out of range. Total pages: 1`, and any recorded plugin load errors are appended to the output as `Plugin Load Errors:` followed by `  <plugin>: <error>` lines.
+
+`info` prints `Status`, `Id`, `Name`, `Version`, `Author`, `Description`, `Website`, `Minimum API version` and `Location` for one plugin, or `Plugin not found: <query>`.
+
+`load`, `unload` and `reload` act immediately and report the time they took, e.g. `Loaded plugin: MyPlugin (12.3 ms)`, `Unloaded plugin: MyPlugin (4.1 ms)` or `Reloaded plugin: MyPlugin (unload 4.1 ms, load 12.3 ms)`. Loading a plugin that is already loaded answers `Plugin is already loaded: MyPlugin`; failures print `Failed to load plugin: MyPlugin`, `Failed to unload plugin: MyPlugin` or `Failed to reload plugin: MyPlugin`. A missing name prints `Usage: sw plugins <subcommand> <dllName>`. These are the same operations used when plugins are loaded manually with `ManualLoadPlugins` - see [Core Configuration](/docs/resources/core-config).
+
+## Extensions
+
+`sw ext` manages the native extensions in `extensions/`:
+
+```text
+Extension Management Menu:
+  list          - List all loaded extensions
+  load <id>     - Load an extension from extensions/<id>/
+  unload <id>   - Unload an extension
+```
+
+| Subcommand    | Description                                                                          |
+| ------------- | ------------------------------------------------------------------------------------ |
+| `list`        | List all known extensions with their state, ID, name, version, author and location.  |
+| `load <id>`   | Load the extension from `extensions/<id>/`.                                          |
+| `unload <id>` | Unload the extension.                                                                |
+
+`list` prints one entry per extension and marks it `Loaded` when it has been initialized, `Uninitialized` otherwise:
+
+```text
+Extensions (1 total):
+  01 [Loaded] "myext" My Extension (1.0.0) by Swiftly Solution
+       Location: (swRoot)/extensions/myext
+```
+
+`load` and `unload` print `Loaded extension: <id>` / `Unloaded extension: <id>`, or `Failed to load extension: <id>` / `Failed to unload extension: <id>`. Without an ID they print `Usage: sw ext <subcommand> <id>`. See [Extensions](/docs/development/extensions) for what an extension is.
+
+## Profiler
+
+`sw profiler` controls the native tracer recording. It needs `ProfilerLevel` to be `0` or higher in `core.jsonc` - see [Core Configuration](/docs/resources/core-config).
+
+```text
+Profiler Menu:
+  enable  - Start recording with the native tracer
+  disable - Stop recording (recorded events are discarded)
+  status  - Show the status of the profiler
+  save    - Save the recorded events.
+```
+
+| Subcommand | Description                                                                                                   |
+| ---------- | ------------------------------------------------------------------------------------------------------------- |
+| `enable`   | Start recording, printing `The profiler has been enabled.`                                                     |
+| `disable`  | Stop recording and discard the recorded events, printing `The profiler has been disabled.`                     |
+| `status`   | Print `Profiler is currently enabled.` or `Profiler is currently disabled.`                                    |
+| `save`     | Write the events recorded so far to a `.pb` file; recording continues while the file is written.               |
+
+`save` requires an enabled profiler - otherwise it prints `The profiler is disabled, run 'sw profiler enable' first.` The file is written in the background to `profilers/<guid>/<yyyyMMdd_HHmmss>.pb` inside the SwiftlyS2 root directory (`-sw_path`), and the command answers `Saving profiler data...` followed by `Profiler data has been saved to <file>` and a link to `https://devtools.swiftlys2.net` for analysis, or `Failed to save profiler data to <file>`.
+
+With `ProfilerLevel` set above `0`, recording starts during startup, so `profiler status` reports enabled without running `sw profiler enable` first. With `ProfilerLevel` below `0` the tracer is not loaded at all: `status` prints `Profiler is completely disabled (ProfilerLevel = <level> in core.jsonc).` and `enable`/`disable`/`save` warn that `ProfilerLevel` has to be set to `0` (or `1`) and the server restarted.
+
+<Callout type="info">
+    `sw profiler` is the only way to start, stop, query and save recordings - the
+    plugin-facing profiler service only records named sections. See [Profiler](/docs/development/profiler).
+</Callout>
+
+## Console Filter
+
+`sw confilter` toggles and inspects the console filter:
+
+| Subcommand | Description                            |
+| ---------- | -------------------------------------- |
+| `enable`   | Enable console filtering.              |
+| `disable`  | Disable console filtering.             |
+| `status`   | Show the status of the console filter. |
+| `reload`   | Reload console filter configuration.   |
+
+Run without a subcommand to print the `Console Filter Menu`. The rules, the counters and the JSONC file format are documented on the [Console Filter](/docs/resources/console-filter) page.
+
+## Translations
+
+`sw translations reload` re-reads the translation files of every loaded plugin, so edits to `resources/translations/` apply without reloading the plugin. The menu only contains that one entry:
+
+```text
+Translations Menu:
+  reload - Reload all translations
+```
+
+Running `sw translations` without a subcommand prints the menu, an unknown subcommand prints `Unknown command`. The reload iterates the loaded plugins in one pass, so a plugin whose translation files cannot be parsed - no `en.jsonc`, invalid JSON - aborts the reload with `Failed to execute command` logged and the remaining plugins keep their previous translations. See [Translations](/docs/development/translations).
+
+## Plugin Commands
+
+`sw cmds [page]` lists the commands registered by plugins through `Core.Command`, 20 per page - see [Commands](/docs/development/commands).
+
+```text
+Commands (page 1/1, 3 total):
+  01 [MyPlugin] sw_heal - Heals yourself
+       Raw: no, Aliases: sw_hp, h (raw), Permission: admins.commands.heal
+  02 [MyPlugin] sw_ping - SwiftlyS2 registered command
+       Raw: no, Aliases: (none), Permission: (none)
+```
+
+- Commands are grouped by plugin and sorted by plugin name, then by command name.
+- The first line shows the plugin, the registered command name and its help text.
+- The second line shows whether the command is registered raw (without the `sw_` prefix), its aliases - with `(raw)` marking aliases registered raw, `(none)` when there are none - and its required permission, `(none)` when empty.
+- `page` is the first numeric argument; values below `1` fall back to `1`, and a page past the last one answers `Page 4 out of range. Total pages: 2`.
+- `Use 'sw cmds 2' to see the next page.` is printed when there are more pages, and `No commands registered.` when no plugin registered a command.
+
+## Other Core Commands
+
+`buildinfo` is registered next to `sw` as a separate raw command. It prints the native version as `SwiftlyS2 v<version>`, e.g. `SwiftlyS2 v1.0.0`, which makes it useful for scripts that only need the version string.
+
+## Notes
+
+- Subcommand names are trimmed and matched case-insensitively, so `sw STATUS` works.
+- `sw help` prints the whole list; every menu subcommand without its own subcommand prints just that menu.
+- The allocation rates and heap numbers from `sw memory` are samples, not exact counters - see [Memory](#memory).
+- `sw memory enable` and `sw memory disable` change state only; nothing is written back to `core.jsonc`, so allocation tracking is off again after a restart.
+- `sw plugins load`/`unload`/`reload` and `sw ext load`/`unload` change the running server only - the plugins and extensions loaded on startup still follow `ManualLoadPlugins` and `PluginLoadOrder`.
+- `sw confilter enable`/`disable` likewise only toggle the runtime state while `ConsoleFilter` in `core.jsonc` applies again after a restart - see [Console Filter](/docs/resources/console-filter).
