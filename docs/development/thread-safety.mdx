@@ -29,6 +29,23 @@ else
 
 Not every callback you register runs on the game thread, and the API says so where it doesn't. <ApiRef name="IEventSubscriber" member="OnConsoleOutput" /> (`Core.Event.OnConsoleOutput`) is the one to watch: its callbacks run on the dedicated console dispatch thread, so schedule anything it does to game state onto the game thread first - see [Core Events](/docs/development/core-events).
 
+## Sharing State Across Threads
+
+State that a background flow and the game thread both touch doesn't need a
+dispatch when it goes through one of the thread-safe containers the API ships in
+the `SwiftlyS2.Shared.Misc` namespace:
+
+| Type                            | Description                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------------- |
+| <ApiRef name="Atomic`1" />      | A thread-safe cell, the counterpart of C++ `std::atomic<T>`                              |
+| <ApiRef name="AtomicArray`1" /> | A fixed-size array whose elements are each a thread-safe cell, stored contiguously       |
+| <ApiRef name="CBitVector" />    | A fixed-size, thread-safe bit vector made of 64-bit words - not the game's `CBitVec` type |
+
+They are safe to use from any thread, so reach for one of them instead of a plain
+field when a callback documented as off the game thread (e.g. `OnConsoleOutput`)
+writes to the same value as your tick code. See
+[Atomics](/docs/development/atomics) for their members and usage.
+
 ## Dispatching to the Main Thread
 
 The `*Async` counterparts listed further down already dispatch for you, so an `async` flow can call them directly. Everything else goes through <ApiRef name="ISchedulerService" /> (<ApiRef name="ISwiftlyCore" member="Scheduler" />), which has these ways to hand a call back to the game thread:
@@ -51,11 +68,20 @@ public Task NotifyAsync(IPlayer player)
 }
 ```
 
+Because the already-on-the-game-thread case runs the callback inline, an async callback would only *start* there - its continuation can resume in an async context instead, which is exactly the safety this method exists to guarantee. That is why `QueueOrNow(Func<Task?>)` and `QueueOrNow<T>(Func<Task<T?>>)` are `[Obsolete]` and throw `InvalidOperationException` instead of running the callback.
+
 The awaitable variants take either an `Action` (returning `Task`) or a `Func<T>` (returning `Task<T>`):
 
 ```csharp
 int computedValue = await Core.Scheduler.NextTickAsync(() => 42);
 ```
+
+Each of the awaitable dispatch methods also has a state-passing overload, in both
+`<TState>` and `<TState, TResult>` forms - `NextTickAsync(state, task)`,
+`NextWorldUpdateAsync(state, task)` and `QueueOrNow(state, task, onWorldUpdate)`.
+They take the state as an argument to a `static` lambda instead of capturing it,
+so nothing is allocated per call; `NextTick` and `NextWorldUpdate` themselves
+take no state.
 
 <Callout type="warning">
     Don't pass an async callback (`Func<Task>`/`Func<Task<T>>`) to `NextTick`, `NextWorldUpdate`, `QueueOrNow` or their awaitable variants - those overloads are `[Obsolete]` and throw `InvalidOperationException`, since an async callback isn't guaranteed to resume on the game thread. Use the plain `Action`/`Func<T>` overloads instead.
@@ -117,3 +143,5 @@ Find sync calls to thread-unsafe APIs running after an `await`, or inside a call
 See [Swiftly Core](/docs/development/swiftly-core) for `Core.IsGameThread` and `Core.Scheduler`.
 
 See [Scheduler](/docs/development/scheduler) for the full scheduling API.
+
+See [Atomics](/docs/development/atomics) for `Atomic<T>`, `AtomicArray<T>` and `CBitVector`.

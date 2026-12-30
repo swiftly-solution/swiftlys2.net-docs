@@ -1,0 +1,178 @@
+---
+title: Atomics
+---
+
+The `SwiftlyS2.Shared.Misc` namespace ships three thread-safe containers for state that more than one thread touches: <ApiRef name="Atomic`1" />, <ApiRef name="AtomicArray`1" /> and <ApiRef name="CBitVector" />. They can be used from any thread, so reach for one of them instead of a plain field when a callback documented as off the game thread writes to the same value as your tick code - see [Thread Safety](/docs/development/thread-safety).
+
+## Atomic<T>
+
+<ApiRef name="Atomic`1" /> is a thread-safe cell, the counterpart of C++ `std::atomic<T>`. It stores a primitive, an enum or a reference type:
+
+```csharp
+using SwiftlyS2.Shared.Misc;
+
+private readonly Atomic<int> _kills = new();       // default-initialized
+private readonly Atomic<string> _lastWinner = new("none");
+```
+
+Every operation is atomic and acts as a full memory barrier, except `Load` on 4- and 8-byte types, which is an acquire load. For reference types the cell holds a reference: reads and writes are atomic, and `CompareExchange` / `TryCompareExchange` compare by reference, not by value.
+
+### Members
+
+| Member                                                     | Signature                                              | Returns                                                                                       |
+| ---------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `Atomic`                                                   | `Atomic(T initialValue = default!)`                    | -                                                                                             |
+| `Value`                                                    | `T Value { get; set; }`                                | the current value; setting it stores the new value (`load` / `store`)                         |
+| `Load`                                                     | `T Load()`                                             | the current value                                                                             |
+| `Store`                                                    | `void Store(T newValue)`                               | -                                                                                             |
+| `Exchange`                                                 | `T Exchange(T newValue)`                               | the previous value                                                                            |
+| `CompareExchange`                                          | `T CompareExchange(T newValue, T comparand)`           | the previous value; stores `newValue` only if the current value equals `comparand`            |
+| `TryCompareExchange`                                       | `bool TryCompareExchange(ref T expected, T desired)`   | whether the exchange happened (`compare_exchange_strong`); on failure `expected` is overwritten with the value actually found |
+
+An `Atomic<T>` also converts implicitly to `T` (like the C++ `operator T`), which reads the current value, and `ToString()` returns the loaded value's string form:
+
+```csharp
+int kills = _kills; // implicit conversion, same as _kills.Load()
+
+int expected = _kills.Value;
+if (!_kills.TryCompareExchange(ref expected, expected + 1))
+{
+    // expected now holds the value that was actually found
+}
+```
+
+### Integer Extensions
+
+<ApiRef name="AtomicExtensions" /> adds arithmetic and bitwise operations to <ApiRef name="Atomic`1" />. All of them are `where T : struct, IBinaryInteger<T>` and are themselves atomic.
+
+| Member        | Signature                            | Returns                          |
+| ------------- | ------------------------------------ | -------------------------------- |
+| `FetchAdd`    | `T FetchAdd<T>(this Atomic<T> atomic, T operand)` | the value before the operation |
+| `FetchSub`    | `T FetchSub<T>(this Atomic<T> atomic, T operand)` | the value before the operation |
+| `FetchXor`    | `T FetchXor<T>(this Atomic<T> atomic, T operand)` | the value before the operation |
+| `FetchAnd`    | `T FetchAnd<T>(this Atomic<T> atomic, T operand)` | the value before the operation |
+| `FetchOr`     | `T FetchOr<T>(this Atomic<T> atomic, T operand)`  | the value before the operation |
+| `Add`         | `T Add<T>(this Atomic<T> atomic, T operand)`      | the value after the operation  |
+| `Sub`         | `T Sub<T>(this Atomic<T> atomic, T operand)`      | the value after the operation  |
+| `And`         | `T And<T>(this Atomic<T> atomic, T operand)`      | the value after the operation  |
+| `Or`          | `T Or<T>(this Atomic<T> atomic, T operand)`       | the value after the operation  |
+| `Xor`         | `T Xor<T>(this Atomic<T> atomic, T operand)`      | the value after the operation  |
+| `Increment`   | `T Increment<T>(this Atomic<T> atomic)`           | the value after the operation (adds one) |
+| `Decrement`   | `T Decrement<T>(this Atomic<T> atomic)`           | the value after the operation (subtracts one) |
+
+```csharp
+_kills.Increment();              // +1, returns the new value
+int before = _kills.FetchAdd(2); // returns the value before the +2
+int total = _kills.Add(5);       // returns the value after the +5
+```
+
+## AtomicArray<T>
+
+<ApiRef name="AtomicArray`1" /> is a fixed-size array whose elements are each a thread-safe cell, like <ApiRef name="Atomic`1" /> but stored contiguously. It supports value and reference types; reference loads are acquire loads and reference comparisons use identity. Indexes out of range throw `IndexOutOfRangeException`.
+
+```csharp
+private readonly AtomicArray<int> _damageByTeam = new(64);
+```
+
+### Members
+
+| Member                                       | Signature                                                              | Returns                                                                                       |
+| -------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `AtomicArray`                                | `AtomicArray(int length)`                                              | an array of `length` default-initialized cells; a negative length throws `ArgumentOutOfRangeException` |
+| `Length`                                     | `int Length { get; }`                                                  | number of cells                                                                               |
+| `Load`                                       | `T Load(int index)`                                                    | the element at `index`                                                                        |
+| `Store`                                      | `void Store(int index, T newValue)`                                     | -                                                                                             |
+| `Exchange`                                   | `T Exchange(int index, T newValue)`                                    | the previous value                                                                            |
+| `CompareExchange`                            | `T CompareExchange(int index, T newValue, T comparand)`                | the previous value; stores `newValue` only if the element equals `comparand`                  |
+| `TryCompareExchange`                         | `bool TryCompareExchange(int index, ref T expected, T desired)`        | whether the exchange happened; on failure `expected` is overwritten with the value actually found |
+
+<ApiRef name="AtomicArrayExtensions" /> mirrors <ApiRef name="AtomicExtensions" /> and takes the element's index as its first argument. All of them are `where T : struct, IBinaryInteger<T>` and are atomic per element:
+
+| Member        | Signature                                                       | Returns                                   |
+| ------------- | --------------------------------------------------------------- | ----------------------------------------- |
+| `FetchAdd`    | `T FetchAdd<T>(this AtomicArray<T> array, int index, T operand)` | the value before the operation           |
+| `FetchSub`    | `T FetchSub<T>(this AtomicArray<T> array, int index, T operand)` | the value before the operation           |
+| `FetchXor`    | `T FetchXor<T>(this AtomicArray<T> array, int index, T operand)` | the value before the operation           |
+| `FetchAnd`    | `T FetchAnd<T>(this AtomicArray<T> array, int index, T operand)` | the value before the operation           |
+| `FetchOr`     | `T FetchOr<T>(this AtomicArray<T> array, int index, T operand)`  | the value before the operation           |
+| `Add`         | `T Add<T>(this AtomicArray<T> array, int index, T operand)`      | the value after the operation            |
+| `Sub`         | `T Sub<T>(this AtomicArray<T> array, int index, T operand)`      | the value after the operation            |
+| `And`         | `T And<T>(this AtomicArray<T> array, int index, T operand)`      | the value after the operation            |
+| `Or`          | `T Or<T>(this AtomicArray<T> array, int index, T operand)`       | the value after the operation            |
+| `Xor`         | `T Xor<T>(this AtomicArray<T> array, int index, T operand)`      | the value after the operation            |
+| `Increment`   | `T Increment<T>(this AtomicArray<T> array, int index)`           | the value after the operation (adds one) |
+| `Decrement`   | `T Decrement<T>(this AtomicArray<T> array, int index)`           | the value after the operation (subtracts one) |
+
+```csharp
+_damageByTeam.Add(teamIndex, 25);          // returns the new total for that team
+int total = _damageByTeam.Load(teamIndex); // plain read of one element
+```
+
+## CBitVector
+
+<ApiRef name="CBitVector" /> is a fixed-size, thread-safe bit vector made of 64-bit words. Every bit is addressed by an `int` index from `0` to `Length - 1`.
+
+<Callout type="warning">
+    `CBitVector` is a managed helper type and not part of the game data types.
+    The game variant is `CBitVec` (`ICBitVec`, `CBitVec64`, `CBitVec4096`,
+    `CBitVec16384` in the `SwiftlyS2.Shared.Natives` namespace) - use `CBitVec`
+    when a signature expects the game type.
+</Callout>
+
+```csharp
+private readonly CBitVector _seen = new(1024);
+
+public void OnRoundStart()
+{
+    _seen.ClearAll();
+}
+
+public void MarkSeen(int index)
+{
+    if (!_seen.Set(index))
+    {
+        // the bit was not set before - first time seen
+    }
+}
+```
+
+### Members
+
+| Member       | Signature                       | Returns                                                                                                    |
+| ------------ | ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `CBitVector` | `CBitVector(int length)`        | a vector with every bit cleared; a negative length throws `ArgumentOutOfRangeException`                     |
+| `Length`     | `int Length { get; }`           | number of addressable bits                                                                                  |
+| `Count`      | `int Count { get; }`            | number of bits currently set, maintained incrementally so reading it is O(1)                                |
+| `QWordCount` | `int QWordCount { get; }`       | number of 64-bit words backing the vector                                                                   |
+| `IsBitSet`   | `bool IsBitSet(int bit)`        | whether `bit` is set; out-of-range bits read as not set                                                     |
+| `Set`        | `bool Set(int bit)`             | whether the bit was already set; out-of-range bits are ignored                                              |
+| `Clear`      | `bool Clear(int bit)`           | whether the bit was set before; out-of-range bits are ignored                                               |
+| `GetQWord`   | `ulong GetQWord(int qword)`     | one whole 64-bit word, or `0` when `qword` is out of range                                                  |
+| `SetDWord`   | `void SetDWord(int dword, uint value)` | -                                                                                                    |
+| `ClearAll`   | `void ClearAll()`               | -                                                                                                           |
+| `SetAll`     | `void SetAll()`                 | -                                                                                                           |
+| `CopyFrom`   | `void CopyFrom(CBitVector source)` | -                                                                                                        |
+| `Filter`     | `void Filter(CBitVector filter)` | -                                                                                                          |
+| `GetSetBits` | `SetBitEnumerable GetSetBits()` | the index of every set bit in ascending order                                                               |
+
+`Set` and `Clear` act on a single bit atomically, and `IsBitSet` / `GetQWord` read a single word atomically; `Count` is maintained incrementally as bits change. The whole-vector operations apply their change one 64-bit word at a time, so a thread reading the vector concurrently can see a partially applied result.
+
+`SetDWord` overwrites one 32-bit half of a 64-bit word (`dword` 0 is the low half of qword 0) and leaves the other half untouched; out-of-range `dword` indexes are ignored, and the padding bits of the last word stay 0. `SetAll` sets every bit in `Length`, and its padding bits likewise stay 0.
+
+`CopyFrom` copies every word of `source` into this vector, and `Filter` clears every bit of this vector that is set in `filter` (`this &= ~filter`). Both throw `ArgumentNullException` when the argument is `null` and `ArgumentException` when its `Length` differs from this vector's.
+
+## Set Bit Enumeration
+
+`GetSetBits()` returns a `SetBitEnumerable`, an allocation-free `readonly struct` implementing `IEnumerable<int>`. Its `GetEnumerator()` returns a `SetBitEnumerator` struct, so iterating with `foreach` allocates nothing:
+
+```csharp
+foreach (int bit in _seen.GetSetBits())
+{
+    // bit is set, yielded in ascending order
+}
+
+int count = _seen.Count;        // O(1)
+int words = _seen.QWordCount;   // 16 for a 1024-bit vector
+```
+
+`SetBitEnumerator` follows the usual enumerator contract: `Current` is the current index, `MoveNext()` advances to the next set bit in ascending order and returns `false` when there are none left, `Dispose()` does nothing, and `Reset()` throws `NotSupportedException`.

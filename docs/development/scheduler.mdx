@@ -45,12 +45,39 @@ await Core.Scheduler.QueueOrNow(() => player.SendChat("Hello!"));
 int value = await Core.Scheduler.QueueOrNow(() => 42, onWorldUpdate: true);
 ```
 
-That makes it the one to reach for in helper code that can be called from either
-context; when you already know you are off the game thread, `NextTick` is enough.
+`onWorldUpdate` only affects the queued case - the callback still runs
+immediately when the caller is on the game thread. That makes `QueueOrNow` the
+one to reach for in helper code that can be called from either context; when you
+already know you are off the game thread, `NextTick` is enough.
 
 <Callout type="warning">
 Don't pass an async callback (`Func<Task>`/`Func<Task<T>>`) to `NextTick`, `NextTickAsync`, `NextWorldUpdate`, `NextWorldUpdateAsync` or `QueueOrNow` - those overloads are `[Obsolete]` and throw `InvalidOperationException`, since an async callback can resume on a different thread and break the main-thread guarantee these methods exist for. Use the plain `Action`/`Func<T>` overloads instead.
 </Callout>
+
+### Passing State Instead of Capturing It
+
+`NextTickAsync`, `NextWorldUpdateAsync` and `QueueOrNow` each have overloads that
+take the state as an argument instead of capturing it, in both `<TState>` and
+`<TState, TResult>` forms. Passed to a `static` lambda, the state needs no
+closure or delegate per call - worth it for a dispatch that runs every tick.
+`NextTick` and `NextWorldUpdate` themselves take no state:
+
+```csharp
+await Core.Scheduler.NextTickAsync(player, static p => p.SendChat("Hello!"));
+
+int slot = await Core.Scheduler.NextWorldUpdateAsync(player, static p => p.Slot);
+
+await Core.Scheduler.QueueOrNow(player, static p => p.SendChat("Hello!"), onWorldUpdate: true);
+```
+
+The overloads, all of which hand `state` to the callback when it runs:
+
+- <ApiRef name="ISchedulerService" member="NextTickAsync" /> `Task NextTickAsync<TState>(TState state, Action<TState> task)` - completes once `task` has run on the next tick.
+- <ApiRef name="ISchedulerService" member="NextTickAsync" /> `Task<TResult> NextTickAsync<TState, TResult>(TState state, Func<TState, TResult> task)` - the value returned by `task`.
+- <ApiRef name="ISchedulerService" member="NextWorldUpdateAsync" /> `Task NextWorldUpdateAsync<TState>(TState state, Action<TState> task)` - completes once `task` has run on the next world update.
+- <ApiRef name="ISchedulerService" member="NextWorldUpdateAsync" /> `Task<TResult> NextWorldUpdateAsync<TState, TResult>(TState state, Func<TState, TResult> task)` - the value returned by `task`.
+- <ApiRef name="ISchedulerService" member="QueueOrNow" /> `Task QueueOrNow<TState>(TState state, Action<TState> task, bool onWorldUpdate = false)` - completes once `task` has run, already completed when it ran immediately.
+- <ApiRef name="ISchedulerService" member="QueueOrNow" /> `Task<TResult> QueueOrNow<TState, TResult>(TState state, Func<TState, TResult> task, bool onWorldUpdate = false)` - the value returned by `task`.
 
 ## Timer APIs
 
@@ -143,7 +170,7 @@ you always get one of the steps below from its static helpers:
 
 ## Members
 
-<ApiRef name="ISchedulerService" /> members, in the `SwiftlyS2.Shared.Scheduler` namespace:
+<ApiRef name="ISchedulerService" /> members, in the `SwiftlyS2.Shared.Scheduler` namespace - the state-passing overloads are listed under Passing State Instead of Capturing It above:
 
 | Member                                                                    | Signature                                                                     | Returns                                        |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------- |

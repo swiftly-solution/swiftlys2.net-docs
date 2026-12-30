@@ -55,7 +55,7 @@ public void OnClientConnected(IOnClientConnectedEvent @event)
 }
 ```
 
-The other events with a settable `Result` are `OnCommandExecuteHook` (only in the `Pre` pass), `OnFindTargettedPlayers` (where it only skips the remaining handlers for the current candidate - veto candidates through `IsMatch` instead) and the obsolete `OnEntityTakeDamage`, `OnWeaponServicesDropWeaponHook`, `OnEntityIdentityAcceptInputHook` and `OnEntityFireOutputHook`. What each <ApiRef name="HookResult" /> value does to the remaining hooks and the original call is described in [Native Functions and Hooks](/docs/development/native-functions-and-hooks#hook-modes-and-results).
+The other `Core.Event` callbacks with a settable `Result` are `OnCommandExecuteHook` (only in the `Pre` pass) and `OnFindTargettedPlayers` (where it only skips the remaining handlers for the current candidate - veto candidates through `IsMatch` instead). The entity I/O event objects <ApiRef name="IOnEntityFireOutputHookEvent" /> and <ApiRef name="IOnEntityIdentityAcceptInputHookEvent" /> carry a settable `Result` as well, but they aren't `Core.Event` events - they're delivered to the entity output/input handlers (see [Entity](/docs/development/entity)). What each <ApiRef name="HookResult" /> value does to the remaining hooks and the original call is described in [Native Functions and Hooks](/docs/development/native-functions-and-hooks#hook-modes-and-results).
 
 ## Unsubscribing
 
@@ -84,15 +84,15 @@ public override void Unload()
 
 ## Hot Path Events
 
-`OnTick`, `OnWorldUpdate`, and the obsolete `OnClientProcessUsercmds` are the hot-path callbacks - the first two fire every tick/frame, `OnClientProcessUsercmds` once per user-command batch of a client. `OnFindTargettedPlayers` also runs once per candidate while a target string is resolved. Keep handlers allocation-free and cheap; push anything heavier to a scheduled task or a flag.
+`OnTick` and `OnWorldUpdate` are the hot-path callbacks - `OnTick` fires once per game tick, `OnWorldUpdate` on every world update. `OnFindTargettedPlayers` also runs once per candidate while a target string is resolved. Keep handlers allocation-free and cheap; push anything heavier to a scheduled task or a flag.
 
 `OnTick` doesn't run while the server is in hibernation, `OnWorldUpdate` does.
 
-## Deprecated Hook-Style Events
+## Removed Hook-Style Events
 
-Several `Core.Event` members that used to be the only way to intercept a native call are `[Obsolete]` in favor of the more structured [`Core.GameHooks`](/docs/development/native-functions-and-hooks) categories - separate pre/post delegates and a richer context object instead of one generic event:
+The hook-style `Core.Event` members that used to be the only way to intercept a native call are no longer on <ApiRef name="IEventSubscriber" />. They're covered by the `Pre`/`Post` hooks of the [`Core.GameHooks`](/docs/development/native-functions-and-hooks) categories instead - separate pre/post delegates and a typed context struct instead of one generic event:
 
-| Obsolete event                                              | Use instead                                          |
+| Removed event                                               | Use instead                                          |
 | ----------------------------------------------------------- | ---------------------------------------------------- |
 | `OnClientProcessUsercmds`                                   | `Core.GameHooks.Controller.ProcessUsercmds`          |
 | `OnEntityTakeDamage`                                        | `Core.GameHooks.Entities.TakeDamage`                 |
@@ -105,28 +105,11 @@ Several `Core.Event` members that used to be the only way to intercept a native 
 | `OnEntityIdentityAcceptInputHook`                           | `Core.GameHooks.Entities.AcceptInput`                |
 | `OnEntityFireOutputHook`                                    | `Core.GameHooks.Entities.FireOutput`                 |
 
-The event objects of these hooks are `[Obsolete]` as well, so a handler that takes one of them produces a compiler warning too. The exceptions are `IOnEntityStartTouchEvent`, `IOnEntityTouchEvent`, `IOnEntityEndTouchEvent`, `IOnEntityIdentityAcceptInputHookEvent` and `IOnEntityFireOutputHookEvent` - those stay non-obsolete, and the last two are also the event objects the entity I/O handlers receive (see [Entity](/docs/development/entity)).
-
-Their event objects still carry the parameters they always did:
-
-| Obsolete event                                              | Event object                                                                                                                  | Members                                                                                                                                                                                                                                          |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `OnClientProcessUsercmds`                                   | <ApiRef name="IOnClientProcessUsercmdsEvent" />                                                                                | `PlayerId` (`int`), `Usercmds` (`List<CSGOUserCmdPB>`), `Paused` (`bool`), `Margin` (`float`)                                                                                                                                                     |
-| `OnEntityTakeDamage`                                        | <ApiRef name="IOnEntityTakeDamageEvent" />                                                                                     | `Entity` (`CEntityInstance`), `Info` (`ref CTakeDamageInfo`), `DamageResult` (`ref CTakeDamageResult`), settable `Result` (`HookResult`)                                                                                                          |
-| `OnEntityStartTouch` / `OnEntityTouch` / `OnEntityEndTouch` | <ApiRef name="IOnEntityStartTouchEvent" /> / <ApiRef name="IOnEntityTouchEvent" /> / <ApiRef name="IOnEntityEndTouchEvent" />   | `Entity` (`CBaseEntity`), `OtherEntity` (`CBaseEntity`)                                                                                                                                                                                          |
-| `OnItemServicesCanAcquireHook`                              | <ApiRef name="IOnItemServicesCanAcquireHookEvent" />                                                                           | `ItemServices` (`CCSPlayer_ItemServices`), `EconItemView` (`CEconItemView`), `WeaponVData` (`CCSWeaponBaseVData?`), `AcquireMethod` (`AcquireMethod`), `OriginalResult` (`AcquireResult`), `SetAcquireResult(AcquireResult)`                       |
-| `OnWeaponServicesCanUseHook`                                | <ApiRef name="IOnWeaponServicesCanUseHookEvent" />                                                                             | `WeaponServices` (`CCSPlayer_WeaponServices`), `Weapon` (`CCSWeaponBase`), `OriginalResult` (`bool`), `SetResult(bool)`                                                                                                                            |
-| `OnWeaponServicesDropWeaponHook`                            | <ApiRef name="IOnWeaponServicesDropWeaponHook" />                                                                              | `WeaponServices` (`CCSPlayer_WeaponServices`), `Weapon` (`CBasePlayerWeapon?`), `SwappingWeapon` (`bool`), settable `Result` (`HookResult`)                                                                                                       |
-| `OnMovementServicesRunCommandHook`                          | <ApiRef name="IOnMovementServicesRunCommandHookEvent" />                                                                       | `MovementServices` (`CCSPlayer_MovementServices`), `ButtonState` (`CInButtonState`), `UserCmdPB` (`CSGOUserCmdPB`)                                                                                                                                |
-| `OnPlayerPawnPostThink`                                     | <ApiRef name="IOnPlayerPawnPostThinkHookEvent" />                                                                              | `PlayerPawn` (`CCSPlayerPawn`)                                                                                                                                                                                                                    |
-| `OnEntityIdentityAcceptInputHook`                           | <ApiRef name="IOnEntityIdentityAcceptInputHookEvent" />                                                                        | `Identity` (`CEntityIdentity`), `EntityInstance` (`CEntityInstance`), `DesignerName` (`string`), `InputName` (`string`), `Activator` (`CEntityInstance?`), `Caller` (`CEntityInstance?`), `VariantValue` (`ref CVariant<CVariantDefaultAllocator>`), `OutputId` (`int`), settable `Result` (`HookResult`) |
-| `OnEntityFireOutputHook`                                    | <ApiRef name="IOnEntityFireOutputHookEvent" />                                                                                 | `EntityIO` (`ref CEntityIOOutput`), `DesignerName` (`string`), `OutputName` (`string`), `Activator` (`CEntityInstance?`), `Caller` (`CEntityInstance?`), `VariantValue` (`ref CVariant<CVariantDefaultAllocator>`), `Delay` (`float`), settable `Result` (`HookResult`) |
-
-`IOnEntityTakeDamageEvent.DamageResult` throws `InvalidOperationException` when the native call did not provide a result - the `Core.GameHooks.Entities.TakeDamage` context exposes the nullable native result instead.
+The matching hook event objects (e.g. `IOnClientProcessUsercmdsEvent`, `IOnEntityTakeDamageEvent`, `IOnWeaponServicesCanUseHookEvent`) are gone along with the events, so a handler has to be rewritten against the game hook context - `[GameHookHandler]` is the attribute equivalent of `[EventListener<T>]` here (see [Using Attributes](/docs/development/using-attributes)). The entities' I/O event objects <ApiRef name="IOnEntityFireOutputHookEvent" /> and <ApiRef name="IOnEntityIdentityAcceptInputHookEvent" /> are the exception: they stay, because the entity output/input handlers take them.
 
 ## Event Reference
 
-Each parameter interface lives under `SwiftlyS2.Shared.Events` and exposes only the fields relevant to that callback. The delegate on <ApiRef name="EventDelegates" /> has the same name as the `Core.Event` member - `OnEntityFireOutputHook` is the exception, its delegate is `EventDelegates.OnEntityFireOutputHookEvent`.
+Each parameter interface lives under `SwiftlyS2.Shared.Events` and exposes only the fields relevant to that callback. The delegate on <ApiRef name="EventDelegates" /> has the same name as the `Core.Event` member it serves and receives that member's `IOn*Event` object - `OnStartupServer`, `OnTick`, `OnWorldUpdate` and `OnSteamAPIActivated` are the exceptions, they take no event object.
 
 ### Client Lifecycle
 
@@ -186,6 +169,13 @@ public void OnFindTargettedPlayers(IOnFindTargettedPlayersEvent @event)
 ### UI
 
 - `OnCustomHudClicked` - <ApiRef name="IOnCustomHudClickedEvent" />: `PlayerId` (`int`), `CustomHudLayout` (`CCSCustomHudLayout`), `ButtonId` (`string`). See [Custom HUD](/docs/development/custom-hud).
+
+### Entity I/O
+
+Two more event objects live in the same namespace, but they aren't `Core.Event` events - the entity output/input handlers registered through `Core.EntitySystem` or the `[EntityOutputHandler]`/`[EntityInputHandler]` attributes receive them (see [Entity](/docs/development/entity)):
+
+- <ApiRef name="IOnEntityFireOutputHookEvent" /> - `EntityIO` (`ref CEntityIOOutput`), `DesignerName` (`string`), `OutputName` (`string`), `Activator` (`CEntityInstance?`), `Caller` (`CEntityInstance?`), `VariantValue` (`ref CVariant<CVariantDefaultAllocator>`), `Delay` (`float`), settable `Result` (`HookResult`).
+- <ApiRef name="IOnEntityIdentityAcceptInputHookEvent" /> - `Identity` (`CEntityIdentity`), `EntityInstance` (`CEntityInstance`), `DesignerName` (`string`), `InputName` (`string`), `Activator` (`CEntityInstance?`), `Caller` (`CEntityInstance?`), `VariantValue` (`ref CVariant<CVariantDefaultAllocator>`), `OutputId` (`int`), settable `Result` (`HookResult`).
 
 ## ClientKind and KeyKind
 

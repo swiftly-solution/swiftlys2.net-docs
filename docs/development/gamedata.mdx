@@ -1,0 +1,222 @@
+---
+title: GameData
+---
+
+SwiftlyS2's game data system lets your plugin ship its own signature, offset and patch definitions and resolve them at runtime, through `Core.GameData` (<ApiRef name="ISwiftlyCore" member="GameData" />, type <ApiRef name="IGameDataService" />).
+
+## Service Members
+
+`Type` is the type of the property, or the return type of the method:
+
+| Member | Type | Description |
+|---|---|---|
+| <ApiRef name="IGameDataService" member="HasSignature" /> | `bool` | Whether a signature exists, for `(string signatureName)` |
+| <ApiRef name="IGameDataService" member="GetSignature" /> | `nint` | Address of a signature, for `(string signatureName)` |
+| <ApiRef name="IGameDataService" member="TryGetSignature" /> | `bool` | Whether a signature was found, for `(string signatureName, out nint signature)` |
+| <ApiRef name="IGameDataService" member="HasOffset" /> | `bool` | Whether an offset exists, for `(string offsetName)` |
+| <ApiRef name="IGameDataService" member="GetOffset" /> | `int` | Value of an offset, for `(string offsetName)` |
+| <ApiRef name="IGameDataService" member="TryGetOffset" /> | `bool` | Whether an offset was found, for `(string offsetName, out nint offset)` |
+| <ApiRef name="IGameDataService" member="HasPatch" /> | `bool` | Whether a patch exists, for `(string patchName)` |
+| <ApiRef name="IGameDataService" member="ApplyPatch" /> | `void` | Applies a patch, for `(string patchName)` |
+| <ApiRef name="IGameDataService" member="RevertPatch" /> | `void` | Reverts an applied patch, for `(string patchName)` |
+
+Lookups fall back to the game data SwiftlyS2 itself ships for the running game, so names defined there resolve through the same methods. Your plugin's own entries win on a name clash.
+
+## Files
+
+Three optional files, all in a `resources/gamedata/` folder inside your plugin:
+
+| File | Contents |
+|---|---|
+| `signatures.jsonc` | Signature name mapped to its byte pattern and/or search |
+| `offsets.jsonc` | Offset name mapped to its per-platform value |
+| `patches.jsonc` | Patch name mapped to the signature it patches and the replacement bytes |
+
+They are JSON with comments (`//`) and trailing commas allowed, and are read once when the plugin loads - a file that does not exist is skipped. A file that fails to parse is logged as `Failed to load game data.` and stops the remaining files from loading.
+
+## Signatures
+
+Each key in `signatures.jsonc` is a signature name, and its value takes these fields:
+
+| Field | Type | Description |
+|---|---|---|
+| `lib` | `string` | Module to look the signature up in, e.g. `server` or `client` |
+| `windows` | `string` | Byte pattern for Windows |
+| `linux` | `string` | Byte pattern for Linux |
+| `search` | `object` or `array` | Fallback used when the pattern is missing or no longer matches |
+
+Only the field for the running platform is used (`windows` on Windows, `linux` everywhere else), so the two patterns can differ per platform. Both can be omitted when `search` is present. When the pattern for the running platform is empty and there is no `search`, the entry is skipped without a message.
+
+```jsonc
+{
+  "MyPlugin::PlayerRunCommand": {
+    "lib": "server",
+    "windows": "40 53 48 83 EC 20 48 8B D9 E8",
+    "linux": "55 48 89 E5 41 57 41 56 41 55"
+  }
+}
+```
+
+### Symbol Names
+
+A value that starts with `@` and contains no space is a symbol name instead of a byte pattern: the text after `@` is looked up in the module's symbol table, which is cheaper and survives most updates.
+
+```jsonc
+{
+  "MyPlugin::SomeExportedFunction": {
+    "lib": "server",
+    "windows": "@SomeExportedFunction",
+    "linux": "@SomeExportedFunction"
+  }
+}
+```
+
+## Search Fallback
+
+`search` locates the function by what it references instead of by its bytes, so the signature keeps working when an update changes the pattern. The pattern is always tried first; the search only runs when the pattern is missing, or when it no longer matches the module. If the search finds the function while a pattern was present, SwiftlyS2 logs `The pattern of signature <name> is outdated, it was found by its search.` as a warning.
+
+```jsonc
+{
+  "MyPlugin::SomeFunction": {
+    "lib": "server",
+    "windows": "DE AD BE EF DE AD BE EF DE AD BE EF",
+    "search": { "string": "SomeFunction: value %d is out of range\n" }
+  }
+}
+```
+
+`search` is either one condition set or an array of condition sets. An array holds alternatives - each element is a complete condition set, and they are tried in turn until one of them resolves to exactly one function:
+
+```jsonc
+{
+  "MyPlugin::OtherFunction": {
+    "lib": "server",
+    "search": [
+      { "string": "MyPlugin::NoSuchString" },
+      { "argument": { "base": { "string": "plant_bomb could not create a bomb.\n" }, "string": "BombPlanted" } }
+    ]
+  }
+}
+```
+
+### Conditions
+
+A condition set is an object. Every condition in it has to hold for the same function, and every condition accepts a single value or an array of values - an array lists alternatives, any one of which satisfies that condition. Condition names are lowercase and case-sensitive.
+
+| Condition | Accepts | Matches a function that |
+|---|---|---|
+| `string` | `string` or `string[]` | References this string literal |
+| `convar` | `string` or `string[]` | References the convar with this name |
+| `concommand` | `string` or `string[]` | References the concommand with this name |
+| `vtable` | `string` or `string[]` | Is an entry of the vtable of the class with this name |
+| `vfunc` | `string` or `string[]` | References the virtual function with this name |
+| `argument` | `object` | Passes the conditions inside `argument` to a function matched by `argument.base` |
+| `call` | `object` | Calls a function matched by `call.base`, with `call.after` holding conditions on the references that follow the call |
+
+`argument` and `call` are the only conditions that take an object, and they nest a whole search inside themselves. `argument.base` and `call.base` each accept one condition set or an array of alternatives, so a helper function can itself be described by several conditions or by a fallback chain.
+
+```jsonc
+{
+  "MyPlugin::CallsHelper": {
+    "lib": "server",
+    "search": {
+      "call": {
+        "base": { "convar": "sv_cheats" },
+        "after": { "string": "MyPlugin::cheats", "concommand": "myplugin_toggle" }
+      }
+    }
+  }
+}
+```
+
+A search that resolves to more than one function is an error, not a guess: SwiftlyS2 logs `The search of signature <name> matches several functions.` and the signature is not loaded - narrow it down with more conditions. A search that matches nothing logs nothing of its own. A condition set can carry as many conditions as you need; the only requirements are that a set has at least one condition, that `argument` has at least one condition next to `base`, and that `call` has `base`.
+
+### Search Errors
+
+A malformed `search` is logged as `Failed to parse the search of signature <name>: <reason>`, and the entry then fails to load. The reasons:
+
+| Mistake | Reason |
+|---|---|
+| A condition name that is not one of the seven above, e.g. `"strings"` | `unknown field 'strings'` |
+| An `argument` without any condition of its own | `'argument' has nothing to search for` |
+| A `call` without `base` | `'call' has no 'base'` |
+| A key in `call` other than `base` or `after` | `unknown field 'call.<key>'` |
+| A condition set with no conditions at all | `search has no conditions` |
+| A condition set that is not an object | `expected an object` |
+
+## Offsets
+
+Each key in `offsets.jsonc` is an offset name, and both platform values are integers:
+
+| Field | Type | Description |
+|---|---|---|
+| `windows` | `int` | Offset for Windows |
+| `linux` | `int` | Offset for Linux |
+
+```jsonc
+{
+  // Offset of m_iHealth in CBaseEntity
+  "MyPlugin::m_iHealth": { "windows": 320, "linux": 328 }
+}
+```
+
+Provide both fields. <ApiRef name="IGameDataService" member="GetOffset" /> returns the value for the running platform as an `int`, and <ApiRef name="IGameDataService" member="TryGetOffset" /> returns it as an `nint`.
+
+## Patches
+
+Each key in `patches.jsonc` is a patch name:
+
+| Field | Type | Description |
+|---|---|---|
+| `signature` | `string` | Name of the signature the patch is written at |
+| `windows` | `string` | Bytes to write on Windows |
+| `linux` | `string` | Bytes to write on Linux |
+
+The bytes are hex, one byte per space-separated token. `signature` is resolved through the same service, so it can name a signature from your plugin's `signatures.jsonc` or one of SwiftlyS2's own.
+
+```jsonc
+{
+  "MyPlugin::NoRecoil": {
+    "signature": "MyPlugin::PlayerRunCommand",
+    "windows": "90 90 90 90 90",
+    "linux": "90 90 90 90 90"
+  }
+}
+```
+
+<ApiRef name="IGameDataService" member="ApplyPatch" /> reads the original bytes at the signature's address, stores them and then writes the patch bytes there, so the patch covers as many bytes as the string lists. Applying the same patch twice does nothing the second time, and <ApiRef name="IGameDataService" member="RevertPatch" /> writes the stored bytes back - it does nothing for a patch that was never applied. If the signature cannot be resolved, `ApplyPatch` throws `Failed to apply patch <name>, cannot find signature <signature>.`
+
+<Callout type="warning">
+    A patch is written at the address of a signature, so the signature must point at
+    the first byte you want to replace. Patches are reverted with
+    `RevertPatch` in `Unload` if the change should not outlive the plugin.
+</Callout>
+
+## Reading Game Data
+
+```csharp
+public override void Load(bool hotReload)
+{
+    if (Core.GameData.TryGetSignature("MyPlugin::PlayerRunCommand", out var address))
+    {
+        Core.Logger.LogInformation("PlayerRunCommand is at {Address}", address);
+    }
+
+    var healthOffset = Core.GameData.GetOffset("MyPlugin::m_iHealth");
+
+    if (Core.GameData.HasPatch("MyPlugin::NoRecoil"))
+    {
+        Core.GameData.ApplyPatch("MyPlugin::NoRecoil");
+    }
+}
+
+public override void Unload()
+{
+    if (Core.GameData.HasPatch("MyPlugin::NoRecoil"))
+    {
+        Core.GameData.RevertPatch("MyPlugin::NoRecoil");
+    }
+}
+```
+
+A signature that cannot be resolved logs `Failed to load signature <name>!`, on top of the reason logged while searching - if any - and the entry is simply missing from the service afterwards. Check <ApiRef name="IGameDataService" member="HasSignature" /> or use <ApiRef name="IGameDataService" member="TryGetSignature" /> instead of relying on the value of <ApiRef name="IGameDataService" member="GetSignature" />.
