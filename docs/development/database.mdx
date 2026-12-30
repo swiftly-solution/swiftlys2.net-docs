@@ -34,6 +34,8 @@ Connections are defined in `configs/database.jsonc` and referenced by name from 
 
 `default_connection` is the connection name a lookup falls back to when the requested name isn't found. Supported URI formats: `driver://user:password@host:port/database` for `mysql` and `postgresql`, and `sqlite://path/to/database.db` for `sqlite`.
 
+A URI can't carry `options`. For `sqlite`, a `?` in the URI isn't read as options and becomes part of the file name, so use the object format when you need options.
+
 ### Object Format and Options
 
 A connection can also be an object. Besides `driver`, `host`, `port`, `database`, `user`, `pass` and `timeout`, it takes an `options` field with the connection string keywords of the driver:
@@ -78,7 +80,7 @@ A connection can also be an object. Besides `driver`, `host`, `port`, `database`
                 "Journal Mode": "Wal",
                 "Foreign Keys": true,
                 "Cache Size": 4000,
-                "Default Timeout": 30
+                "Busy Timeout": 30000
             }
         }
     }
@@ -91,14 +93,33 @@ A connection can also be an object. Besides `driver`, `host`, `port`, `database`
 |---|---|---|
 | `mysql` | MySqlConnector | [Connection options](https://mysqlconnector.net/connection-options/) |
 | `postgresql` | Npgsql | [Connection string parameters](https://www.npgsql.org/doc/connection-string-parameters.html) |
-| `sqlite` | System.Data.SQLite | The properties of `SQLiteConnectionStringBuilder`, such as `Journal Mode`, `Foreign Keys`, `Cache Size`, `Default Timeout` and `Pooling` |
+| `sqlite` | System.Data.SQLite | The properties of `SQLiteConnectionStringBuilder`, such as `Journal Mode`, `Foreign Keys`, `Cache Size`, `Busy Timeout` and `Pooling` |
 
-Every keyword that the driver supports works, with the same names and synonyms as in its own connection string. Values can be strings, numbers or booleans. Options are applied after the other fields, so an option can override one of them, for example `Server`.
+Every keyword that the driver supports works, with the same names and synonyms as in its own connection string. Keys are matched ignoring case, spaces and underscores, so `Journal Mode`, `journal_mode` and `JournalMode` all set the same keyword. Values can be strings, numbers or booleans. Options are applied after the other fields, so an option can override one of them, for example `Server`.
+
+For `sqlite`, these options map to SQLite's PRAGMAs:
+
+| Option | Example | SQLite |
+|---|---|---|
+| `Journal Mode` / `journal_mode` | `"Wal"` | `PRAGMA journal_mode` |
+| `Foreign Keys` / `foreign_keys` | `true` | `PRAGMA foreign_keys` |
+| `Cache Size` / `cache_size` | `4000` | `PRAGMA cache_size` |
+| `Synchronous` / `synchronous` | `"Normal"` | `PRAGMA synchronous` |
+| `Busy Timeout` / `busy_timeout` | `30000` | `PRAGMA busy_timeout`, in milliseconds. How long a query waits for a locked database |
+| `Default Timeout` / `default_timeout` | `30` | Not a PRAGMA. The command timeout of the driver, in seconds |
 
 <Callout type="warning">
     A keyword or a value that the driver doesn't know is an error when the
     connection is requested.
 </Callout>
+
+### SQLite Paths
+
+The `database` of a `sqlite` object, and the path in a `sqlite://` URI, are resolved the same way:
+
+- A plain file name, such as `swiftlys2-local.db`, is placed in the core's `data` folder, `addons/swiftlys2/data/` by default.
+- A path that contains a `/`, such as `data/swiftlys2-detailed.db`, is relative to the game's `csgo` folder.
+- An absolute path is used as it is.
 
 ## Getting a Connection
 
