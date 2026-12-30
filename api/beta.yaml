@@ -41057,7 +41057,7 @@ categories:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> to redraw on this tick.
-      remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
+      remarks: Queried on clean ticks for visible components in the header, footer, and current body page (stopping early once a redraw is requested), so keep the check cheap. Animated text and live values are what this exists for; off-page body components are not queried until they enter the active page.
     - name: Render(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.InputComponent.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/InputComponent.cs#L115
@@ -42980,7 +42980,7 @@ categories:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> to redraw on this tick.
-      remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
+      remarks: Queried on clean ticks for visible components in the header, footer, and current body page (stopping early once a redraw is requested), so keep the check cheap. Animated text and live values are what this exists for; off-page body components are not queried until they enter the active page.
     - name: Render(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.Components.ProgressBarComponent.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/ProgressBarComponent.cs#L138
@@ -44339,7 +44339,7 @@ categories:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> to redraw on this tick.
-      remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
+      remarks: Queried on clean ticks for visible components in the header, footer, and current body page (stopping early once a redraw is requested), so keep the check cheap. Animated text and live values are what this exists for; off-page body components are not queried until they enter the active page.
     - name: RawText(IMenuSession)
       uid: SwiftlyS2.Shared.Menu.Components.TextComponent.RawText(SwiftlyS2.Shared.Menu.IMenuSession)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Components/TextComponent.cs#L148
@@ -45468,7 +45468,7 @@ categories:
       remarks: Use this for a per-entry explanation, or to advertise keys the component takes over through <xref href="SwiftlyS2.Shared.Menu.IMenuComponent.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)" data-throw-if-not-resolved="false"></xref>.
     - name: HandleActionAsync(MenuActionContext)
       uid: SwiftlyS2.Shared.Menu.IMenuComponent.HandleActionAsync(SwiftlyS2.Shared.Menu.MenuActionContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/IMenuComponent.cs#L100
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/IMenuComponent.cs#L102
       summary: Offers an action to this component before the menu handles it.
       declaration: ValueTask<bool> HandleActionAsync(MenuActionContext context)
       parameters:
@@ -45524,7 +45524,7 @@ categories:
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the component should be drawn.
     - name: NeedsRedraw(IMenuSession, DateTime)
       uid: SwiftlyS2.Shared.Menu.IMenuComponent.NeedsRedraw(SwiftlyS2.Shared.Menu.IMenuSession,System.DateTime)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/IMenuComponent.cs#L80
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/IMenuComponent.cs#L82
       summary: Whether this component needs a new frame even though nothing invalidated the session.
       declaration: bool NeedsRedraw(IMenuSession session, DateTime now)
       parameters:
@@ -45544,10 +45544,10 @@ categories:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> to redraw on this tick.
-      remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
+      remarks: Queried on clean ticks for visible components in the header, footer, and current body page (stopping early once a redraw is requested), so keep the check cheap. Animated text and live values are what this exists for; off-page body components are not queried until they enter the active page.
     - name: Render(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.IMenuComponent.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
-      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/IMenuComponent.cs#L87
+      sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/IMenuComponent.cs#L89
       summary: Produces this component's renderer-agnostic output.
       declaration: MenuNode Render(IMenuComponentRenderContext context)
       parameters:
@@ -47029,7 +47029,7 @@ categories:
         - text: bool
           url: https://learn.microsoft.com/dotnet/api/system.boolean
         description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> to redraw on this tick.
-      remarks: Asked once per tick for every visible component of an otherwise clean session, so keep the check cheap. Animated text and live values are what this exists for.
+      remarks: Queried on clean ticks for visible components in the header, footer, and current body page (stopping early once a redraw is requested), so keep the check cheap. Animated text and live values are what this exists for; off-page body components are not queried until they enter the active page.
     - name: Render(IMenuComponentRenderContext)
       uid: SwiftlyS2.Shared.Menu.MenuComponentBase.Render(SwiftlyS2.Shared.Menu.IMenuComponentRenderContext)
       sourceUrl: https://github.com/swiftly-solution/swiftlys2/blob/beta/managed/src/SwiftlyS2.Shared/Modules/Menu/Abstractions/MenuComponentBase.cs#L100
