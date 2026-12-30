@@ -134,6 +134,8 @@ var tools = new JsonArray
     Tool("read_page", "Read the current docs page you are maintaining.", new()),
     Tool("write_page", "Overwrite the docs page with its full new content (must keep frontmatter).",
         new() { ["content"] = Str() }, "content"),
+    Tool("edit_page", "Replace one piece of text in the docs page. `old` must match exactly one place. Prefer this over write_page for small changes and long pages.",
+        new() { ["old"] = Str(), ["new"] = Str() }, "old", "new"),
     Tool("write_upstream_file",
         $"Overwrite a file in the SwiftlyS2 repo (only under {UpstreamPrefix}) with full content, e.g. to fix an example config that drifted from the code. The file is edited on the beta branch and a PR against beta is opened, so base the fix on the beta code (source=\"beta\").",
         new() { ["path"] = Str(), ["content"] = Str() }, "path", "content"),
@@ -267,6 +269,20 @@ string Run(string name, JsonNode a)
             if (isNew) RegisterInNav();
             return "page written";
         }
+        case "edit_page":
+        {
+            if (!File.Exists(page)) return "ERROR: page does not exist yet, create it with write_page.";
+            // the model sends LF, a Windows checkout has CRLF
+            var text = File.ReadAllText(page).Replace("\r\n", "\n");
+            var from = ((string)a["old"]!).Replace("\r\n", "\n");
+            var at = from.Length == 0 ? -1 : text.IndexOf(from, StringComparison.Ordinal);
+            if (at < 0) return "ERROR: `old` was not found in the page.";
+            if (text.IndexOf(from, at + 1, StringComparison.Ordinal) >= 0) return "ERROR: `old` matches more than one place, include more surrounding text.";
+            var result = text[..at] + (string)a["new"]! + text[(at + from.Length)..];
+            if (!result.StartsWith("---")) return "ERROR: page must start with frontmatter (---).";
+            File.WriteAllText(page, result, new UTF8Encoding(false));
+            return "page edited";
+        }
         case "write_upstream_file":
         {
             if (!allowUpstream) return "ERROR: upstream edits not allowed for this page.";
@@ -293,7 +309,7 @@ var messages = new JsonArray
     {
         ["role"] = "user",
         ["content"] = $"Docs page: {page}\n\nTask:\n{task}"
-            + (pageIsNew ? "\n\nThe page does not exist yet (the feature is new on beta). Create it with write_page: frontmatter (`---`, `title:`, `---`), then the full content in the same structure as the sibling pages. Document only what the source supports." : "")
+            + (pageIsNew ? "\n\nThe page does not exist yet. Create it with write_page: frontmatter (`---`, `title:`, `---`), then the full content in the same structure as the sibling pages. Document only what the source supports." : "")
             + (allowUpstream ? $"\n\nYou MAY fix drifted files under {UpstreamPrefix} via write_upstream_file. These edits go to the beta branch, so verify against the beta source." : ""),
     },
 };
@@ -314,7 +330,7 @@ for (var turn = 0; turn < MaxTurns && !finished; turn++)
     if (calls is not { Count: > 0 }) { summary = (string?)msg["content"] ?? ""; completed = true; break; }
 
     // Read-only tools run in parallel; page/upstream writes and finish run afterwards, in call order.
-    static bool Mutates(string n) => n is "write_page" or "write_upstream_file" or "finish";
+    static bool Mutates(string n) => n is "write_page" or "edit_page" or "write_upstream_file" or "finish";
     string Exec(JsonNode c)
     {
         var fn = c["function"]!;

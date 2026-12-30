@@ -3,19 +3,20 @@
     "slug": "core-config",
     "page": "docs/resources/core-config.mdx",
     "upstream": true,
-    "task": "Document core.jsonc from the native C++ code, which is the single source of truth for keys, types and defaults. Config keys are registered across the C++ source (start with src/server/configuration/configuration.cpp, then grep for where keys are read/registered, e.g. src/monitor/consolelogger/consolelogger.cpp and src/server/commands/manager.cpp; grep for key names such as CommandPrefixes, Rotation, Unlocker, Menu, SteamAuth).\nCover every key you can verify in the C++ code, including nested ones.\nThen compare against plugin_files/configs/core.example.jsonc on the beta branch. For every key the C++ code supports that the example lacks (or has with a wrong default/type), update the example with write_upstream_file, keeping its existing JSONC style and comments. Do not remove keys unless the C++ code no longer has them.",
+    "task": "Document core.jsonc from the native C++ code, which is the single source of truth for keys, types and defaults. Config keys are registered across the C++ source (start with src/server/configuration/configuration.cpp, which is src/configuration/configuration.cpp on beta, then grep for where keys are read/registered, e.g. src/monitor/consolelogger/consolelogger.cpp and src/server/commands/manager.cpp; grep for key names such as CommandPrefixes, Rotation, Unlocker, Menu, SteamAuth).\nCover every key you can verify in the C++ code, including nested ones.\nThen compare against plugin_files/configs/core.example.jsonc on the beta branch. For every key the C++ code supports that the example lacks (or has with a wrong default/type), update the example with write_upstream_file, keeping its existing JSONC style and comments. Do not remove keys unless the C++ code no longer has them.\nCheck in particular: the ProfilerLevel values (-1 disables the CoreCLR tracer completely, 0 attaches it idle, 1 starts profiling on boot), PluginLoadOrder, and that DotnetCrashTracerLevel is no longer a key. Also check how managed log files are named and laid out (managed/src/SwiftlyS2.Core/Misc/FileLogger.cs): the core and each plugin write their own files.",
     "watch": [
       "plugin_files/configs/core.example.jsonc",
       "src/server/configuration",
+      "src/configuration",
       "src/scripting/engine/enginehelpers.cpp",
       "src/monitor/consolelogger/consolelogger.cpp",
       "src/core/entrypoint.cpp",
-      "src/scripting/server/helpers.cpp",
       "src/scripting/core/core.cpp",
       "src/server/players/player.cpp",
       "src/server/commands/manager.cpp",
       "src/engine/convars/convars.cpp",
-      "src/server/translations/translations.cpp"
+      "managed/src/SwiftlyS2.Core/Misc/FileLogger.cs",
+      "managed/src/SwiftlyS2.Core/Services/CoreTranslationService.cs"
     ]
   },
   {
@@ -26,8 +27,9 @@
     "watch": [
       "plugin_files/configs/confilter.example.jsonc",
       "src/engine/consoleoutput",
-      "src/api/engine/consoleoutput",
-      "src/core/console"
+      "src/core/console",
+      "src/scripting/engine/consoleoutput.cpp",
+      "managed/src/SwiftlyS2.Core/Services/CoreCommandService.cs"
     ]
   },
   {
@@ -77,7 +79,7 @@
     "page": "docs/development/core-events.mdx",
     "upstream": false,
     "scope": "managed/src/SwiftlyS2.Shared",
-    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: the core event system: EventHandlerAttribute, EventDelegates, ClientKind and every event under Modules/Events/EventParams (IOn*Event). Make sure the page lists every available event with its members.",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: the core event system: EventHandlerAttribute, EventDelegates, ClientKind and every event under Modules/Events/EventParams (IOn*Event). Make sure the page lists every available event with its members.\nThe page must cover OnClientConnectionEstablished, OnClientSettingsChanged, OnFindTargettedPlayers and ClientKind.HLTV (ClientKind.Unknown is an obsolete alias of it). The obsolete hook-style events (OnClientProcessUsercmds, OnEntityTakeDamage, OnEntityStartTouch/Touch/EndTouch, OnItemServicesCanAcquireHook, OnWeaponServicesCanUseHook, OnWeaponServicesDropWeaponHook, OnMovementServicesRunCommandHook, OnPlayerPawnPostThink, OnEntityIdentityAcceptInputHook, OnEntityFireOutputHook) are no longer on IEventSubscriber: do not describe them as still existing. A short table mapping each removed event to its Core.GameHooks replacement is useful for upgrading. IOnEntityFireOutputHookEvent and IOnEntityIdentityAcceptInputHookEvent still exist for the entity input/output attributes.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/Events"
     ]
@@ -99,11 +101,12 @@
     "slug": "database",
     "page": "docs/development/database.mdx",
     "upstream": false,
-    "scope": "managed/src/SwiftlyS2.Shared,plugin_files/configs/database.example.jsonc",
-    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: IDatabaseService (reached through ISwiftlyCore.Database). Also read plugin_files/configs/database.example.jsonc and make sure the page's configuration section matches it: connection URI formats, the object format, every field and the `options` field.\nTell users where to take the connection options from: `options` takes the connection string keywords of the underlying driver (MySqlConnector for mysql, Npgsql for postgresql, System.Data.SQLite for sqlite), so link the driver's own documentation: MySqlConnector https://mysqlconnector.net/connection-options/ and Npgsql https://www.npgsql.org/doc/connection-string-parameters.html. Only add these links if the page doesn't already have them; do not invent other URLs. Mention that a keyword or value the driver doesn't know is an error when the connection is requested (if the example says so).",
+    "scope": "managed/src/SwiftlyS2.Shared,plugin_files/configs/database.example.jsonc,managed/src/SwiftlyS2.Core/Modules/Database",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: IDatabaseService (reached through ISwiftlyCore.Database). Also read plugin_files/configs/database.example.jsonc and make sure the page's configuration section matches it: connection URI formats, the object format, every field and the `options` field.\nTell users where to take the connection options from: `options` takes the connection string keywords of the underlying driver (MySqlConnector for mysql, Npgsql for postgresql, System.Data.SQLite for sqlite), so link the driver's own documentation: MySqlConnector https://mysqlconnector.net/connection-options/ and Npgsql https://www.npgsql.org/doc/connection-string-parameters.html. Only add these links if the page doesn't already have them; do not invent other URLs. Mention that a keyword or value the driver doesn't know is an error when the connection is requested (if the example says so).\nmanaged/src/SwiftlyS2.Core/Modules/Database is also visible: use it only to verify how option names are matched, how SQLite paths are resolved for the URI and object formats, and whether a URI can carry options. Keep those sections accurate; do not describe other internals.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/Database",
-      "plugin_files/configs/database.example.jsonc"
+      "plugin_files/configs/database.example.jsonc",
+      "managed/src/SwiftlyS2.Core/Modules/Database"
     ]
   },
   {
@@ -111,12 +114,14 @@
     "page": "docs/development/entity.mdx",
     "upstream": false,
     "scope": "managed/src/SwiftlyS2.Shared,managed/src/SwiftlyS2.Generated/Schemas/Interfaces,managed/src/SwiftlyS2.Core/Modules/Schemas/Extensions",
-    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: entities: IEntitySystem, the entity attributes (EntityInputHandlerAttribute, EntityOutputHandlerAttribute), entity events and the entity schema interfaces (CBaseEntity, CBaseModelEntity, CBasePlayerPawn, ...) plus their extension methods.",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: entities: IEntitySystem, the entity attributes (EntityInputHandlerAttribute, EntityOutputHandlerAttribute), entity events and the entity schema interfaces (CBaseEntity, CBaseModelEntity, CBasePlayerPawn, ...) plus their extension methods.\nAlso check the CVariant members (Read<T>, Write<T>, TryGetInnerPointer) and CHandle<T> (equality, Invalid) if the page covers entity input values or handles.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/EntitySystem",
       "managed/src/SwiftlyS2.Generated/Schemas/Interfaces/CBaseEntity.cs",
       "managed/src/SwiftlyS2.Generated/Schemas/Interfaces/CBaseModelEntity.cs",
-      "managed/src/SwiftlyS2.Generated/Schemas/Interfaces/CBasePlayerPawn.cs"
+      "managed/src/SwiftlyS2.Generated/Schemas/Interfaces/CBasePlayerPawn.cs",
+      "managed/src/SwiftlyS2.Shared/Natives/Structs/CVariant.cs",
+      "managed/src/SwiftlyS2.Shared/Natives/Structs/CHandle.cs"
     ]
   },
   {
@@ -164,7 +169,7 @@
     "page": "docs/development/thread-safety.mdx",
     "upstream": false,
     "scope": "managed/src/SwiftlyS2.Shared",
-    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Verify which APIs the page calls out as thread-unsafe against the public API docs/XML comments and the Scheduler API (ISchedulerService, ITimerContext). Make the page list the main-thread dispatch options that exist in the public API and remove any claim that the public API cannot back up. Do not describe internals.",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Verify which APIs the page calls out as thread-unsafe against the public API docs/XML comments and the Scheduler API (ISchedulerService, ITimerContext). Make the page list the main-thread dispatch options that exist in the public API and remove any claim that the public API cannot back up. Do not describe internals.\nCover QueueOrNow as a dispatch option and why it rejects async callbacks. For Atomic<T>, AtomicArray<T> and CBitVector link to docs/development/atomics.mdx.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/Scheduler",
       "managed/src/SwiftlyS2.Shared/Modules/Database"
@@ -196,7 +201,7 @@
     "page": "docs/development/game-events.mdx",
     "upstream": false,
     "scope": "managed/src/SwiftlyS2.Shared",
-    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: IGameEventService, IGameEvent, IGameEventAccessor and GameEventHandlerAttribute: subscribing to game events, reading and setting fields, and the hook/post modes exposed by the API.",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: IGameEventService, IGameEvent, IGameEventAccessor and GameEventHandlerAttribute: subscribing to game events, reading and setting fields, and the hook/post modes exposed by the API.\nCover the uint key overloads on IGameEventAccessor and IGameEventAccessor.CreateKey: create the key once and reuse it on hot paths.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/GameEvents"
     ]
@@ -206,7 +211,7 @@
     "page": "docs/development/netmessages.mdx",
     "upstream": false,
     "scope": "managed/src/SwiftlyS2.Shared",
-    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: INetMessageService, INetMessage, ITypedProtobuf, IProtobufAccessor, IProtobufRepeatedField, NetMessageHandlerAttribute: creating, sending and handling net messages and reading/writing protobuf fields.",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: INetMessageService, INetMessage, ITypedProtobuf, IProtobufAccessor, IProtobufRepeatedField, NetMessageHandlerAttribute: creating, sending and handling net messages and reading/writing protobuf fields.\nCover the int fieldNumber overloads on IProtobufAccessor and FindFieldIndexByName: resolve the number once per message type and reuse it.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/NetMessages"
     ]
@@ -225,7 +230,7 @@
     "slug": "menu-system",
     "page": "docs/development/menu-system.mdx",
     "upstream": false,
-    "task": "Document the new component-based menu framework (IMenuService, reached through ISwiftlyCore.Menu), which only exists on the beta branch. It lives in managed/src/SwiftlyS2.Shared/Modules/Menu (public API) and managed/src/SwiftlyS2.Core/Modules/Menu (implementation; read it only to verify behavior and the menus.jsonc config keys, do not describe internals).\nCover IMenuService, IMenuBuilder, IMenu, IMenuSession, IMenuComponent/MenuComponentBase and every built-in component, actions and key binds (MenuKey, MenuActions, keybind/renderer/input-method sources and their priorities), input methods, renderers, and the menus.jsonc file (plugin_files/configs/menus/menus.example.jsonc).\nEnsure every code example only uses members that exist. The classic Core.MenusAPI is obsolete and documented on docs/development/menus.mdx; link to it instead of repeating it.",
+    "task": "Document the new component-based menu framework (IMenuService, reached through ISwiftlyCore.Menu). It lives in managed/src/SwiftlyS2.Shared/Modules/Menu (public API) and managed/src/SwiftlyS2.Core/Modules/Menu (implementation; read it only to verify behavior and the menus.jsonc config keys, do not describe internals).\nCover IMenuService, IMenuBuilder, IMenu, IMenuSession, IMenuComponent/MenuComponentBase and every built-in component, actions and key binds (MenuKey, MenuActions, keybind/renderer/input-method sources and their priorities), input methods, renderers, and the menus.jsonc file (plugin_files/configs/menus/menus.example.jsonc).\nEnsure every code example only uses members that exist. The classic Core.MenusAPI is obsolete and documented on docs/development/menus.mdx; link to it instead of repeating it.\nCheck which thread menu callbacks, validators and sounds run on, and what happens when the menu is closed or the player leaves while an async callback is pending.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/Menu",
       "managed/src/SwiftlyS2.Core/Modules/Menu",
@@ -237,7 +242,7 @@
     "page": "docs/development/native-functions-and-hooks.mdx",
     "upstream": false,
     "scope": "managed/src/SwiftlyS2.Shared",
-    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: IGameHooks, GameHookHandlerAttribute, HookMode, HookResult, HooksCategories, IUnmanagedFunction, IUnmanagedMemory, IMemoryService and IGameDataService: how plugins hook and call native functions through the public API, and the hook result/mode semantics.",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: IGameHooks, GameHookHandlerAttribute, HookMode, HookResult, HooksCategories, IUnmanagedFunction, IUnmanagedMemory, IMemoryService and IGameDataService: how plugins hook and call native functions through the public API, and the hook result/mode semantics.\nCover how IUnmanagedFunction Call, CallOriginal and AddHook behave according to their XML comments (when next() may be invoked, caching the delegate), and IMemoryService.S2BinLib (IS2BinLib). For the gamedata file formats link to docs/development/gamedata.mdx instead of repeating them.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/GameHooks",
       "managed/src/SwiftlyS2.Shared/Modules/Memory",
@@ -252,7 +257,7 @@
     "page": "docs/development/scheduler.mdx",
     "upstream": false,
     "scope": "managed/src/SwiftlyS2.Shared",
-    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: ISchedulerService, ITimerContext and TimerStep: main-thread dispatch, delayed and repeating timers, cancellation and the timer context members.",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: ISchedulerService, ITimerContext and TimerStep: main-thread dispatch, delayed and repeating timers, cancellation and the timer context members.\nCover QueueOrNow (runs now on the main thread, otherwise queues for the next tick or world update), the overloads of NextTickAsync, NextWorldUpdateAsync and QueueOrNow that take a state argument to avoid closures, and that the QueueOrNow overloads taking async callbacks are obsolete and throw.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/Scheduler"
     ]
@@ -283,7 +288,7 @@
     "page": "docs/development/profiler.mdx",
     "upstream": false,
     "scope": "managed/src/SwiftlyS2.Shared",
-    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: IContextedProfilerService: starting and stopping profiled contexts and what the API exposes for reading results.",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: IContextedProfilerService: starting and stopping profiled contexts and what the API exposes for reading results.\nIContextedProfilerService no longer has RecordTime: remove it from the page. Recording of native and managed events is controlled from the server console; link to docs/resources/core-commands.mdx for the `sw profiler` commands.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/Profiler"
     ]
@@ -316,6 +321,64 @@
     "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Make the page match the API: signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist; document public API that is missing from the page. Do not describe internals.\nFocus: IExtensionService: loading and unloading native extensions by id (Load, Unload) and by absolute path (LoadFromPath, UnloadFromPath), and the shared pointer registry (GetSharedPointer, SetSharedPointer, HasSharedPointer, RemoveSharedPointer): zero values versus missing keys, and that the registry does not own or free pointed-to objects.\nAPI reference for native extensions: the C and C++ SDK at https://github.com/swiftly-solution/swiftlys2-extension-sdk (its API.md documents the C and C++ APIs). Add a short section on the page that links to it as the API reference for writing native extensions. Do not copy the SDK's API into the page, and do not link any other SDK URLs.",
     "watch": [
       "managed/src/SwiftlyS2.Shared/Modules/Extensions"
+    ]
+  },
+  {
+    "slug": "core-commands",
+    "page": "docs/resources/core-commands.mdx",
+    "upstream": false,
+    "task": "Document the built-in `sw` server commands for server owners. The source is managed/src/SwiftlyS2.Core/Services/CoreCommandService.cs: every subcommand with its arguments and flags, what it prints or changes, and which ones require console access. This includes help, credits, list, status, version, memory (including enable, disable and --detailed), plugins, ext, profiler, confilter, translations and cmds. Follow the handlers to verify behavior, and do not document commented-out commands. For confilter link to docs/resources/console-filter.mdx instead of repeating the file format.",
+    "watch": [
+      "managed/src/SwiftlyS2.Core/Services/CoreCommandService.cs",
+      "managed/src/SwiftlyS2.Core/Modules/Plugins/PluginMemoryProfiler.cs",
+      "managed/src/SwiftlyS2.Core/Modules/Plugins/PluginAllocationMonitor.cs"
+    ]
+  },
+  {
+    "slug": "gamedata",
+    "page": "docs/development/gamedata.mdx",
+    "upstream": false,
+    "scope": "managed/src/SwiftlyS2.Shared/Modules/GameData,managed/src/SwiftlyS2.Core/Modules/GameData,src/memory/gamedata,managed/src/Tester/resources/gamedata",
+    "task": "Document the gamedata files a plugin ships in resources/gamedata: signatures.jsonc, offsets.jsonc and patches.jsonc, with every field, platform value and special syntax (such as symbol names starting with @), and how IGameDataService reads them. In particular document the `search` field of a signature: the fallback when the byte pattern is missing or outdated, every condition it accepts (string, convar, concommand, vtable, vfunc, argument, call), how arrays of alternatives behave and what is logged when nothing or several functions match. Verify the format in the readers; the Tester signatures file has examples. Read the source only to verify behavior, do not describe internals.",
+    "watch": [
+      "managed/src/SwiftlyS2.Shared/Modules/GameData",
+      "managed/src/SwiftlyS2.Core/Modules/GameData",
+      "src/memory/gamedata"
+    ]
+  },
+  {
+    "slug": "atomics",
+    "page": "docs/development/atomics.mdx",
+    "upstream": false,
+    "scope": "managed/src/SwiftlyS2.Shared",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Document signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist. Do not describe internals.\nFocus: the thread-safe types in Misc: Atomic<T>, AtomicExtensions, AtomicArray<T>, AtomicArrayExtensions, CBitVector and its set bit enumeration. Say which operations are atomic according to the XML comments, and that CBitVector is not the game CBitVec type.",
+    "watch": [
+      "managed/src/SwiftlyS2.Shared/Misc/Atomic.cs",
+      "managed/src/SwiftlyS2.Shared/Misc/AtomicArray.cs",
+      "managed/src/SwiftlyS2.Shared/Misc/AtomicOps.cs",
+      "managed/src/SwiftlyS2.Shared/Misc/CBitVector.cs",
+      "managed/src/SwiftlyS2.Shared/Misc/SetBitEnumerable.cs",
+      "managed/src/SwiftlyS2.Shared/Misc/SetBitEnumerator.cs"
+    ]
+  },
+  {
+    "slug": "string-tables",
+    "page": "docs/development/string-tables.mdx",
+    "upstream": false,
+    "scope": "managed/src/SwiftlyS2.Shared",
+    "task": "You can only see the public API (scoped source folders), not the core implementation or native code. Document signatures, parameters, return types, defaults and members; ensure every code example only uses members that exist. Do not describe internals.\nFocus: IStringTableService (reached through ISwiftlyCore.StringTable), IStringTable and the string table user data types, including GetOrAddStringUserData, which never replaces existing user data.",
+    "watch": [
+      "managed/src/SwiftlyS2.Shared/Modules/StringTable"
+    ]
+  },
+  {
+    "slug": "porting-from-css",
+    "page": "docs/guides/porting-from-css.mdx",
+    "upstream": false,
+    "scope": "managed/src/SwiftlyS2.Shared,managed/src/SwiftlyS2.Generated,managed/src/SwiftlyS2.Core/Modules/Schemas/Extensions",
+    "task": "Keep this CounterStrikeSharp migration guide accurate on the SwiftlyS2 side. The page is long: change it with edit_page, one section at a time, and never rewrite it with write_page. Check the SwiftlyS2 types, members and code examples against the API and fix what does not exist or has changed. In particular, Core.Event.OnEntityTakeDamage and the other obsolete hook-style events were removed: do not say they still exist, show the Core.GameHooks replacement. Point to a newer SwiftlyS2 API (for example Core.GameHooks, QueueOrNow, or OnFindTargettedPlayers for custom target selectors) only where it is the replacement for something the guide already covers. Leave CounterStrikeSharp code and claims as they are, you cannot verify them.",
+    "watch": [
+      "managed/src/SwiftlyS2.Shared"
     ]
   }
 ]
